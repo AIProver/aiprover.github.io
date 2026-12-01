@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLE30EBY5E"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DLE30EBY5E');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIProver: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness</title>
+  <meta name="description" content="An open-weight Lean agent whose model is post-trained and whose harness is evolved by certificate-driven search. 36.7% semantic correctness standalone on research-level mathematics; 79.8% as a Claude Code skill; on the accuracy-cost Pareto frontier.">
+  <meta name="author" content="Prithwish Jana">
+  <meta property="og:type" content="article">
+  <meta name="citation_arxiv_id" content="2610.05367">
+  <meta property="og:title" content="AIProver: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness">
+  <meta property="og:description" content="An open-weight Lean agent whose model is post-trained and whose harness is evolved by certificate-driven search. 36.7% semantic correctness standalone on research-level mathematics; 79.8% as a Claude Code skill; on the accuracy-cost Pareto frontier.">
+  <meta property="og:image" content="https://aiprover.github.io/static/aiprover_fullpipeline.png">
+  <meta property="og:url" content="https://aiprover.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://aiprover.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261006a">
+  <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}</style></noscript>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wide">
+    <a class="mark" href="#top"><img src="static/favicon.svg" alt="" width="20" height="20">AIProver</a>
+    <span class="links">
+      <a href="#use">Use it</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#components">Components</a><a href="#locobench">Benchmark</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#cost">Cost</a><a href="#bibtex">Cite</a>
+    </span>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</nav>
+
+<aside class="rail" id="rail" aria-label="Page sections">
+  <span class="rail-marker" aria-hidden="true"></span>
+  <a href="#use"><span class="rn">01</span><span class="rl">Use it</span></a>
+  <a href="#problem"><span class="rn">02</span><span class="rl">Problem</span></a>
+  <a href="#approach"><span class="rn">03</span><span class="rl">Approach</span></a>
+  <a href="#components"><span class="rn">04</span><span class="rl">Components</span></a>
+  <a href="#locobench"><span class="rn">05</span><span class="rl">Benchmark</span></a>
+  <a href="#results"><span class="rn">06</span><span class="rl">Results</span></a>
+  <a href="#analysis"><span class="rn">07</span><span class="rl">Analysis</span></a>
+  <a href="#cost"><span class="rn">08</span><span class="rl">Cost</span></a>
+  <a href="#bibtex"><span class="rn">09</span><span class="rl">Cite</span></a>
+</aside>
+
+<header id="top">
+  <div class="wide">
+    <div class="venue">Preprint &middot; 2026 &middot; <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">arXiv:2610.05367</a></div>
+    <h1><span class="brand">AIProver</span>: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness</h1>
+
+    <p class="authors">
+      <span data-author="Prithwish Jana"><a href="https://jprithwish.github.io/">Prithwish Jana</a><sup>1,c</sup></span>
+      <span data-author="Viet Bach Hoang"><a href="https://www.linkedin.com/in/bach-hoang-a059a5257/" target="_blank" rel="noopener">Viet Bach Hoang</a><sup>1,&dagger;</sup></span>
+      <span data-author="Logan Luna"><a href="https://logan-cole-luna.github.io/" target="_blank" rel="noopener">Logan Luna</a><sup>1,&dagger;</sup></span>
+      <span data-author="Viresh Pati"><a href="https://github.com/vireshpati" target="_blank" rel="noopener">Viresh Pati</a><sup>2,&dagger;</sup></span>
+      <span data-author="Akash Singirikonda"><a href="https://scholar.google.com/citations?user=L9VOlX0AAAAJ" target="_blank" rel="noopener">Akash Singirikonda</a><sup>1,&dagger;</sup></span>
+      <span data-author="Cy Xie">Cy Xie<sup>3,&dagger;</sup></span><br class="a-break">
+      <span data-author="Lisa Carbone"><a href="https://sites.math.rutgers.edu/~carbonel/" target="_blank" rel="noopener">Lisa Carbone</a><sup>4,&sect;</sup></span>
+      <span data-author="Wuyang Chen"><a href="https://chenwydj.github.io/" target="_blank" rel="noopener">Wuyang Chen</a><sup>5,&sect;</sup></span>
+      <span data-author="Walter Moreira"><a href="https://tacc.utexas.edu/about/staff-directory/walter-moreira/" target="_blank" rel="noopener">Walter Moreira</a><sup>6,&sect;</sup></span>
+      <span data-author="Joe Stubbs"><a href="https://tacc.utexas.edu/about/staff-directory/joe-stubbs/" target="_blank" rel="noopener">Joe Stubbs</a><sup>6,&sect;</sup></span>
+      <span data-author="Sriram Vishwanath"><a href="https://ece.gatech.edu/directory/sriram-vishwanath" target="_blank" rel="noopener">Sriram Vishwanath</a><sup>1,&sect;</sup></span>
+      <span data-author="Vijay Ganesh"><a href="https://vganesh1.github.io/" target="_blank" rel="noopener">Vijay Ganesh</a><sup>1</sup></span>
+    </p>
+    <p class="affils">
+      <span><sup>1</sup>Georgia Institute of Technology</span><span><sup>2</sup>University of Pennsylvania</span><span><sup>3</sup>Foothill College</span><br class="a-break">
+      <span><sup>4</sup>Rutgers University</span><span><sup>5</sup>Simon Fraser University</span><span><sup>6</sup>University of Texas at Austin</span>
+    </p>
+    <div class="logos" role="group" aria-label="Affiliations">
+      <img src="static/logos/gatech.svg" alt="Georgia Tech" class="gt" width="360" height="127">
+      <img src="static/logos/upenn.svg" alt="University of Pennsylvania" class="tall" width="250" height="117">
+      <img src="static/logos/foothill.svg" alt="Foothill College" width="135" height="37">
+      <img src="static/logos/rutgers.svg" alt="Rutgers University" class="tall" width="500" height="175">
+      <img src="static/logos/sfu.svg" alt="Simon Fraser University" width="144" height="34">
+      <img src="static/logos/utaustin.svg" alt="The University of Texas at Austin" width="350" height="100">
+    </div>
+
+    <div class="buttons">
+      <a class="btn" href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/></svg>arXiv</a>
+      <span class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code <span class="tag">soon</span></span>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M9 13h6M9 17h6"/></svg>BibTeX</a>
+    </div>
+    <p class="notes">
+      <sup>c</sup>Corresponding author: <a href="mailto:pjana7@gatech.edu">pjana7@gatech.edu</a>.<br>
+      <sup>&dagger;</sup>Equal contribution, sorted by last name.<br>
+      <sup>&sect;</sup>Equal senior authorship, sorted by last name.
+    </p>
+
+    <div class="tldr reveal">
+      <span class="tag">TL;DR</span>
+      <ul>
+        <li><b>The setting.</b> Proof auto-formalization translates natural-language (NL) theorems and proofs into a formal language (FL) such as Lean, enabling mechanical verification. Research mathematics involves long chains of interdependent definitions, lemmas, and proofs often absent from libraries such as Mathlib, so recent work wraps the LLM in a harness: a stateful multi-turn loop with Lean and search tools.</li>
+        <li><b>The problem.</b> Successful compilation does not guarantee that a translation preserves the theorem&rsquo;s meaning or the proof&rsquo;s reasoning, aligned NL&ndash;FL training data are scarce, and leading agents often rely on costly frontier models, manually engineered harnesses, and mathematicians in the loop.</li>
+        <li><b>Existing agents, and their limitations.</b> LeanMarathon, Numina-Lean-Agent, OpenGauss, and the closed-source Aristotle implement the loop, and Claude Code and Codex are used directly by mathematicians. But most AFPS models are RL-trained on Lean&rsquo;s binary verdict, which never compares the output with the NL input, so a formalization that compiles but proves the wrong theorem counts as success; and the agents&rsquo; harnesses are hand-built and retain the control flow of coding agents built for software engineering, which suits neither Lean proving nor open-weight models.</li>
+        <li><b>What we do instead.</b> AIProver post-trains a 119B open-weight language model and simultaneously evolves its agentic, tool-calling harness: per round, HarnessEvolve adapts the harness control flow to the model, then RL post-trains the model within it. We contribute:
+          <ul>
+            <li>a <b>semantic alignment model</b> (SAM) fine-tuned so that an NL theorem&ndash;proof pair and its Lean counterpart are one mathematical object;</li>
+            <li><b>verifiers</b> for type correctness, proof completeness, and semantic correctness that return graded rewards and diagnostic certificates, which drive <b>reinforcement learning via symbolic feedback</b>;</li>
+            <li><b>HarnessEvolve</b>, a certificate-driven evolutionary search over the whole harness control flow that retains rejected designs as negative evidence;</li>
+            <li><b>LoCoBench</b>, 58.9k research-level instances with a 771-instance validation split whose theorem&ndash;proof pairs have no public Lean formalization.</li>
+          </ul>
+        </li>
+        <li><b>The effect.</b> Against 39 frameworks spanning AFPS agents, frontier LLMs, and coding agents, AIProver lifts pass@4 semantic correctness over its Leanstral-1.5 base from 15.7% to 36.7% and outperforms every other open-weight system and Aristotle. As a Claude Code and Codex skill, it lifts their semantic correctness from 41.9% and 34.1% to 79.8% and 62.4%, outperforming Numina-Lean-Agent and OpenGauss in that role at 24% lower cost than Numina-Lean-Agent, pushing the accuracy&ndash;cost frontier of research-level AFPS.</li>
+      </ul>
+    </div>
+    <div class="glancecard reveal">
+      <div class="fighead"><span class="fk fk-big">At a glance</span><span class="ft">Proof auto-formalization of research-level mathematics: accuracy and cost, standalone and in conjunction with Codex and Claude Code</span></div>
+      <div class="glancewrap"><svg class="glance" viewBox="0 0 876 328" role="img" aria-label="Accuracy and cost per attempt of AIProver standalone, with Codex and with Claude Code, against the host alone and the best prior Lean agent in each role">
+<text x="246" y="15" font-size="12" font-weight="700" fill="#15161a">Accuracy <tspan font-weight="500" fill="#62666f">semantic correctness, full proofs (%)</tspan></text>
+<text x="592" y="15" font-size="12" font-weight="700" fill="#15161a">Cost per attempt <tspan font-weight="500" fill="#62666f">USD</tspan></text>
+<line x1="0" y1="24" x2="876" y2="24" stroke="#e3e1da" stroke-width="1"/>
+<text x="0" y="50" font-size="13" font-weight="700" fill="#15161a">Standalone <tspan font-size="12" font-weight="500" fill="#62666f">open-weight model on local GPUs</tspan></text>
+<text x="232" y="72.5" text-anchor="end" font-size="12" font-weight="400" fill="#62666f">OpenGauss <tspan font-size="11" fill="#62666f" font-weight="400">(best open-weight system)</tspan></text>
+<rect x="246.8" y="62.8" width="56.5" height="11.4" rx="5.7" fill="#fff" stroke="#737373" stroke-width="1.6"/>
+<text x="311.1" y="72.5" font-size="12" font-weight="400" fill="#62666f">21.5%</text>
+<rect x="592.8" y="62.8" width="26.0" height="11.4" rx="5.7" fill="#fff" stroke="#737373" stroke-width="1.6"/>
+<text x="626.6" y="72.5" font-size="12" font-weight="400" fill="#62666f">$0.32</text>
+<text x="232" y="96.5" text-anchor="end" font-size="12" font-weight="600" fill="#15161a">AIProver</text>
+<rect x="246" y="86" width="99.1" height="13.0" rx="6.5" fill="#737373"/>
+<text x="352.1" y="96.5" font-size="12.5" font-weight="700" fill="#15161a">36.7%</text>
+<rect x="592" y="86" width="27.6" height="13.0" rx="6.5" fill="#737373"/>
+<text x="626.6" y="96.5" font-size="12.5" font-weight="700" fill="#15161a">$0.32 <tspan dx="4" font-size="11" font-weight="600" fill="#0b5a51">same cost</tspan></text>
+<line x1="0" y1="114" x2="876" y2="114" stroke="#ecebe5" stroke-width="1"/>
+<text x="0" y="133" font-size="13" font-weight="700" fill="#15161a">In conjunction with Codex <tspan font-size="12" font-weight="500" fill="#62666f">GPT-5.6-Sol</tspan></text>
+<text x="232" y="155.5" text-anchor="end" font-size="12" font-weight="400" fill="#62666f">Codex alone</text>
+<rect x="246" y="145" width="92.1" height="13.0" rx="6.5" fill="#d9d6cd"/>
+<text x="345.1" y="155.5" font-size="12" font-weight="400" fill="#62666f">34.1%</text>
+<rect x="592" y="145" width="45.8" height="13.0" rx="6.5" fill="#d9d6cd"/>
+<text x="644.8" y="155.5" font-size="12" font-weight="400" fill="#62666f">$0.53</text>
+<text x="232" y="179.5" text-anchor="end" font-size="12" font-weight="400" fill="#62666f">Numina-Lean-Agent + Codex</text>
+<rect x="246.8" y="169.8" width="118.6" height="11.4" rx="5.7" fill="#fff" stroke="#2a78d6" stroke-width="1.6"/>
+<text x="373.2" y="179.5" font-size="12" font-weight="400" fill="#62666f">44.5%</text>
+<rect x="592.8" y="169.8" width="91.7" height="11.4" rx="5.7" fill="#fff" stroke="#2a78d6" stroke-width="1.6"/>
+<text x="692.3" y="179.5" font-size="12" font-weight="400" fill="#62666f">$1.08</text>
+<text x="232" y="203.5" text-anchor="end" font-size="12" font-weight="600" fill="#15161a">AIProver + Codex</text>
+<rect x="246" y="193" width="168.5" height="13.0" rx="6.5" fill="#2a78d6"/>
+<text x="421.5" y="203.5" font-size="12.5" font-weight="700" fill="#15161a">62.4%</text>
+<rect x="592" y="193" width="73.4" height="13.0" rx="6.5" fill="#2a78d6"/>
+<text x="672.4" y="203.5" font-size="12.5" font-weight="700" fill="#15161a">$0.85 <tspan dx="4" font-size="11" font-weight="600" fill="#0b5a51">21% cheaper</tspan></text>
+<line x1="0" y1="221" x2="876" y2="221" stroke="#ecebe5" stroke-width="1"/>
+<text x="0" y="240" font-size="13" font-weight="700" fill="#15161a">In conjunction with Claude Code <tspan font-size="12" font-weight="500" fill="#62666f">Opus 5</tspan></text>
+<text x="232" y="262.5" text-anchor="end" font-size="12" font-weight="400" fill="#62666f">Claude Code alone</text>
+<rect x="246" y="252" width="113.1" height="13.0" rx="6.5" fill="#d9d6cd"/>
+<text x="366.1" y="262.5" font-size="12" font-weight="400" fill="#62666f">41.9%</text>
+<rect x="592" y="252" width="70.0" height="13.0" rx="6.5" fill="#d9d6cd"/>
+<text x="669.0" y="262.5" font-size="12" font-weight="400" fill="#62666f">$0.81</text>
+<text x="232" y="286.5" text-anchor="end" font-size="12" font-weight="400" fill="#62666f">Numina-Lean-Agent + Claude Code</text>
+<rect x="246.8" y="276.8" width="194.2" height="11.4" rx="5.7" fill="#fff" stroke="#e08a1e" stroke-width="1.6"/>
+<text x="448.8" y="286.5" font-size="12" font-weight="400" fill="#62666f">72.5%</text>
+<rect x="592.8" y="276.8" width="173.7" height="11.4" rx="5.7" fill="#fff" stroke="#e08a1e" stroke-width="1.6"/>
+<text x="774.3" y="286.5" font-size="12" font-weight="400" fill="#62666f">$2.03</text>
+<text x="232" y="310.5" text-anchor="end" font-size="12" font-weight="600" fill="#15161a">AIProver + Claude Code</text>
+<rect x="246" y="300" width="215.5" height="13.0" rx="6.5" fill="#e08a1e"/>
+<text x="468.5" y="310.5" font-size="12.5" font-weight="700" fill="#15161a">79.8%</text>
+<rect x="592" y="300" width="133.9" height="13.0" rx="6.5" fill="#e08a1e"/>
+<text x="732.9" y="310.5" font-size="12.5" font-weight="700" fill="#15161a">$1.55 <tspan dx="4" font-size="11" font-weight="600" fill="#0b5a51">24% cheaper</tspan></text>
+</svg></div>
+      <p class="caption">pass@4 on the 771 instances of LoCoBench-Val. Pale bars: the coding agent alone. Hollow bars: the best prior Lean agent in that role. Filled bars: AIProver. Cost is the host&rsquo;s tokens at list prices plus the GPU time serving the open-weight model, per attempt over the same 3,084 attempts.</p>
+    </div>
+  </div>
+</header>
+
+<section id="use">
+  <div class="wrap">
+    <p class="kicker">01 &middot; Use it</p>
+    <h2>A Lean specialist, standalone or in conjunction with frontier coding agents</h2>
+    <p class="lead reveal">AIProver is designed to serve <b>standalone</b>, as an open-source platform making research-level formalization accessible to all, and <b>in conjunction with</b> frontier agents, as a Lean specialist pushing their accuracy&ndash;cost frontier. It can be used in three ways.</p>
+    <div class="modes reveal">
+      <div class="mode"><span class="h">Standalone</span><b>Command-line agent</b><p>The post-trained Leanstral-1.5 inside the evolved harness, at GPU cost only: the model on a GPU server, the harness and the Lean toolchain on your machine.</p><span class="stat"><em>36.7%</em> pass@4 semantic correctness at $0.32 per attempt</span></div>
+      <div class="mode cdx"><span class="h">Codex skill</span><b>Lean specialist inside Codex</b><p>Codex plans, delegates the Lean work to AIProver, judges faithfulness, decomposes, and weaves.</p><span class="stat"><em>62.4%</em> vs. 34.1% for Codex alone, at $0.85 per attempt</span></div>
+      <div class="mode cc"><span class="h">Claude Code skill</span><b>Lean specialist inside Claude Code</b><p>Claude Code plans, delegates the Lean work to AIProver, judges faithfulness, decomposes, and weaves.</p><span class="stat"><em>79.8%</em> vs. 41.9% for Claude Code alone, at $1.55 per attempt</span></div>
+    </div>
+  </div>
+  <div class="wide">
+    <div class="fighead wideh"><span class="fk">How the two work together</span><span class="ft">The host plans and judges; AIProver writes Lean and searches for proofs</span></div>
+    <div class="flow reveal" role="group" aria-label="How the host coding agent and AIProver work together">
+      <div class="node host"><span class="h">Host coding agent</span><b>Claude Code or Codex: plans, delegates, judges</b>
+        <ul>
+          <li>Reads the natural-language theorem and proof and plans the formalization: the definitions, the theorem parts with their exact hypotheses, the intermediate lemmas.</li>
+          <li>Hands the whole problem to AIProver and waits for the candidates.</li>
+          <li>Judges every returned file: does the statement say the same theorem, does the proof follow the paper&rsquo;s argument? Fixes statements when needed.</li>
+          <li>If no candidate passes, splits the problem into lemmas, sends each to AIProver, and weaves the returned proofs into one file.</li>
+        </ul>
+        <span class="tools"><b>Tools</b>AIProver&rsquo;s command line (submit, wait, result, check) and the lean-lsp tools for small local checks such as reading a goal or confirming a lemma name. It never searches for proofs itself.</span>
+      </div>
+      <div class="arrows" aria-hidden="true"><span class="a fwd">the problem, as one job of several samples</span><span class="a back">candidate Lean files with Lean&rsquo;s verdicts</span></div>
+      <div class="node aip"><span class="h">AIProver</span><b>The Lean specialist: writes Lean, searches for proofs</b>
+        <ul>
+          <li>Each call is a full multi-turn session of the post-trained model inside its evolved harness, several samples in parallel.</li>
+          <li>Writes the Lean statement and proof, compiles, reads Lean&rsquo;s errors, searches Mathlib, and repairs until the file type-checks.</li>
+          <li>Returns each candidate with its checks: type-correct and complete, or where it fails.</li>
+        </ul>
+        <span class="tools"><b>Tools</b>Lean 4 with Mathlib, the lean-lsp tools (goal states, diagnostics, lemma search), and its verifiers. The model runs on a GPU server; the harness and Lean run on your machine.</span>
+      </div>
+    </div>
+    <p class="flownote reveal">A session ends when the final file type-checks and is complete, and the host has judged it semantically correct and faithful to the paper&rsquo;s proof.</p>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <p class="kicker">02 &middot; Problem</p>
+    <h2>Research mathematics needs an affordable, autonomous auto-formalizer</h2>
+    <p class="lead reveal"><b>Auto-formalization</b> translates natural-language (NL) theorems and proofs into a formal language (FL) such as Lean. Research mathematics involves long chains of interdependent definitions, lemmas, and proofs often absent from libraries such as Mathlib, so recent agents wrap the LLM in a <b>harness</b>, a stateful multi-turn loop with Lean and search tools. These agentic systems share five limitations.</p>
+    <ol class="issues reveal">
+      <li><b>Cost</b>Claude&rsquo;s FLT formalization took eleven days and six billion output tokens, resources at frontier rates beyond typical academic budgets.</li>
+      <li><b>Human-in-the-loop dependence</b>Mathematicians supplied Fermat&rsquo;s FL target statements and stayed involved, Gauss ran on an expert-built, iteratively-refined harness, and Meta&rsquo;s AutoformBot, with 26 textbooks formalized, calls human involvement essential.</li>
+      <li><b>Jagged intelligence</b>Frontier models excel at many tasks yet falter on unfamiliar ones; expert review of Claude&rsquo;s formalization found strong local proof repair but poor definitions and interfaces, and no model proves over 20% of ArXivLean&rsquo;s recent research theorems.</li>
+      <li><b>Semantic drift</b>Output cannot be trusted as-is. Lean checks the FL proof against the FL theorem, not the NL one, so compiled code may prove the wrong theorem or silently patch a flawed NL proof step.</li>
+      <li><b>Lack of accessibility</b>Headline results often rest on non-public models: FLT and Navier&ndash;Stokes reportedly used internal ones, so the auto-formalization and proof synthesis (AFPS) process cannot be cross-checked.</li>
+    </ol>
+    <div class="callout reveal"><span class="h">The goal</span>An <i>affordable, autonomous</i> <b>AI agent for semantically correct and faithful proof auto-formalization of research-level mathematics</b>. Given NL research text interleaving theorems and proofs, it should (i)&nbsp;produce a full Lean counterpart <i>preserving each theorem&rsquo;s meaning and proof&rsquo;s reasoning</i>, (ii)&nbsp;run <i>unattended</i>, (iii)&nbsp;use an <i>open-weight model</i> via a <i>model-agnostic</i> training and harness recipe, and (iv)&nbsp;be a <i>sub-agent or skill</i> of frontier agents. It should serve <i>standalone</i> as an open-source platform making research-level formalization accessible to all, and <i>in conjunction with</i> frontier agents as a Lean specialist pushing their accuracy&ndash;cost frontier, since frontier models will likely stay the most expensive for the foreseeable future.</div>
+  </div>
+  <div class="wide">
+    <div class="split reveal">
+      <figure class="framed">
+        <img src="static/fig_problem.svg" alt="Proof auto-formalization: the NL theorem and proof map to a Lean theorem and proof; Lean checks type-correctness and completeness, a judge checks semantic correctness and proof faithfulness." width="211" height="62">
+        <figcaption><b>Proof auto-formalization.</b> Lean checks (a) and (b); a judge checks (c) and (d).</figcaption>
+      </figure>
+      <div>
+        <h3 class="tight">The task, under four properties</h3>
+        <p>Given an NL theorem <i>T</i><sub>NL</sub> and its proof <i>P</i><sub>NL</sub>, produce an <i>equivalent</i> Lean pair.</p>
+        <ul class="props">
+          <li><b>(a) Type-correctness.</b> Lean&rsquo;s kernel accepts the formalization.</li>
+          <li><b>(b) Completeness.</b> The proof uses no placeholder such as <code>sorry</code>, <code>admit</code> or an empty <code>by</code> block.</li>
+          <li><b>(c) Semantic correctness.</b> The formal theorem states exactly <i>T</i><sub>NL</sub>, neither adding assumptions nor dropping conditions.</li>
+          <li><b>(d) Proof faithfulness.</b> The formal proof follows the strategy of <i>P</i><sub>NL</sub>, including its intermediate lemmas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3>Four issues, four answers</h3>
+    <div class="pairs reveal">
+      <div class="pair"><span class="h">Issue 1 &middot; NL&ndash;FL semantic alignment</span><p>Next-token fine-tuning never teaches an LLM that an NL theorem and its FL counterpart are the same mathematical object in two syntactic forms.</p><div class="ans"><b>Semantic Alignment Model (SAM).</b> A contrastive term aligns the NL and FL views inside the LLM.</div></div>
+      <div class="pair"><span class="h">Issue 2 &middot; Fine-grained training signal</span><p>RL on Lean&rsquo;s binary verdict never compares the output with the NL input, so a formalization that compiles but proves the wrong theorem counts as success.</p><div class="ans"><b>Reward ladder with certificates.</b> Four verifier checks return a graded reward and a certificate, so RL and harness search learn from partial success.</div></div>
+      <div class="pair"><span class="h">Issue 3 &middot; Research-level training data</span><p>Gold NL&ndash;Lean theorem&ndash;proof pairs barely exist: ShadowBench (178) and ArXivLean (41) are evaluation sets; Mizar holds decades of verified research mathematics, in neither NL nor Lean.</p><div class="ans"><b>LoCoBench.</b> 58.9k instances, with a 771-instance validation split that has no Lean formalization online.</div></div>
+      <div class="pair"><span class="h">Issue 4 &middot; AFPS-tailored harness design</span><p>LeanMarathon and Numina-Lean-Agent retain the control flow of coding agents built for software engineering, and hand-tailoring a harness takes months.</p><div class="ans"><b>HarnessEvolve.</b> A certificate-driven evolutionary search over the whole harness control flow, re-run as the model changes.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <p class="kicker">03 &middot; Approach</p>
+    <h2>AIProver post-trains the model and evolves the harness together</h2>
+    <div class="callout reveal"><span class="h">Definition &middot; agents and harnesses</span>An agent <i>A</i> = &lang;<i>M</i>, <i>H</i>&rang; pairs an LLM <i>M</i> with a <b>harness</b> <i>H</i>, the software layer that executes the actions <i>M</i> proposes and governs the agent&rsquo;s context, tools, memory, and control flow. <b>AIProver optimizes the full agent</b>: it post-trains <i>M</i> and evolves <i>H</i>.</div>
+  </div>
+  <div class="wide">
+    <div class="fighead wideh"><span class="fk">Walkthrough</span><span class="ft">Model and harness are optimized together: each round evolves the harness for the current model, then post-trains the model in it</span></div>
+    <div class="pipe reveal" id="pipe">
+      <div class="walk"><img src="static/aiprover_fullpipeline.png" alt="Overall post-training loop of AIProver: Phase 1 bootstraps the harness with HarnessEvolve and the model with SAM fine-tuning; Phase 2 interleaves RLSF post-training and HarnessEvolve for K rounds." width="838" height="694"><div class="spot" aria-hidden="true"></div></div>
+      <ol class="steps" aria-label="Walkthrough">
+        <li data-step="0" data-n="00"><b>The initial agent</b><i>A</i><sub>0</sub> = &lang;<i>M</i><sub>0</sub>, <i>H</i><sub>0</sub>&rang;: Leanstral-1.5 as <i>M</i><sub>0</sub>, and a seed harness <i>H</i><sub>0</sub> adapted from Mistral&rsquo;s Vibe with lean-lsp-mcp.</li>
+        <li data-step="1" data-n="01"><b>Phase 1 &middot; HarnessEvolve</b>Bootstrap the harness: evolve <i>H</i><sub>0</sub> into <i>H</i><sub>1</sub> under <i>M</i><sub>0</sub>. HarnessEvolve optimizes the whole control flow of the harness in an evolutionary search.</li>
+        <li data-step="2" data-n="02"><b>Phase 1 &middot; SAM fine-tuning</b>Bootstrap the model: SAM-tune <i>M</i><sub>0</sub> into <i>M</i><sub>1</sub>. SAM aligns NL and FL pairs in the LLM.</li>
+        <li data-step="3" data-n="03"><b>Phase 2 &middot; HarnessEvolve</b>With <i>M</i><sub><i>i</i></sub> frozen, evolve <i>H</i><sub><i>i</i></sub> into <i>H</i><sub><i>i</i>+1</sub>, re-tailoring the harness to the current model. Harness and model use disjoint training subsets.</li>
+        <li data-step="4" data-n="04"><b>Phase 2 &middot; Agentic RLSF</b>With <i>H</i><sub><i>i</i>+1</sub> frozen, RLSF post-trains <i>M</i><sub><i>i</i></sub> into <i>M</i><sub><i>i</i>+1</sub> on graded verifier reward, learning from partial successes.</li>
+        <li data-step="5" data-n="05"><b>Repeat <i>K</i> rounds, gated</b>&lang;<i>M</i><sub><i>i</i>+1</sub>, <i>H</i><sub><i>i</i>+1</sub>&rang; is kept only if its held-out fitness improves, else rolled back.</li>
+        <li class="ctl"><button type="button">Pause</button><span>Click a step to jump to it.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="wrap">
+    <p class="kicker">04 &middot; Components</p>
+    <h2>One graded reward and one certificate drive both the model&rsquo;s and the harness&rsquo;s search</h2>
+    <p class="lead reveal">Four <b>checks</b>, each presupposing the previous one, return a value and a <b>certificate</b>. The reward is RLSF&rsquo;s per-rollout signal and, averaged over tasks, a harness&rsquo;s fitness; the certificate is what HarnessEvolve&rsquo;s mutator reads.</p>
+    <div class="tiles four reveal">
+      <div class="tile"><span class="h">(1) Type-correctness &middot; TC</span>Lean accepts the file: every definition and tactic step resolves and the kernel type-checks the proof term.<span class="cert">Certificate: Lean&rsquo;s diagnostics verbatim.</span></div>
+      <div class="tile"><span class="h">(2) Completeness &middot; CP</span>No <code>sorry</code>, and no axioms beyond Lean&rsquo;s standard ones (<code>#print axioms</code>).<span class="cert">Certificate: the placeholder or the violating axiom.</span></div>
+      <div class="tile"><span class="h">(3) Semantic correctness &middot; SC</span>Logical equivalence to the gold theorem, proved in each direction with an extended BEq<sup>+</sup>: one direction gives <i>v</i><sub>SC</sub> = 0.5, both give 1.<span class="cert">Certificate: both verdicts.</span></div>
+      <div class="tile"><span class="h">(4) Length fidelity &middot; LF</span>How close the proof&rsquo;s length is to the gold one: a far shorter proof relies on heavy automation, a longer one meanders.<span class="cert">Certificate: the length ratio.</span></div>
+    </div>
+    <div class="tablewrap reveal"><table>
+      <thead><tr><th>Outcome</th><th>TC</th><th>CP</th><th>SC</th><th>Reward <i>r</i></th></tr></thead>
+      <tbody>
+        <tr><td>No answer</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td class="mono">0</td></tr>
+        <tr><td>Ill-typed</td><td>&#10007;</td><td>&ndash;</td><td>&ndash;</td><td class="mono">0.05</td></tr>
+        <tr><td>Incomplete proof</td><td>&#10003;</td><td>&#10007;</td><td><i>v</i><sub>SC</sub></td><td class="mono">0.15 + 0.35&thinsp;<i>v</i><sub>SC</sub></td></tr>
+        <tr><td>Complete proof</td><td>&#10003;</td><td>&#10003;</td><td><i>v</i><sub>SC</sub></td><td class="mono">0.30 + 0.60&thinsp;<i>v</i><sub>SC</sub></td></tr>
+        <tr><td>Solved</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td class="mono">1 &minus; 0.10&thinsp;(1 &minus; <i>v</i><sub>LF</sub>)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tnote">Reward ladder (Table 1 of the paper). A matched theorem outweighs completeness, as a flawless proof of the wrong theorem is not useful. The certificate lists the checks in ladder order, so the first failing check is the first to fix.</p>
+  </div>
+
+  <div class="wide">
+    <div class="split reveal">
+      <figure class="framed"><img src="static/SAM_pipeline.svg" alt="SAM fine-tuning: two forward passes give an NL view and an FL view, aligned by a contrastive loss alongside the language-modeling loss." loading="lazy" width="760" height="639"><figcaption><b>SAM:</b> contrastive NL&ndash;FL alignment.</figcaption></figure>
+      <div>
+        <p class="kicker">Model &middot; cold start</p>
+        <h3 class="tight">Semantic Alignment Model (SAM)</h3>
+        <ul class="props">
+          <li>A decoder-only LLM fine-tuned to represent <i>M</i><sub>NL</sub> and <i>M</i><sub>FL</sub> as the same mathematical object, which language modeling alone does not induce.</li>
+          <li>A contrastive term, optimized jointly with the language-modeling loss, aligns the two views in a shared semantic space; SAM remains a generative LLM.</li>
+          <li>Two forward passes yield the two views: the state at a reserved <code>[PRED]</code> token after the NL text, and the final state of the Lean text alone.</li>
+          <li><b>Effect.</b> The cosine of matched NL&ndash;FL pairs rises from 0.11 to 0.75; RLSF mostly keeps it (0.64).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split flip reveal">
+      <div>
+        <p class="kicker">Harness &middot; search</p>
+        <h3 class="tight">HarnessEvolve</h3>
+        <ul class="props">
+          <li>Evolves the harness while the model stays frozen. A harness is a program, so the search space is countably infinite.</li>
+          <li>The <b>search memory</b> is a tree rooted at the current harness: each node a harness with its fitness, certificates, and verdict; each edge the source diff that produced the child.</li>
+          <li>Every evaluated harness is kept, accepted or rejected, so the mutator learns which changes raised fitness and which to avoid, as conflict-driven clause learning does in SAT solvers.</li>
+        </ul>
+      </div>
+      <figure class="framed"><img src="static/HarEvo_pipeline.svg" alt="HarnessEvolve: a search-memory tree of accepted and rejected harnesses; parent selection, mutation by a coding agent, rollout, and acceptance." loading="lazy" width="403" height="400"><figcaption><b>HarnessEvolve</b> search.</figcaption></figure>
+    </div>
+    <ol class="stages reveal">
+      <li><b>Parent selection</b>An upper-confidence rule, as in UCB1 and UCT, balances exploiting high-fitness nodes against exploring rarely expanded ones.</li>
+      <li><b>Mutation</b>A frontier coding agent rewrites the parent into a child, guided by the certificates and by which edits in the tree raised fitness.</li>
+      <li><b>Rollout and fitness</b>The child runs on every training instance, <i>k</i> times each; the fitness is the mean reward.</li>
+      <li><b>Child acceptance</b>Accepted if it beats the best fitness so far, else rejected; kept in memory either way. After <i>R</i> rounds, the best harness goes to RLSF.</li>
+    </ol>
+    <div class="split reveal">
+      <figure class="framed"><img src="static/RL_pipeline.svg" alt="Agentic RLSF: multi-turn rollouts inside the frozen harness are scored by symbolic verifiers and optimized with GRPO." loading="lazy" width="437" height="231"><figcaption><b>Agentic RLSF:</b> post-training on verifier reward.</figcaption></figure>
+      <div>
+        <p class="kicker">Model &middot; post-training</p>
+        <h3 class="tight">Agentic reinforcement learning via symbolic feedback</h3>
+        <ul class="props">
+          <li>An episode is one run of the agent inside the frozen harness: reasoning, tool calls, and observations, turn after turn.</li>
+          <li>Only the Lean file it finally writes is rewarded, by sound symbolic tools, the Lean kernel and BEq<sup>+</sup>, instead of a learned reward model.</li>
+          <li>Optimized with GRPO; the objective applies only to tokens the model generated.</li>
+          <li><b>Why the ladder matters.</b> Under a binary verification reward, a group whose rollouts all fail or all succeed yields no gradient; the ladder separates ill-typed, incomplete, and complete proofs even within a failing group.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="locobench">
+  <div class="wrap">
+    <p class="kicker">05 &middot; Benchmark</p>
+    <h2>LoCoBench: 58.9k research-level instances, 771 of them with no Lean formalization online</h2>
+    <p class="lead reveal">Research-level mathematics in three fields: <i>algebraic structures</i>, <i>foundations, logic &amp; complexity</i>, and <i>number theory</i>.</p>
+  </div>
+  <div class="wide">
+    <figure class="framed reveal">
+      <img src="static/SEM_MoME_dataGenPipeline.png" alt="Data curation for LoCoBench: dependency analysis of the Lean and Mizar libraries and of the textbook, then informalization with semantic-equivalence feedback into LoCoBench-Train and LoCoBench-Val." loading="lazy" width="2762" height="1108">
+      <figcaption><b>Data curation for LoCoBench-Train and LoCoBench-Val.</b> Mathlib, CSLib, Mizar, and textbook theorem&ndash;proof pairs become standalone NL&ndash;FL instances.</figcaption>
+    </figure>
+    <div class="tiles four reveal">
+      <div class="tile"><span class="h">Sources</span>Mathlib and CSLib (18.8k Lean theorem+proof pairs, one standalone type-checked <code>.lean</code> file each), the Mizar Mathematical Library (40.1k pairs, one <code>.miz</code> file per theorem), and the 71 theorems of a bounded-arithmetic textbook.</div>
+      <div class="tile"><span class="h">Informalization</span>LLMs informalize far more accurately than they formalize. Each file is informalized by a coding agent in a feedback loop with CriticLeanGPT, an NL&ndash;FL faithfulness judge, until it passes.</div>
+      <div class="tile"><span class="h">Train/Val split</span>Val is out of distribution: the 100 longest-proof Mizar theorems per domain, from papers disjoint from Train, plus the 71 textbook theorems. Val proofs are about 8&times; ProofNet&rsquo;s.</div>
+      <div class="tile"><span class="h">Distillation</span>Lean labels for the remaining Mizar theorems in Train are distilled from a teacher model with verifier feedback: each must compile and pass a semantic check.</div>
+    </div>
+    <div class="tablewrap reveal"><table>
+        <thead><tr><th>Domain</th><th class="num">Train: Mathlib+CSLib<small>NL + Lean</small></th><th class="num">Train: MML<small>NL only</small></th><th class="num">Val<small>NL only</small></th><th class="num">Total</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="4">Algebraic structures</td><td class="num">28,432</td></tr>
+          <tr><td class="sub">Ring theory</td><td class="num">6,841</td><td class="num">3,303</td><td class="num">100</td><td></td></tr>
+          <tr><td class="sub">Group theory</td><td class="num">3,310</td><td class="num">14,778</td><td class="num">100</td><td></td></tr>
+          <tr class="group"><td colspan="4">Foundations, logic &amp; complexity</td><td class="num">14,010</td></tr>
+          <tr><td class="sub">Set theory</td><td class="num">2,871</td><td class="num">555</td><td class="num">100</td><td></td></tr>
+          <tr><td class="sub">Logic</td><td class="num">1,283</td><td class="num">2,637</td><td class="num">100</td><td></td></tr>
+          <tr><td class="sub">Computability</td><td class="num">938</td><td class="num">3,579</td><td class="num">100</td><td></td></tr>
+          <tr><td class="sub">Model theory</td><td class="num">819</td><td class="num">857</td><td class="num">100</td><td></td></tr>
+          <tr><td class="sub">Bounded arithmetic (textbook)</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">71</td><td></td></tr>
+          <tr class="group"><td colspan="4">Number theory</td><td class="num">16,471</td></tr>
+          <tr><td class="sub">Number theory</td><td class="num">2,695</td><td class="num">13,676</td><td class="num">100</td><td></td></tr>
+          <tr class="total"><td>Total</td><td class="num">18,757</td><td class="num">39,385</td><td class="num">771</td><td class="num">58,913</td></tr>
+        </tbody>
+      </table></div>
+    <p class="tnote">LoCoBench composition (Table 2 of the paper). Mathlib+CSLib entries carry gold Lean; MML entries are NL-only.</p>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <p class="kicker">06 &middot; Results</p>
+    <h2>Against 39 systems, AIProver beats every open-weight system standalone and lifts the frontier coding agents it serves</h2>
+    <p class="lead reveal">Pass@4 on LoCoBench-Val (771 instances) under three nested criteria: <b>TC</b>, the file compiles; <b>TC+SC</b>, the statement is also semantically correct; and <b>TC+SC with full proofs</b>, which also requires completeness. All 39 systems, in four families, per field and overall.</p>
+  </div>
+  <div class="wide">
+    <div class="tablewrap reveal full"><table class="full"><thead><tr><th rowspan="2" class="sys">System</th><th colspan="3" class="grp">Algebraic structures<small><i>n</i> = 200</small></th><th colspan="3" class="grp">Foundations, logic &amp; complexity<small><i>n</i> = 471</small></th><th colspan="3" class="grp">Number theory<small><i>n</i> = 100</small></th><th colspan="3" class="grp ov">Overall<small><i>n</i> = 771</small></th></tr><tr><th class="num g0">TC</th><th class="num">TC+SC</th><th class="num">Full</th><th class="num g0">TC</th><th class="num">TC+SC</th><th class="num">Full</th><th class="num g0">TC</th><th class="num">TC+SC</th><th class="num">Full</th><th class="num ov g0">TC</th><th class="num ov">TC+SC</th><th class="num ov">Full</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="13">AFPS models, single-turn</td></tr>
+<tr><td>Kimina-Autoformalizer-7B</td><td class="g0 num">52.0</td><td class="num">3.5</td><td class="num">0.0</td><td class="g0 num">57.3</td><td class="num">1.1</td><td class="num">0.0</td><td class="g0 num">80.0</td><td class="num">26.0</td><td class="num">0.0</td><td class="g0 num ov">58.9</td><td class="num ov">4.9</td><td class="num ov">0.0</td></tr>
+<tr><td>StepFun-Formalizer-7B</td><td class="g0 num">16.0</td><td class="num">5.5</td><td class="num">0.0</td><td class="g0 num">9.8</td><td class="num">1.5</td><td class="num">0.0</td><td class="g0 num">51.0</td><td class="num">26.0</td><td class="num">0.0</td><td class="g0 num ov">16.7</td><td class="num ov">5.7</td><td class="num ov">0.0</td></tr>
+<tr><td>Goedel-Prover-V2-32B</td><td class="g0 num">29.5</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num">56.5</td><td class="num">0.6</td><td class="num">0.6</td><td class="g0 num">22.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num ov">45.0</td><td class="num ov">0.4</td><td class="num ov">0.4</td></tr>
+<tr><td>DeepSeek-Prover-V2-7B</td><td class="g0 num">10.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num">12.7</td><td class="num">0.2</td><td class="num">0.2</td><td class="g0 num">7.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num ov">11.3</td><td class="num ov">0.1</td><td class="num ov">0.1</td></tr>
+<tr><td>Kimina-Prover-Distill-8B</td><td class="g0 num">13.0</td><td class="num">1.0</td><td class="num">1.0</td><td class="g0 num">15.1</td><td class="num">0.6</td><td class="num">0.6</td><td class="g0 num">15.0</td><td class="num">10.0</td><td class="num">10.0</td><td class="g0 num ov">14.5</td><td class="num ov">1.9</td><td class="num ov">1.9</td></tr>
+<tr><td>Kimina-Prover-RL-1.7B</td><td class="g0 num">1.5</td><td class="num">0.5</td><td class="num">0.5</td><td class="g0 num">1.5</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num">8.0</td><td class="num">7.0</td><td class="num">7.0</td><td class="g0 num ov">2.3</td><td class="num ov">1.0</td><td class="num ov">1.0</td></tr>
+<tr><td>Kimina-Autoformalizer-7B &rarr; Goedel-Prover-V2-32B</td><td class="g0 num">14.5</td><td class="num">1.0</td><td class="num">1.0</td><td class="g0 num">24.4</td><td class="num">0.2</td><td class="num">0.2</td><td class="g0 num">32.0</td><td class="num">10.0</td><td class="num">10.0</td><td class="g0 num ov">22.8</td><td class="num ov">1.7</td><td class="num ov">1.7</td></tr>
+<tr><td>Kimina-Autoformalizer-7B &rarr; DeepSeek-Prover-V2-7B</td><td class="g0 num">16.0</td><td class="num">1.5</td><td class="num">1.5</td><td class="g0 num">22.7</td><td class="num">0.2</td><td class="num">0.2</td><td class="g0 num">34.0</td><td class="num">11.0</td><td class="num">10.0</td><td class="g0 num ov">22.4</td><td class="num ov">1.9</td><td class="num ov">1.8</td></tr>
+<tr><td>Kimina-Autoformalizer-7B &rarr; Kimina-Prover-Distill-8B</td><td class="g0 num">12.0</td><td class="num">1.0</td><td class="num">1.0</td><td class="g0 num">23.4</td><td class="num">0.8</td><td class="num">0.8</td><td class="g0 num">28.0</td><td class="num">12.0</td><td class="num">12.0</td><td class="g0 num ov">21.0</td><td class="num ov">2.3</td><td class="num ov">2.3</td></tr>
+<tr><td>StepFun-Formalizer-7B &rarr; Goedel-Prover-V2-32B</td><td class="g0 num">10.0</td><td class="num">3.0</td><td class="num">3.0</td><td class="g0 num">6.2</td><td class="num">0.8</td><td class="num">0.8</td><td class="g0 num">18.0</td><td class="num">12.0</td><td class="num">8.0</td><td class="g0 num ov">8.7</td><td class="num ov">2.9</td><td class="num ov">2.3</td></tr>
+<tr><td>StepFun-Formalizer-7B &rarr; DeepSeek-Prover-V2-7B</td><td class="g0 num">18.5</td><td class="num">5.5</td><td class="num">0.0</td><td class="g0 num">10.6</td><td class="num">1.5</td><td class="num">0.0</td><td class="g0 num">56.0</td><td class="num">26.0</td><td class="num">1.0</td><td class="g0 num ov">18.5</td><td class="num ov">5.7</td><td class="num ov">0.1</td></tr>
+<tr><td>StepFun-Formalizer-7B &rarr; Kimina-Prover-Distill-8B</td><td class="g0 num">18.5</td><td class="num">5.5</td><td class="num">2.0</td><td class="g0 num">10.6</td><td class="num">1.5</td><td class="num">0.4</td><td class="g0 num">56.0</td><td class="num">26.0</td><td class="num">3.0</td><td class="g0 num ov">18.5</td><td class="num ov">5.7</td><td class="num ov">1.2</td></tr>
+<tr class="group"><td colspan="13">AFPS agents, multi-turn</td></tr>
+<tr><td>StepFun-Formlzr.-7B &rarr; Axiom AXLE (w/ GPT-OSS-120B)</td><td class="g0 num">18.5</td><td class="num">5.5</td><td class="num">4.5</td><td class="g0 num">13.8</td><td class="num">1.3</td><td class="num">0.8</td><td class="g0 num">61.0</td><td class="num">29.0</td><td class="num">12.0</td><td class="g0 num ov">21.1</td><td class="num ov">6.0</td><td class="num ov">3.2</td></tr>
+<tr><td>StepFun-Formlzr.-7B &rarr; Hilbert</td><td class="g0 num">17.5</td><td class="num">6.0</td><td class="num">5.0</td><td class="g0 num">10.6</td><td class="num">1.1</td><td class="num">0.6</td><td class="g0 num">56.0</td><td class="num">27.0</td><td class="num">17.0</td><td class="g0 num ov">18.3</td><td class="num ov">5.7</td><td class="num ov">3.9</td></tr>
+<tr><td>Leanstral-1.5-119B-A6B (no tools)</td><td class="g0 num">16.5</td><td class="num">5.5</td><td class="num">4.5</td><td class="g0 num">20.2</td><td class="num">2.3</td><td class="num">2.1</td><td class="g0 num">14.0</td><td class="num">5.0</td><td class="num">4.0</td><td class="g0 num ov">18.4</td><td class="num ov">3.5</td><td class="num ov">3.0</td></tr>
+<tr><td>Leanstral-1.5-119B-A6B (w/ tools)</td><td class="g0 num">21.0</td><td class="num">14.5</td><td class="num">14.5</td><td class="g0 num">29.3</td><td class="num">10.2</td><td class="num">10.2</td><td class="g0 num">31.0</td><td class="num">20.0</td><td class="num">20.0</td><td class="g0 num ov">27.4</td><td class="num ov">12.6</td><td class="num ov">12.6</td></tr>
+<tr><td>Aristotle</td><td class="g0 num">43.0</td><td class="num">25.0</td><td class="num">25.0</td><td class="g0 num">42.9</td><td class="num">13.6</td><td class="num">13.4</td><td class="g0 num">45.0</td><td class="num">29.0</td><td class="num">29.0</td><td class="g0 num ov">43.2</td><td class="num ov">18.5</td><td class="num ov">18.4</td></tr>
+<tr><td>Math-Inc OpenGauss (w/ Leanstral-1.5-119B-A6B)</td><td class="g0 num">62.0</td><td class="num">29.0</td><td class="num">28.5</td><td class="g0 num">54.8</td><td class="num">15.1</td><td class="num">14.9</td><td class="g0 num">60.0</td><td class="num">42.0</td><td class="num">39.0</td><td class="g0 num ov">57.3</td><td class="num ov">22.2</td><td class="num ov">21.5</td></tr>
+<tr><td class="sub">+ Codex (w/ GPT-5.5)</td><td class="g0 num">92.5</td><td class="num">23.5</td><td class="num">23.5</td><td class="g0 num">96.6</td><td class="num">16.8</td><td class="num">16.6</td><td class="g0 num">90.0</td><td class="num">32.0</td><td class="num">32.0</td><td class="g0 num ov">94.7</td><td class="num ov">20.5</td><td class="num ov">20.4</td></tr>
+<tr><td class="sub">+ Codex (w/ GPT-5.6-Sol)</td><td class="g0 num second">99.5</td><td class="num">59.0</td><td class="num">58.5</td><td class="g0 num">98.5</td><td class="num">29.9</td><td class="num">29.9</td><td class="g0 num second">99.0</td><td class="num">66.0</td><td class="num">65.0</td><td class="g0 num ov">98.8</td><td class="num ov">42.2</td><td class="num ov">41.9</td></tr>
+<tr><td class="sub">+ Claude Code (w/ Claude-Opus-4.7)</td><td class="g0 num second">99.5</td><td class="num">46.0</td><td class="num">43.0</td><td class="g0 num">99.2</td><td class="num">16.6</td><td class="num">15.9</td><td class="g0 num second">99.0</td><td class="num">55.0</td><td class="num">50.0</td><td class="g0 num second ov">99.2</td><td class="num ov">29.2</td><td class="num ov">27.4</td></tr>
+<tr><td class="sub">+ Claude Code (w/ Claude-Opus-5)</td><td class="g0 num">98.0</td><td class="num">67.5</td><td class="num">67.5</td><td class="g0 num second">99.4</td><td class="num">45.0</td><td class="num">45.0</td><td class="g0 num second">99.0</td><td class="num">73.0</td><td class="num">72.0</td><td class="g0 num ov">99.0</td><td class="num ov">54.5</td><td class="num ov">54.3</td></tr>
+<tr><td>Numina-Lean-Agent + Codex (w/ GPT-5.6-Sol)</td><td class="g0 num best">100.0</td><td class="num">56.0</td><td class="num">56.0</td><td class="g0 num best">100.0</td><td class="num">36.1</td><td class="num">35.9</td><td class="g0 num best">100.0</td><td class="num">62.0</td><td class="num">62.0</td><td class="g0 num best ov">100.0</td><td class="num ov">44.6</td><td class="num ov">44.5</td></tr>
+<tr><td class="sub">+ Claude Code (w/ Claude-Opus-5)</td><td class="g0 num best">100.0</td><td class="num">77.0</td><td class="num">77.0</td><td class="g0 num best">100.0</td><td class="num second">70.1</td><td class="num second">70.1</td><td class="g0 num best">100.0</td><td class="num">76.0</td><td class="num">75.0</td><td class="g0 num best ov">100.0</td><td class="num second ov">72.6</td><td class="num second ov">72.5</td></tr>
+<tr class="group"><td colspan="13">Foundation models, single-turn</td></tr>
+<tr><td>Qwen3-Coder-30B-A3B</td><td class="g0 num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num">1.5</td><td class="num">0.2</td><td class="num">0.2</td><td class="g0 num">1.0</td><td class="num">1.0</td><td class="num">0.0</td><td class="g0 num ov">1.0</td><td class="num ov">0.3</td><td class="num ov">0.1</td></tr>
+<tr><td>Gemma-3-27B</td><td class="g0 num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num">1.9</td><td class="num">0.2</td><td class="num">0.2</td><td class="g0 num">1.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num ov">1.3</td><td class="num ov">0.1</td><td class="num ov">0.1</td></tr>
+<tr><td>Qwen3-Coder-Next (80B-A3B)</td><td class="g0 num">3.0</td><td class="num">0.5</td><td class="num">0.5</td><td class="g0 num">1.3</td><td class="num">0.2</td><td class="num">0.2</td><td class="g0 num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="g0 num ov">1.6</td><td class="num ov">0.3</td><td class="num ov">0.3</td></tr>
+<tr><td>Llama-4-Maverick-17B-128E</td><td class="g0 num">1.0</td><td class="num">1.0</td><td class="num">1.0</td><td class="g0 num">4.7</td><td class="num">1.3</td><td class="num">1.3</td><td class="g0 num">3.0</td><td class="num">2.0</td><td class="num">2.0</td><td class="g0 num ov">3.5</td><td class="num ov">1.3</td><td class="num ov">1.3</td></tr>
+<tr><td>DeepSeek-V3.2 (685B)</td><td class="g0 num">2.5</td><td class="num">2.0</td><td class="num">2.0</td><td class="g0 num">5.9</td><td class="num">2.3</td><td class="num">2.3</td><td class="g0 num">4.0</td><td class="num">2.0</td><td class="num">2.0</td><td class="g0 num ov">4.8</td><td class="num ov">2.2</td><td class="num ov">2.2</td></tr>
+<tr><td>GPT-OSS-20B</td><td class="g0 num">33.0</td><td class="num">3.5</td><td class="num">3.5</td><td class="g0 num">61.4</td><td class="num">2.1</td><td class="num">2.1</td><td class="g0 num">30.0</td><td class="num">7.0</td><td class="num">6.0</td><td class="g0 num ov">49.9</td><td class="num ov">3.1</td><td class="num ov">3.0</td></tr>
+<tr><td>GPT-OSS-120B</td><td class="g0 num">20.5</td><td class="num">5.0</td><td class="num">5.0</td><td class="g0 num">42.5</td><td class="num">3.2</td><td class="num">3.0</td><td class="g0 num">21.0</td><td class="num">3.0</td><td class="num">3.0</td><td class="g0 num ov">34.0</td><td class="num ov">3.6</td><td class="num ov">3.5</td></tr>
+<tr><td>GPT-5.5</td><td class="g0 num">70.5</td><td class="num">29.5</td><td class="num">29.5</td><td class="g0 num">76.9</td><td class="num">20.0</td><td class="num">20.0</td><td class="g0 num">66.0</td><td class="num">40.0</td><td class="num">40.0</td><td class="g0 num ov">73.8</td><td class="num ov">25.0</td><td class="num ov">25.0</td></tr>
+<tr><td>GPT-5.6-Sol</td><td class="g0 num">55.5</td><td class="num">27.5</td><td class="num">27.5</td><td class="g0 num">67.5</td><td class="num">21.4</td><td class="num">21.4</td><td class="g0 num">62.0</td><td class="num">38.0</td><td class="num">38.0</td><td class="g0 num ov">63.7</td><td class="num ov">25.2</td><td class="num ov">25.2</td></tr>
+<tr><td>Claude-Opus-4.7</td><td class="g0 num">80.0</td><td class="num">17.0</td><td class="num">14.5</td><td class="g0 num">93.8</td><td class="num">8.7</td><td class="num">7.6</td><td class="g0 num">83.0</td><td class="num">35.0</td><td class="num">22.0</td><td class="g0 num ov">88.8</td><td class="num ov">14.3</td><td class="num ov">11.3</td></tr>
+<tr><td>Claude-Opus-5</td><td class="g0 num">85.5</td><td class="num">29.0</td><td class="num">29.0</td><td class="g0 num">92.8</td><td class="num">17.0</td><td class="num">16.8</td><td class="g0 num">81.0</td><td class="num">40.0</td><td class="num">40.0</td><td class="g0 num ov">89.4</td><td class="num ov">23.1</td><td class="num ov">23.0</td></tr>
+<tr class="group"><td colspan="13">Coding agents, multi-turn</td></tr>
+<tr><td>Codex (w/ GPT-5.5)</td><td class="g0 num">72.5</td><td class="num">33.5</td><td class="num">32.5</td><td class="g0 num">68.6</td><td class="num">14.4</td><td class="num">14.4</td><td class="g0 num">74.0</td><td class="num">43.0</td><td class="num">43.0</td><td class="g0 num ov">70.3</td><td class="num ov">23.1</td><td class="num ov">22.8</td></tr>
+<tr><td>Codex (w/ GPT-5.6-Sol)</td><td class="g0 num">95.0</td><td class="num">45.5</td><td class="num">45.0</td><td class="g0 num">98.5</td><td class="num">24.0</td><td class="num">23.6</td><td class="g0 num">94.0</td><td class="num">63.0</td><td class="num">62.0</td><td class="g0 num ov">97.0</td><td class="num ov">34.6</td><td class="num ov">34.1</td></tr>
+<tr><td>Claude Code (w/ Claude-Opus-4.7)</td><td class="g0 num">90.0</td><td class="num">22.5</td><td class="num">19.5</td><td class="g0 num">94.9</td><td class="num">10.6</td><td class="num">9.3</td><td class="g0 num">92.0</td><td class="num">44.0</td><td class="num">31.0</td><td class="g0 num ov">93.3</td><td class="num ov">18.0</td><td class="num ov">14.8</td></tr>
+<tr><td>Claude Code (w/ Claude-Opus-5)</td><td class="g0 num">89.5</td><td class="num">54.5</td><td class="num">54.5</td><td class="g0 num">94.3</td><td class="num">33.3</td><td class="num">33.3</td><td class="g0 num">88.0</td><td class="num">57.0</td><td class="num">57.0</td><td class="g0 num ov">92.2</td><td class="num ov">41.9</td><td class="num ov">41.9</td></tr>
+<tr class="group"><td colspan="13">Proposed (ours)</td></tr>
+<tr class="ours subhead"><td colspan="13">AIProver-Baseline (model = Leanstral-1.5-119B-A6B)</td></tr>
+<tr class="ours"><td class="sub">w/ Seed Harness</td><td class="g0 num">59.5</td><td class="num">24.5</td><td class="num">20.0</td><td class="g0 num">54.6</td><td class="num">11.7</td><td class="num">10.4</td><td class="g0 num">68.0</td><td class="num">49.0</td><td class="num">32.0</td><td class="g0 num ov">57.6</td><td class="num ov">19.8</td><td class="num ov">15.7</td></tr>
+<tr class="ours"><td class="sub">w/ HarnessEvolve</td><td class="g0 num">90.0</td><td class="num">37.5</td><td class="num">28.0</td><td class="g0 num">80.9</td><td class="num">18.5</td><td class="num">15.7</td><td class="g0 num">90.0</td><td class="num">59.0</td><td class="num">44.0</td><td class="g0 num ov">84.4</td><td class="num ov">28.7</td><td class="num ov">22.6</td></tr>
+<tr class="ours"><td>AIProver (SAM + Interleaved RL/HarnessEvolve)</td><td class="g0 num">97.5</td><td class="num">50.0</td><td class="num">50.0</td><td class="g0 num">93.8</td><td class="num">24.6</td><td class="num">24.6</td><td class="g0 num">94.0</td><td class="num">85.0</td><td class="num">67.0</td><td class="g0 num ov">94.8</td><td class="num ov">39.0</td><td class="num ov">36.7</td></tr>
+<tr class="ours"><td class="sub">+ Codex (w/ GPT-5.6-Sol)</td><td class="g0 num">95.0</td><td class="num second">85.5</td><td class="num second">85.5</td><td class="g0 num best">100.0</td><td class="num">46.1</td><td class="num">46.1</td><td class="g0 num best">100.0</td><td class="num best">93.0</td><td class="num best">93.0</td><td class="g0 num ov">98.7</td><td class="num ov">62.4</td><td class="num ov">62.4</td></tr>
+<tr class="ours"><td class="sub">+ Claude Code (w/ Claude-Opus-5)</td><td class="g0 num best">100.0</td><td class="num best">95.0</td><td class="num best">95.0</td><td class="g0 num best">100.0</td><td class="num best">70.7</td><td class="num best">70.7</td><td class="g0 num best">100.0</td><td class="num second">92.0</td><td class="num second">92.0</td><td class="g0 num best ov">100.0</td><td class="num best ov">79.8</td><td class="num best ov">79.8</td></tr>
+</tbody></table></div>
+    <p class="tnote">Table 3 of the paper: pass@4 (%) per field and overall. <b>TC</b>: the file compiles. <b>TC+SC</b>: the statement is also semantically correct, with or without <code>sorry</code>. <b>Full</b>: TC+SC with full proofs, i.e. complete. <b>Bold</b> = best, <u>underline</u> = second best per column.</p>
+  </div>
+  <div class="wrap">
+    <div class="findings reveal">
+      <div class="finding">
+        <span class="h">As a standalone agent</span>
+        <ol>
+          <li><b>Existing open-weight models are far from research-level AFPS without a Lean-tailored harness.</b> Every open-weight AFPS or foundation model stays below 3.9% TC+SC; AIProver raises this nearly tenfold to 36.7%.</li>
+          <li><b>It outperforms frontier LLMs and agents.</b> GPT-5.6-Sol (25.2%), Aristotle (18.4%), and Codex (34.1%); only Claude Code (41.9%) is higher.</li>
+          <li><b>The gain is from post-training and the evolved harness.</b> From the same Leanstral-1.5 base, it outperforms OpenGauss on each field (36.7% vs. 21.5%), and its 67.0% on number theory is above Codex (62.0%) and Claude Code (57.0%).</li>
+        </ol>
+      </div>
+      <div class="finding">
+        <span class="h">As a skill for frontier coding agents</span>
+        <ol>
+          <li><b>AIProver lifts both hosts more than prior harnesses.</b> Claude Code goes from 41.9% to 79.8% (vs. 72.5% with Numina-Lean-Agent, 54.3% with OpenGauss) and Codex from 34.1% to 62.4% (vs. 44.5%, 41.9%).</li>
+          <li><b>The gain comes from AIProver, rather than the host.</b> It adds 28.3% to Codex and 37.9% to Claude Code, whereas Numina-Lean-Agent adds 10.4% and 30.6% and OpenGauss 7.8% and 12.4%, so the weaker host gains almost three times more from AIProver than from either prior agent.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="kicker">Ablation</p>
+    <h3 class="tight">What does each component add?</h3>
+    <div class="ladder reveal">
+      <div class="rung"><span class="t">Leanstral-1.5 w/ tools</span><span class="k">27.4<small>% TC</small></span><span class="k2">12.6% full proofs</span><span class="l">The base model with Lean tools, before any AIProver component.</span></div>
+      <div class="rung"><span class="t">+ seed harness</span><span class="k">57.6<small>% TC</small></span><span class="k2">15.7% full proofs</span><span class="l">Wrapping <i>M</i><sub>0</sub> in <i>H</i><sub>0</sub>.</span></div>
+      <div class="rung"><span class="t">+ HarnessEvolve</span><span class="k">84.4<small>% TC</small></span><span class="k2">22.6% full proofs</span><span class="l">Evolving <i>H</i><sub>0</sub> at fixed <i>M</i><sub>0</sub>: the harness alone mostly fixes compilation, motivating post-training.</span></div>
+      <div class="rung final"><span class="t">+ SAM, interleaved RLSF/HarnessEvolve</span><span class="k">94.8<small>% TC</small></span><span class="k2">36.7% full proofs</span><span class="l">Post-training in the evolved harness.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="analysis">
+  <div class="wrap">
+    <p class="kicker">07 &middot; Analysis</p>
+    <h2>Inside SAM&rsquo;s aligned space</h2>
+    <p class="lead reveal">SAM&rsquo;s role is the aligned space that initializes RLSF and HarnessEvolve. Two views of that space: 150 held-out pairs, and four related training lemmas.</p>
+  </div>
+  <div class="wide">
+    <figure class="framed reveal">
+      <img src="static/latent_pairmap_raw4.png" alt="Informal and formal views of 150 held-out pairs in the first three principal components of four models: the base and the λ = 0 (SFT) ablation form two separate clouds; in SAM each informal view sits near its own formal view; after RLSF the matched views stay paired with a shared offset." loading="lazy" width="3400" height="850">
+      <figcaption><b>The aligned space in raw views.</b> Informal (circles) and formal (triangles) views of 150 held-out pairs, each pair joined, colored by field. In the base and the &lambda;&nbsp;=&nbsp;0 (SFT) ablation the two views form separate clouds and a matched pair is no closer than an unmatched one (cosine 0.11 against 0.11, and 0.13 against 0.12). In SAM each informal view sits near its own formal view (0.75 against 0.32 unmatched) and the space is organized by field. After RLSF the matched views are separated by a shared offset and stay paired (0.64 against 0.31).</figcaption>
+    </figure>
+    <div class="split flip reveal">
+      <div>
+        <h3 class="tight">Relations between lemmas carry across the two languages</h3>
+        <p>Four Mathlib lemmas about pre-games, related by two substitutions (multiplicative to additive, commutative to associative), in SAM&rsquo;s head space. Each lemma&rsquo;s Lean and English views nearly coincide, so the views form matching parallelograms, with edge cosines 0.74 and 0.78 in the full space.</p>
+      </div>
+      <figure class="framed"><img src="static/latent_analogy_plot.svg" alt="Four related Mathlib lemmas: their Lean and English views in SAM's head space form matching parallelograms." loading="lazy" width="230" height="210"><figcaption><b>Four related lemmas in SAM&rsquo;s semantic encoder.</b> Solid edges: multiplicative to additive; dashed: commutative to associative; dotted lines join the two views of a lemma.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <p class="kicker">08 &middot; Cost</p>
+    <h2>Higher accuracy at lower cost</h2>
+    <p class="lead reveal">Cost per attempt over the same 3,084 attempts: the host coding agent&rsquo;s tokens at list prices, plus the GPU time that serves the open-weight model.</p>
+  </div>
+  <div class="wide">
+    <div class="chartwrap reveal" id="costwrap">
+      <div class="fighead"><span class="fk">Cost</span><span class="ft">AIProver forms the accuracy&ndash;cost Pareto frontier</span></div>
+      <div class="chartcol">
+      <svg class="chart" viewBox="0 0 760 400" role="group" data-stage="3" aria-label="Accuracy versus cost per attempt for ten configurations; AIProver forms the accuracy-cost Pareto frontier.">
+<g class="s3"><polygon class="region" points="156.9,350.0 156.9,245.7 320.7,245.7 320.7,145.3 537.1,145.3 537.1,77.4 738.0,77.4 738.0,350.0" fill="#f0eee8"/>
+<polyline class="front" style="--L:752" points="156.9,245.7 320.7,245.7 320.7,145.3 537.1,145.3 537.1,77.4 738.0,77.4" fill="none" stroke="#c9c6bb" stroke-width="1.2"/>
+<text class="rlab" x="728.7" y="326.6" text-anchor="end" font-size="14.5" font-style="italic" fill="#5a5f69">costlier and less accurate than AIProver</text></g>
+<line x1="58" y1="310.9" x2="738" y2="310.9" stroke="#ecebe5" stroke-width="1"/>
+<text x="48" y="314.9" text-anchor="end" font-size="15" fill="#454a55">20</text>
+<line x1="58" y1="232.8" x2="738" y2="232.8" stroke="#ecebe5" stroke-width="1"/>
+<text x="48" y="236.8" text-anchor="end" font-size="15" fill="#454a55">40</text>
+<line x1="58" y1="154.7" x2="738" y2="154.7" stroke="#ecebe5" stroke-width="1"/>
+<text x="48" y="158.7" text-anchor="end" font-size="15" fill="#454a55">60</text>
+<line x1="58" y1="76.6" x2="738" y2="76.6" stroke="#ecebe5" stroke-width="1"/>
+<text x="48" y="80.6" text-anchor="end" font-size="15" fill="#454a55">80</text>
+<text x="58.0" y="368" text-anchor="middle" font-size="15" fill="#454a55">0</text>
+<text x="212.5" y="368" text-anchor="middle" font-size="15" fill="#454a55">0.5</text>
+<text x="367.1" y="368" text-anchor="middle" font-size="15" fill="#454a55">1</text>
+<text x="521.6" y="368" text-anchor="middle" font-size="15" fill="#454a55">1.5</text>
+<text x="676.2" y="368" text-anchor="middle" font-size="15" fill="#454a55">2</text>
+<line x1="58" y1="18" x2="58" y2="350" stroke="#c9c6bb" stroke-width="1"/><line x1="58" y1="350" x2="738" y2="350" stroke="#c9c6bb" stroke-width="1"/>
+<text x="398.0" y="394" text-anchor="middle" font-size="15.5" fill="#454a55">Cost per attempt (USD)</text>
+<text transform="translate(14 184.0) rotate(-90)" text-anchor="middle" font-size="15.5" fill="#454a55">TC+SC, full proofs (%)</text>
+<line class="lift" x1="156.9" y1="289.1" x2="156.9" y2="262.7" stroke="#737373" stroke-width="1.6" stroke-linecap="round" style="--L:28;--d:.1s"/><line class="lift" x1="232.5" y1="244.0" x2="309.4" y2="158.0" stroke="#2a78d6" stroke-width="1.6" stroke-linecap="round" style="--L:117;--d:.3s"/><line class="lift" x1="321.8" y1="216.7" x2="522.8" y2="86.6" stroke="#e08a1e" stroke-width="1.6" stroke-linecap="round" style="--L:241;--d:.5s"/><g class="mark" data-stage="3" data-host="none" data-agent="AIProver" style="--d:0.0s"><circle class="ping" cx="156.9" cy="245.7" r="12" fill="none" stroke="#737373" stroke-width="2"/><circle cx="156.9" cy="245.7" r="12" fill="#737373" stroke="#fff" stroke-width="2.5"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="151.1" y1="245.7" x2="162.7" y2="245.7"/><line x1="156.9" y1="239.9" x2="156.9" y2="251.5"/><line x1="152.8" y1="241.6" x2="161.0" y2="249.8"/><line x1="152.8" y1="249.8" x2="161.0" y2="241.6"/></g></g><circle class="hit" data-stage="3" data-host="none" data-agent="AIProver" cx="156.9" cy="245.7" r="18" data-name="AIProver, standalone" data-val="36.7% at $0.32 per attempt" data-color="#737373" data-sub="standalone, GPUs only"/>
+<g class="mark" data-stage="2" data-host="none" data-agent="OpenGauss" style="--d:0.0s"><rect x="145.9" y="294.1" width="22" height="22" fill="#fff" stroke="#737373" stroke-width="2.6"/><g stroke="#737373" stroke-width="2.2" stroke-linecap="round"><line x1="151.3" y1="305.1" x2="162.5" y2="305.1"/><line x1="156.9" y1="299.5" x2="156.9" y2="310.7"/><line x1="152.9" y1="301.1" x2="160.9" y2="309.1"/><line x1="152.9" y1="309.1" x2="160.9" y2="301.1"/></g></g><circle class="hit" data-stage="2" data-host="none" data-agent="OpenGauss" cx="156.9" cy="305.1" r="18" data-name="OpenGauss, standalone" data-val="21.5% at $0.32 per attempt" data-color="#737373" data-sub="standalone, GPUs only"/>
+<g class="mark" data-stage="1" data-host="cdx" data-agent="host" style="--d:0.0s"><g stroke="#fff" stroke-width="8" stroke-linecap="round"><line x1="211.8" y1="255.9" x2="231.8" y2="255.9"/><line x1="221.8" y1="245.9" x2="221.8" y2="265.9"/></g><g stroke="#2a78d6" stroke-width="4" stroke-linecap="round"><line x1="211.8" y1="255.9" x2="231.8" y2="255.9"/><line x1="221.8" y1="245.9" x2="221.8" y2="265.9"/></g></g><circle class="hit" data-stage="1" data-host="cdx" data-agent="host" cx="221.8" cy="255.9" r="18" data-name="Codex alone (GPT-5.6-Sol)" data-val="34.1% at $0.53 per attempt" data-color="#2a78d6" data-sub="host: Codex (GPT-5.6-Sol)"/>
+<g class="mark" data-stage="3" data-host="cdx" data-agent="AIProver" style="--d:0.16s"><circle class="ping" cx="320.7" cy="145.3" r="12" fill="none" stroke="#2a78d6" stroke-width="2"/><circle cx="320.7" cy="145.3" r="12" fill="#2a78d6" stroke="#fff" stroke-width="2.5"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="314.9" y1="145.3" x2="326.5" y2="145.3"/><line x1="320.7" y1="139.5" x2="320.7" y2="151.1"/></g></g><circle class="hit" data-stage="3" data-host="cdx" data-agent="AIProver" cx="320.7" cy="145.3" r="18" data-name="AIProver + Codex" data-val="62.4% at $0.85 per attempt" data-color="#2a78d6" data-sub="host: Codex (GPT-5.6-Sol)"/>
+<g class="mark" data-stage="2" data-host="cdx" data-agent="OpenGauss" style="--d:0.12s"><rect x="371.5" y="214.4" width="22" height="22" fill="#fff" stroke="#2a78d6" stroke-width="2.6"/><g stroke="#2a78d6" stroke-width="2.2" stroke-linecap="round"><line x1="376.9" y1="225.4" x2="388.1" y2="225.4"/><line x1="382.5" y1="219.8" x2="382.5" y2="231.0"/></g></g><circle class="hit" data-stage="2" data-host="cdx" data-agent="OpenGauss" cx="382.5" cy="225.4" r="18" data-name="OpenGauss + Codex" data-val="41.9% at $1.05 per attempt" data-color="#2a78d6" data-sub="host: Codex (GPT-5.6-Sol)"/>
+<g class="mark" data-stage="2" data-host="cdx" data-agent="Numina-Lean-Agent" style="--d:0.24s"><polygon points="391.8,201.7 404.3,224.7 379.3,224.7" fill="#fff" stroke="#2a78d6" stroke-width="2.6"/><g stroke="#2a78d6" stroke-width="2" stroke-linecap="round"><line x1="387.2" y1="217.8" x2="396.4" y2="217.8"/><line x1="391.8" y1="213.2" x2="391.8" y2="222.4"/></g></g><circle class="hit" data-stage="2" data-host="cdx" data-agent="Numina-Lean-Agent" cx="391.8" cy="215.2" r="18" data-name="Numina-Lean-Agent + Codex" data-val="44.5% at $1.08 per attempt" data-color="#2a78d6" data-sub="host: Codex (GPT-5.6-Sol)"/>
+<g class="mark" data-stage="1" data-host="cc" data-agent="host" style="--d:0.16s"><g stroke="#fff" stroke-width="8" stroke-linecap="round"><line x1="300.9" y1="217.9" x2="315.9" y2="232.9"/><line x1="300.9" y1="232.9" x2="315.9" y2="217.9"/></g><g stroke="#e08a1e" stroke-width="4" stroke-linecap="round"><line x1="300.9" y1="217.9" x2="315.9" y2="232.9"/><line x1="300.9" y1="232.9" x2="315.9" y2="217.9"/></g></g><circle class="hit" data-stage="1" data-host="cc" data-agent="host" cx="308.4" cy="225.4" r="18" data-name="Claude Code alone (Opus 5)" data-val="41.9% at $0.81 per attempt" data-color="#e08a1e" data-sub="host: Claude Code (Opus 5)"/>
+<g class="mark" data-stage="3" data-host="cc" data-agent="AIProver" style="--d:0.32s"><circle class="ping" cx="537.1" cy="77.4" r="12" fill="none" stroke="#e08a1e" stroke-width="2"/><circle cx="537.1" cy="77.4" r="12" fill="#e08a1e" stroke="#fff" stroke-width="2.5"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="532.8" y1="73.1" x2="541.5" y2="81.8"/><line x1="532.8" y1="81.8" x2="541.5" y2="73.1"/></g></g><circle class="hit" data-stage="3" data-host="cc" data-agent="AIProver" cx="537.1" cy="77.4" r="18" data-name="AIProver + Claude Code" data-val="79.8% at $1.55 per attempt" data-color="#e08a1e" data-sub="host: Claude Code (Opus 5)"/>
+<g class="mark" data-stage="2" data-host="cc" data-agent="OpenGauss" style="--d:0.36s"><rect x="603.4" y="166.0" width="22" height="22" fill="#fff" stroke="#e08a1e" stroke-width="2.6"/><g stroke="#e08a1e" stroke-width="2.2" stroke-linecap="round"><line x1="610.2" y1="172.8" x2="618.6" y2="181.2"/><line x1="610.2" y1="181.2" x2="618.6" y2="172.8"/></g></g><circle class="hit" data-stage="2" data-host="cc" data-agent="OpenGauss" cx="614.4" cy="177.0" r="18" data-name="OpenGauss + Claude Code" data-val="54.3% at $1.80 per attempt" data-color="#e08a1e" data-sub="host: Claude Code (Opus 5)"/>
+<g class="mark" data-stage="2" data-host="cc" data-agent="Numina-Lean-Agent" style="--d:0.48s"><polygon points="685.5,92.4 698.0,115.4 673.0,115.4" fill="#fff" stroke="#e08a1e" stroke-width="2.6"/><g stroke="#e08a1e" stroke-width="2" stroke-linecap="round"><line x1="682.0" y1="105.0" x2="689.0" y2="112.0"/><line x1="682.0" y1="112.0" x2="689.0" y2="105.0"/></g></g><circle class="hit" data-stage="2" data-host="cc" data-agent="Numina-Lean-Agent" cx="685.5" cy="105.9" r="18" data-name="Numina-Lean-Agent + Claude Code" data-val="72.5% at $2.03 per attempt" data-color="#e08a1e" data-sub="host: Claude Code (Opus 5)"/>
+<g class="s3v"><g class="vlab" style="--d:.35s"><text x="138.9" y="242.2" text-anchor="end" font-size="17" font-weight="700" fill="#15161a">36.7%</text><text x="138.9" y="260.7" text-anchor="end" font-size="14.5" font-weight="500" fill="#454a55">$0.32</text></g>
+<g class="vlab" style="--d:.55s"><text x="302.7" y="141.8" text-anchor="end" font-size="17" font-weight="700" fill="#15161a">62.4%</text><text x="302.7" y="160.3" text-anchor="end" font-size="14.5" font-weight="500" fill="#454a55">$0.85</text></g>
+<g class="vlab" style="--d:.75s"><text x="519.1" y="73.9" text-anchor="end" font-size="17" font-weight="700" fill="#15161a">79.8%</text><text x="519.1" y="92.4" text-anchor="end" font-size="14.5" font-weight="500" fill="#454a55">$1.55</text></g>
+</g></svg>
+      <div class="keys">
+      <div class="key" role="group" aria-label="Key: host">
+        <span class="kl">Host (symbol):</span><span data-host="none"><svg viewBox="0 0 20 20" aria-hidden="true"><g stroke="#737373" stroke-width="2.2" stroke-linecap="round"><line x1="4.0" y1="10.0" x2="16.0" y2="10.0"/><line x1="10.0" y1="4.0" x2="10.0" y2="16.0"/><line x1="5.7" y1="5.7" x2="14.3" y2="14.3"/><line x1="5.7" y1="14.3" x2="14.3" y2="5.7"/></g></svg>standalone</span><span data-host="cdx"><svg viewBox="0 0 20 20" aria-hidden="true"><g stroke="#2a78d6" stroke-width="2.4" stroke-linecap="round"><line x1="4.0" y1="10.0" x2="16.0" y2="10.0"/><line x1="10.0" y1="4.0" x2="10.0" y2="16.0"/></g></svg>Codex (GPT-5.6-Sol)</span><span data-host="cc"><svg viewBox="0 0 20 20" aria-hidden="true"><g stroke="#e08a1e" stroke-width="2.4" stroke-linecap="round"><line x1="5.5" y1="5.5" x2="14.5" y2="14.5"/><line x1="5.5" y1="14.5" x2="14.5" y2="5.5"/></g></svg>Claude Code (Opus 5)</span>
+      </div>
+      <div class="key" role="group" aria-label="Key: Lean agent">
+        <span class="kl">Lean agent (shape):</span><span data-agent="AIProver"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#15161a"/></svg>AIProver</span><span data-agent="Numina-Lean-Agent"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2 18,16 2,16" fill="#fff" stroke="#15161a" stroke-width="1.8"/></svg>Numina-Lean-Agent</span><span data-agent="OpenGauss"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="#fff" stroke="#15161a" stroke-width="1.8"/></svg>OpenGauss</span>
+      </div>
+      </div>
+      </div>
+      <ol class="steps" aria-label="How to read the chart">
+        <li data-step="0" data-n="01"><b>Frontier coding agents alone</b>Codex (GPT-5.6-Sol) reaches 34.1% at $0.53 per attempt; Claude Code (Opus 5) 41.9% at $0.81.</li>
+        <li data-step="1" data-n="02"><b>Prior Lean agents</b>Standalone, OpenGauss reaches 21.5% at $0.32, GPUs only. As skills, Numina-Lean-Agent and OpenGauss lift both hosts at a higher cost per attempt: 44.5% at $1.08 and 41.9% at $1.05 with Codex; 72.5% at $2.03 and 54.3% at $1.80 with Claude Code.</li>
+        <li data-step="2" data-n="03"><b>AIProver</b>36.7% at the same $0.32 standalone; 62.4% at $0.85 with Codex; 79.8% at $1.55 with Claude Code: more accurate and cheaper than Numina-Lean-Agent in both roles. Every other configuration lies in the shaded region, costlier and less accurate than AIProver, so AIProver forms the accuracy&ndash;cost Pareto frontier.</li>
+        <li class="ctl"><button type="button">Replay</button><span>Click a step to jump to it.</span></li>
+      </ol>
+    </div>
+    <p class="tnote">Hover a point for its configuration.</p>
+    <div class="cost3 reveal">
+      <div class="c"><span class="h"><i class="sw-none"></i>Standalone</span><span class="big">36.7<small>%</small></span><span class="at">at $0.32 per attempt</span><span class="vs">OpenGauss: 21.5% at the same $0.32. Both run their models on local GPUs.</span></div>
+      <div class="c"><span class="h"><i class="sw-cdx"></i>With Codex</span><span class="big">62.4<small>%</small></span><span class="at">at $0.85 per attempt</span><span class="vs">Numina-Lean-Agent: 44.5% at $1.08. OpenGauss: 41.9% at $1.05. More accurate and <b>21% and 19% cheaper</b>.</span></div>
+      <div class="c"><span class="h"><i class="sw-cc"></i>With Claude Code</span><span class="big">79.8<small>%</small></span><span class="at">at $1.55 per attempt</span><span class="vs">Numina-Lean-Agent: 72.5% at $2.03. OpenGauss: 54.3% at $1.80. More accurate and <b>24% and 14% cheaper</b>.</span></div>
+    </div>
+    <p class="tnote">The host coding agent offloads Lean work to AIProver, a Lean-specialist sub-agent on local GPUs, so it spends fewer tokens and gains accuracy.</p>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap">
+    <p class="kicker">09 &middot; Cite</p>
+    <h2>BibTeX</h2>
+    <p class="cite reveal">If you find AIProver or LoCoBench useful in your research, please cite <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">the paper</a>.</p>
+    <div class="bibwrap reveal">
+      <button type="button" class="copybtn">Copy</button>
+<pre class="bibtex">@article{jana2026aiprover,
+  title   = {{AIProver}: Agentic Auto-Formalization of Mathematical Research via
+             Certificate-Driven Evolving Harness},
+  author  = {Jana, Prithwish and Hoang, Viet Bach and Luna, Logan and Pati, Viresh and
+             Singirikonda, Akash and Xie, Cy and Carbone, Lisa and Chen, Wuyang and
+             Moreira, Walter and Stubbs, Joe and Vishwanath, Sriram and Ganesh, Vijay},
+  journal = {arXiv preprint arXiv:2610.05367},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2610.05367}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">AIProver &middot; 2026 &middot; <a href="https://jprithwish.github.io/">jprithwish.github.io</a></div>
+</footer>
+
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+<script src="app.js?v=20261004b" defer></script>
+</body>
+</html>

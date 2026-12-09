@@ -1,38 +1,64 @@
-/* AIProver project page: nav, scroll-spy, reveal, Fig. 1 spotlight walkthrough, chart tooltips, copy. Progressive: the page reads without JS. */
+/* AIProver project page: tabs, nav, scroll-spy, reveal, spotlight walkthroughs, chart tooltips, copy. Progressive: the page reads without JS. */
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* nav + scroll-spy */
-  var nav = document.getElementById('nav');
-  var progress = nav ? nav.querySelector('.progress') : null;
-  var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('.links a[href^="#"]')) : [];
-  var rail = document.getElementById('rail');
-  var marker = rail ? rail.querySelector('.rail-marker') : null;
-  var railLinks = rail ? Array.prototype.slice.call(rail.querySelectorAll('a[href^="#"]')) : [];
-  var spied = links.concat(railLinks).map(function (a) { return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) }; }).filter(function (s) { return s.el; });
+  /* tabs: one panel at a time, chosen by the URL hash. #orchestration and #harness pick a tab; any section id (say #results) opens the tab that holds it. */
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tabLinks = Array.prototype.slice.call(document.querySelectorAll('.tabs a[data-panel]'));
+  var spies = {}, active = null;
+  panels.forEach(function (panel) {
+    var nav = panel.querySelector('.nav'), rail = panel.querySelector('.rail');
+    var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('.links a[href^="#"]')) : [];
+    var railLinks = rail ? Array.prototype.slice.call(rail.querySelectorAll('a[href^="#"]')) : [];
+    spies[panel.id] = {
+      nav: nav, rail: rail, railLinks: railLinks,
+      progress: nav ? nav.querySelector('.progress') : null,
+      marker: rail ? rail.querySelector('.rail-marker') : null,
+      spied: links.concat(railLinks).map(function (a) { return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) }; }).filter(function (x) { return x.el; })
+    };
+  });
   var pending = false;
   function update() {
     pending = false;
-    if (nav) nav.classList.toggle('show', window.scrollY > 320);
-    if (rail) rail.classList.toggle('show', window.scrollY > 320);
-    if (progress) { var max = document.documentElement.scrollHeight - window.innerHeight; progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')'; }
+    var S = active && spies[active.id]; if (!S) return;
+    if (S.nav) S.nav.classList.toggle('show', window.scrollY > 320);
+    if (S.rail) S.rail.classList.toggle('show', window.scrollY > 320);
+    if (S.progress) { var max = document.documentElement.scrollHeight - window.innerHeight; S.progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')'; }
     var cur = null;
-    spied.forEach(function (s) { if (s.el.getBoundingClientRect().top <= 100) cur = s; });
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) cur = spied[spied.length - 1];
+    S.spied.forEach(function (x) { if (x.el.getBoundingClientRect().top <= 130) cur = x; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2 && S.spied.length) cur = S.spied[S.spied.length - 1];
     var curId = cur ? cur.el.id : null;
-    spied.forEach(function (s) { s.a.classList.toggle('active', !!curId && s.el.id === curId); });
-    if (rail) {
-      rail.classList.toggle('has-current', !!curId);
-      railLinks.forEach(function (a) {
+    S.spied.forEach(function (x) { x.a.classList.toggle('active', !!curId && x.el.id === curId); });
+    if (S.rail) {
+      S.rail.classList.toggle('has-current', !!curId);
+      S.railLinks.forEach(function (a) {
         var on = !!curId && a.getAttribute('href') === '#' + curId;
-        if (on && marker) { marker.style.height = (a.offsetHeight - 10) + 'px'; marker.style.transform = 'translateY(' + (a.offsetTop + 5) + 'px)'; }
+        if (on && S.marker) { S.marker.style.height = (a.offsetHeight - 10) + 'px'; S.marker.style.transform = 'translateY(' + (a.offsetTop + 5) + 'px)'; }
       });
     }
   }
+  function activate(panel) {
+    active = panel;
+    panels.forEach(function (p) { p.classList.toggle('active', p === panel); });
+    tabLinks.forEach(function (a) { if (a.dataset.panel === panel.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (panel.dataset.title) document.title = panel.dataset.title;
+    update();
+  }
+  function route(initial) {
+    var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var el = id ? document.getElementById(id) : null;
+    var panel = el ? el.closest('.panel') : null;
+    var changed = !!panel && panel !== active;
+    activate(panel || active || panels[0]);
+    if (el && el.classList.contains('panel')) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (el && (changed || initial)) el.scrollIntoView({ behavior: 'instant' });
+    else if (!el && changed) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', function () { route(false); });
   window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
-  update();
+  route(true);
 
   /* reveal on scroll */
   var targets = document.querySelectorAll('.reveal');
@@ -45,14 +71,11 @@
     targets.forEach(function (el) { io.observe(el); });
   }
 
-  /* Fig. 1 walkthrough: a spotlight moves over the paper's figure, driven by the step list */
-  var pipe = document.getElementById('pipe');
-  if (pipe) {
+  /* walkthroughs: a spotlight moves over a figure, driven by the step list. Each step carries its box as data-region="left,top,width,height" (percent of the figure). */
+  function initPipe(pipe) {
     var steps = Array.prototype.slice.call(pipe.querySelectorAll('.steps li[data-step]'));
     var spot = pipe.querySelector('.spot');
-    var regions = [ /* percent boxes on the (frame-cropped, 838x694) figure: left, top, width, height */
-      [0.6, 6.6, 17.8, 41.2], [17.4, 6.6, 37.7, 41.2], [55.0, 6.6, 44.7, 42.2], [14.3, 54.0, 40.7, 40.1], [55.0, 54.0, 24.4, 38.1], [79.5, 45.7, 20.2, 54.0]
-    ];
+    var regions = steps.map(function (li) { return li.dataset.region.split(',').map(Number); });
     var cur = 0, timer = null, playing = !reduced;
     function render(i) {
       cur = i; var r = regions[i];
@@ -75,6 +98,16 @@
     pipe.addEventListener('mouseleave', function () { schedule(); });
     render(0); schedule();
   }
+  Array.prototype.forEach.call(document.querySelectorAll('.pipe'), initPipe);
+
+  /* embedded examples that load on request */
+  Array.prototype.forEach.call(document.querySelectorAll('.embed .gate button[data-src]'), function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = b.dataset.src; f.title = 'Interactive replay of an orchestration run'; f.style.height = '760px';
+      var gate = b.closest('.gate'); gate.parentNode.insertBefore(f, gate); gate.remove();
+    });
+  });
 
   /* cost chart: three-stage build-up (coding agents alone, prior Lean agents, AIProver), driven by the step list */
   var cw = document.getElementById('costwrap');

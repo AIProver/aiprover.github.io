@@ -5,14 +5,14 @@
   <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DLE30EBY5E');</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIProver: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness</title>
-  <meta name="description" content="An open-weight Lean agent whose model is post-trained and whose harness is evolved by certificate-driven search. 36.7% semantic correctness standalone on research-level mathematics; 79.8% as a Claude Code skill; on the accuracy-cost Pareto frontier.">
-  <meta name="author" content="Prithwish Jana">
-  <meta property="og:type" content="article">
+  <title>AIProver: Verified Lean Proofs, from the Model to the Orchestration</title>
+  <meta name="description" content="AIProver: an open-weight Lean prover with an evolved agentic harness (arXiv:2610.05367), and a model-agnostic orchestration, in progress, that turns theorems into verified Lean 4 proofs.">
+  <meta name="author" content="AIProver">
+  <meta property="og:type" content="website">
   <meta name="citation_arxiv_id" content="2610.05367">
-  <meta property="og:title" content="AIProver: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness">
-  <meta property="og:description" content="An open-weight Lean agent whose model is post-trained and whose harness is evolved by certificate-driven search. 36.7% semantic correctness standalone on research-level mathematics; 79.8% as a Claude Code skill; on the accuracy-cost Pareto frontier.">
-  <meta property="og:image" content="https://aiprover.github.io/static/aiprover_fullpipeline.png">
+  <meta property="og:title" content="AIProver: Verified Lean Proofs, from the Model to the Orchestration">
+  <meta property="og:description" content="An open-weight Lean prover with an evolved agentic harness, and a model-agnostic orchestration, in progress, that plans, proves, and verifies theorems in Lean 4.">
+  <meta property="og:image" content="https://aiprover.github.io/static/orchestration/orchestration_overview.png">
   <meta property="og:url" content="https://aiprover.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
@@ -20,12 +20,370 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261006a">
-  <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}</style></noscript>
+  <link rel="stylesheet" href="style.css?v=20261201a">
+  <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
 
-<nav class="nav" id="nav" aria-label="Sections">
+<div class="tabbar" id="tabbar">
+  <div class="wide">
+    <a class="mark" href="#home"><img src="static/favicon.svg" alt="" width="20" height="20"><span class="mt">AIProver</span></a>
+    <nav class="tabs" aria-label="Versions of the work">
+      <a href="#orchestration" data-panel="orchestration">Orchestration<span class="pill">in progress</span></a>
+      <a href="#harness" data-panel="harness">Model &amp; harness<span class="pill">arXiv</span></a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<div class="panel active" id="home" data-title="AIProver">
+
+<header id="home-top">
+  <div class="wide">
+    <div class="venue">Lean 4 &middot; Mathlib &middot; 2026</div>
+    <h1><span class="brand">AIProver</span></h1>
+    <p class="herolead">Verified proofs of mathematical theorems in Lean 4: a model-agnostic orchestration in which any model can plan, prove, and review, and AIProver, an open-weight prover you can run yourself.</p>
+  </div>
+</header>
+
+<section id="home-versions" class="landing">
+  <div class="wide">
+    <p class="kicker">Two parts, one system</p>
+    <div class="choices">
+      <article class="choice">
+        <figure class="framed"><a href="#orchestration" aria-label="Open the orchestration page"><img src="static/orchestration/orchestration_overview.png" alt="Overview of the orchestration: stages A, B, and C, an exploration, and a verified library" width="1667" height="907"></a></figure>
+        <span class="status">In progress</span>
+        <h2><a href="#orchestration">Orchestrated formal proving in Lean</a></h2>
+        <p>A model-agnostic orchestration. Given a theorem, with or without a proof, an orchestrating model formalizes it, decomposes the proof into lemmas, and assigns them to a prover model, such as AIProver, while Lean checks every step. The result is a Lean proof with a LaTeX report and an informal proof.</p>
+        <div class="buttons left">
+          <a class="btn" href="#orchestration">Explore</a>
+          <a class="btn" href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
+        </div>
+      </article>
+      <article class="choice">
+        <figure class="framed"><a href="#harness" aria-label="Open the model and harness page"><img src="static/aiprover_fullpipeline.png" alt="The AIProver post-training loop: HarnessEvolve and SAM fine-tuning, then rounds of RLSF and HarnessEvolve" width="838" height="694"></a></figure>
+        <span class="status paper">Paper &middot; arXiv:2610.05367</span>
+        <h2><a href="#harness">AIProver: the model and the harness</a></h2>
+        <p>An open-weight Lean agent whose model is post-trained and whose harness is evolved by certificate-driven search. Standalone, it reaches 36.7% pass@4 semantic correctness on LoCoBench-Val, and it lifts Codex and Claude Code as a Lean specialist.</p>
+        <div class="buttons left">
+          <a class="btn" href="#harness">Explore</a>
+          <a class="btn" href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/></svg>arXiv</a>
+          <a class="btn" href="https://github.com/AIProver/AIProver-Harness" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="home-fit">
+  <div class="wrap">
+    <p class="kicker">How they fit</p>
+    <h2>The prover proves, the orchestration plans, and Lean decides</h2>
+    <div class="tiles three reveal">
+      <div class="tile"><span class="h">The prover</span>Any model can prove the lemmas. AIProver, our open-weight model with an evolved harness, runs on your own GPUs and keeps routine proving cheap.</div>
+      <div class="tile"><span class="h">The orchestration</span>A model formalizes the statement, plans the proof, and steps in on lemmas that resist. Any model can fill any role.</div>
+      <div class="tile"><span class="h">Lean</span>Every proposal from any model passes Lean before it changes the run, and a proof is accepted only for a statement that matches the source.</div>
+    </div>
+    <div class="buttons reveal">
+      <a class="btn" href="https://github.com/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>GitHub</a>
+      <a class="btn" href="https://huggingface.co/prithwish-jana/aiprover-119b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/></svg>Model weights</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="panel" id="orchestration" data-title="Orchestrated formal proving in Lean">
+
+<nav class="nav" aria-label="Sections">
+  <div class="wide">
+    <a class="mark" href="#o-top"><img src="static/favicon.svg" alt="" width="20" height="20">Orchestration</a>
+    <span class="links">
+      <a href="#o-overview">Overview</a><a href="#o-pipeline">Pipeline</a><a href="#o-roles">Roles</a><a href="#o-verify">Verification</a><a href="#o-research">Research</a><a href="#o-projects">Projects</a><a href="#o-examples">Examples</a><a href="#o-use">Use it</a><a href="#o-cite">Cite</a>
+    </span>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</nav>
+
+<aside class="rail" aria-label="Page sections">
+  <span class="rail-marker" aria-hidden="true"></span>
+  <a href="#o-overview"><span class="rn">01</span><span class="rl">Overview</span></a>
+  <a href="#o-pipeline"><span class="rn">02</span><span class="rl">Pipeline</span></a>
+  <a href="#o-roles"><span class="rn">03</span><span class="rl">Roles</span></a>
+  <a href="#o-verify"><span class="rn">04</span><span class="rl">Verification</span></a>
+  <a href="#o-research"><span class="rn">05</span><span class="rl">Research</span></a>
+  <a href="#o-projects"><span class="rn">06</span><span class="rl">Projects</span></a>
+  <a href="#o-examples"><span class="rn">07</span><span class="rl">Examples</span></a>
+  <a href="#o-use"><span class="rn">08</span><span class="rl">Use it</span></a>
+  <a href="#o-cite"><span class="rn">09</span><span class="rl">Cite</span></a>
+</aside>
+
+<header id="o-top">
+  <div class="wide">
+    <div class="venue">In progress &middot; 2026 &middot; <a href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener">github.com/AIProver/AIProver</a></div>
+    <h1>Orchestrated formal proving in Lean</h1>
+    <p class="herolead">A model-agnostic orchestration that turns a theorem, with or without a proof, into a verified Lean 4 proof, a LaTeX report, and an informal proof. A model plans, a prover model proves the lemmas, and Lean checks every step. Any model can fill any role; AIProver is the open-weight prover we provide.</p>
+
+    <div class="buttons">
+      <a class="btn" href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
+      <a class="btn" href="https://github.com/AIProver/AIProver/blob/main/docs/guide/orchestration.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/></svg>Design guide</a>
+      <a class="btn" href="#o-examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch a run</a>
+      <a class="btn" href="#harness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>The AIProver model</a>
+    </div>
+
+    <div class="tldr reveal">
+      <span class="tag">TL;DR</span>
+      <ul>
+        <li><b>The task.</b> Given a theorem, in natural language or in Lean, with or without a proof, return a Lean 4 proof (Lean and Mathlib v4.23.0) together with a LaTeX report and an informal proof.</li>
+        <li><b>The design.</b> An orchestrating model formalizes the statement, decomposes the proof into lemmas, and assigns them to a prover model, intervening only when a lemma resists repeated attempts. Any model can fill any role, the prover included.</li>
+        <li><b>Faithfulness is checked, not assumed.</b> The formal statement is translated back into mathematics without access to the source, compared with it by a judge, and tested by Lean for vacuous hypotheses and counterexamples. A proof is accepted only for a statement that matches the source.</li>
+        <li><b>Verification is local and complete.</b> Lean checks every step in a sandbox; the finished proof contains no <code>sorry</code> and uses only the standard axioms, after which an independent reviewer referees it against the source.</li>
+        <li><b>Cost goes where it is needed.</b> A hosted model plans and resolves difficult lemmas, while routine proving can run on an open-weight prover such as AIProver on your own hardware.</li>
+        <li><b>Results accumulate.</b> Libraries and projects carry proved results into later runs, and every run is recorded as a trace from which it resumes after an interruption and can be replayed step by step.</li>
+      </ul>
+    </div>
+    <div class="callout wip reveal"><span class="h">Work in progress</span>The orchestration is under active development. There is no paper or benchmark for it yet, so this page describes the design and shows real runs; results will be added when we have them. AIProver, the open-weight prover it ships with, has a paper, on the <a href="#harness">AIProver model &amp; harness</a> tab.</div>
+  </div>
+</header>
+
+<section id="o-overview">
+  <div class="wrap">
+    <p class="kicker">01 &middot; Overview</p>
+    <h2>A model plans, a prover proves, and Lean decides</h2>
+    <p class="lead reveal">A run splits the work by what each part is good at. The orchestrator reasons about the mathematics and the structure of the proof. The prover does the routine Lean work lemma by lemma; AIProver, the open-weight default, runs on your own GPUs. Nothing either of them proposes changes the run until Lean has accepted it.</p>
+  </div>
+  <div class="wide">
+    <div class="fighead wideh"><span class="fk">Division of labor</span><span class="ft">The orchestrator plans and intervenes; the prover proves one lemma per job</span></div>
+    <div class="flow reveal" role="group" aria-label="How the orchestrator and the prover work together">
+      <div class="node host"><span class="h">Orchestrator &middot; any model</span><b>Formalizes, plans, and answers escalations</b>
+        <ul>
+          <li>Writes the definitions and the theorem in Lean, and revises them when the checks disagree with the source.</li>
+          <li>Writes a sketch: the main proof in Lean, each step stated as a lemma whose proof is <code>sorry</code>. The sketch must compile.</li>
+          <li>When a lemma resists repeated attempts, proves it, splits it, restates it, refutes it, or grants more attempts.</li>
+          <li>When a lemma&rsquo;s attempts are spent, replans the proof while keeping every lemma already proved.</li>
+        </ul>
+        <span class="tools"><b>Tools</b>Lean probes for vacuity and counterexamples, and <code>sat-solve</code>. In an investigation: Python, <code>lean-check</code>, SAT, and arXiv search.</span>
+      </div>
+      <div class="arrows" aria-hidden="true"><span class="a fwd">a sketch, as one job per lemma</span><span class="a back">proofs that Lean accepted, or a stuck lemma</span></div>
+      <div class="node aip"><span class="h">Prover &middot; AIProver by default</span><b>Proves the lemmas</b>
+        <ul>
+          <li>Each job runs several independent agentic sessions with Lean tools on one lemma.</li>
+          <li>A session counts only if its extracted proof checks under the sketch&rsquo;s statement, with the earlier lemmas as stubs.</li>
+          <li>With AIProver, routine proving stays on an open-weight model on your own hardware, which keeps the cost per theorem low.</li>
+        </ul>
+        <span class="tools"><b>Tools</b>Lean 4 with Mathlib. With AIProver: its evolved harness, and the model served with vLLM on a GPU server that the harness reaches over HTTP.</span>
+      </div>
+    </div>
+    <p class="flownote reveal">Every proposal from any model, the orchestrator&rsquo;s included, passes Lean before it changes the run.</p>
+  </div>
+</section>
+
+<section id="o-pipeline">
+  <div class="wrap">
+    <p class="kicker">02 &middot; Pipeline</p>
+    <h2>Three stages, with research above them</h2>
+    <p class="lead reveal">Stage A checks and plans the statement, stage B proves the lemmas, and stage C assembles, checks, reviews, and reports. Above them, a project explores open questions and builds a library of proved results.</p>
+  </div>
+  <div class="wide">
+    <div class="fighead wideh"><span class="fk">Walkthrough</span><span class="ft">One run, from a statement to a verified, reviewed proof</span></div>
+    <div class="pipe stack reveal" id="opipe">
+      <div class="walk"><img src="static/orchestration/orchestration_overview.png" alt="Overview of the orchestration. Stage A: statement check, vacuity check, investigation, draft, sketch, guidance. Stage B: AIProver jobs per lemma, checked by Lean, with escalation to the orchestrator. Stage C: assemble, final checks, review, report. Below, an exploration with agents sharing a ledger, and the verified library." width="1667" height="907"><div class="spot" aria-hidden="true"></div></div>
+      <ol class="steps" aria-label="Walkthrough">
+        <li data-step="0" data-n="00" data-region="0.6,11,10,43"><b>The inputs</b>A statement and, optionally, a proof, together with the library of earlier results. A mathematician can give optional feedback at the marked points.</li>
+        <li data-step="1" data-n="01" data-region="10.3,8.3,32.4,49.3"><b>Stage A &middot; Statement and plan</b>The orchestrator formalizes the problem. A statement check and a vacuity check follow, then, in prove mode, an optional investigation, a draft, a sketch, and guidance for the lemmas.</li>
+        <li data-step="2" data-n="02" data-region="43.7,24,8.3,25.8"><b>Plan review &middot; optional</b>A mathematician can approve, comment on, revise, or reject the plan before any proving starts.</li>
+        <li data-step="3" data-n="03" data-region="52.9,8.3,19.4,49.3"><b>Stage B &middot; Lemmas</b>Prover jobs prove the lemmas, and Lean accepts or rejects each. A stuck lemma is escalated to the orchestrator; when its attempts are spent, the proof is replanned. The stage ends with no <code>sorry</code> and only accepted axioms.</li>
+        <li data-step="4" data-n="04" data-region="75.1,8.3,23.6,49.3"><b>Stage C &middot; Assemble and review</b>The lemmas are assembled in dependency order and checked again. A fresh reviewer referees the result against the source, and the writer produces the report and the informal proof.</li>
+        <li data-step="5" data-n="05" data-region="10.3,68.6,72.4,23.8"><b>Exploration &middot; project level</b>Several agents work on one open question, each in its own sandbox, sharing an append-only ledger. A referee reconciles their reports for the project.</li>
+        <li data-step="6" data-n="06" data-region="89.7,58.4,9,38.6"><b>The verified library</b>Proved results extend a library, so that later runs cite earlier theorems instead of proving them again.</li>
+        <li class="ctl"><button type="button">Pause</button><span>Click a step to jump to it.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3>Two ways to start</h3>
+    <div class="pairs reveal">
+      <div class="pair"><span class="h">Formalize mode</span><p>The input is a theorem and its proof. The orchestrator formalizes the statement and sketches the proof it was given, and the prover proves the lemmas.</p></div>
+      <div class="pair"><span class="h">Prove mode</span><p>The input is only the statement. The orchestrator drafts a proof of its own, optionally after an investigation, and the run continues as before.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="o-roles">
+  <div class="wrap">
+    <p class="kicker">03 &middot; Roles</p>
+    <h2>Six roles, and any model can fill any of them</h2>
+    <p class="lead reveal">Each role of a run names its own backend and model, the prover&rsquo;s included.</p>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td><b>Orchestrator</b></td><td>Formalizes the problem, writes and revises the proof sketch, answers escalations</td></tr>
+          <tr><td><b>Faithfulness checker</b></td><td>Reads the Lean statement back into mathematics without seeing the source</td></tr>
+          <tr><td><b>Judge</b> <span class="muted">(optional)</span></td><td>Compares the read-back with the source, as a model other than the orchestrator&rsquo;s</td></tr>
+          <tr><td><b>Prover</b></td><td>Proves one lemma per job, in several independent agentic sessions with Lean tools; AIProver by default</td></tr>
+          <tr><td><b>Reviewer</b></td><td>A fresh agent that referees the verified file against the source</td></tr>
+          <tr><td><b>Writer</b></td><td>Writes the report and the informal proof, statement by statement beside the Lean code</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Backends</h3>
+    <div class="tiles three reveal">
+      <div class="tile"><span class="h">claude</span>Claude Code, through its login, or Claude with an API key.</div>
+      <div class="tile"><span class="h">codex</span>Codex, in any role.</div>
+      <div class="tile"><span class="h">openai_compatible</span>Any server that speaks the OpenAI API, hosted or your own.</div>
+    </div>
+    <p class="flownote reveal">A fourth backend, <code>aiprover</code>, is for the prover role only: it serves the AIProver model over HTTP from a GPU host. Without a GPU host, every role, the prover included, uses a chat model.</p>
+  </div>
+</section>
+
+<section id="o-verify">
+  <div class="wrap">
+    <p class="kicker">04 &middot; Verification</p>
+    <h2>A proof is accepted only for a statement that matches the source</h2>
+    <p class="lead reveal">Compiling is not enough: Lean checks a proof against the Lean statement, not against the theorem you meant. Four checks close that gap, and a sandbox keeps every check safe to run.</p>
+    <div class="tiles four reveal">
+      <div class="tile"><span class="h">Faithful statement</span>A checker reads the Lean statement back into mathematics without access to the source, and a judge compares the two.<span class="cert">A mismatch returns the formalization to the orchestrator.</span></div>
+      <div class="tile"><span class="h">Not vacuous</span>Lean probes the hypotheses for contradictions and the statement for counterexamples.<span class="cert">Contradictory hypotheses send the statement back.</span></div>
+      <div class="tile"><span class="h">Complete proof</span>The assembled file compiles without <code>sorry</code> and uses only the standard axioms.<span class="cert">A separate check confirms that the type of the solution is exactly that of the target.</span></div>
+      <div class="tile"><span class="h">Independent referee</span>A fresh agent that took no part in producing the proof referees the verified file against the source.<span class="cert">The verdict is recorded with the run.</span></div>
+    </div>
+    <div class="callout reveal"><span class="h">Sandboxed by default</span>Elaborating Lean can run code, so every check rejects constructs that run code (<code>#eval</code>, <code>IO</code>, <code>unsafe</code>, and others) and runs under an operating-system sandbox, Landlock on Linux or Seatbelt on macOS, with no network, writes only in its project, and no credentials.</div>
+  </div>
+</section>
+
+<section id="o-research">
+  <div class="wrap">
+    <p class="kicker">05 &middot; Research</p>
+    <h2>For open problems, a run can investigate before it proves</h2>
+    <p class="lead reveal">Two optional modes serve questions where no proof is known: an investigation inside a run, and an exploration across a project.</p>
+    <h3>Investigation</h3>
+    <p class="reveal">In prove mode, a run may investigate its problem before it drafts a proof. The investigation is one agentic session in a Landlock sandbox, bounded by a spend limit, that reads only its own folder and the run&rsquo;s reference material and reaches the network only through the paper service. It works with Python for enumeration and linear programs, <code>lean-check</code> for Lean drafts under the run&rsquo;s axiom policy, and, when available, <code>sat-solve</code> for sweeps, counts, splits, and LRAT certificates and <code>paper-search</code> over arXiv.</p>
+    <p class="reveal">The session explores small and extremal cases, bounds each substructure, prunes the search under those bounds, diagnoses a search that stays open, counts in two ways, and tests its conclusions on random and extremal instances. Its report records the directions it proved, tested, or excluded, and the draft and the sketch read it. A complete proof or refutation goes directly to the final checks and the review; a report that leaves the problem open guides the next investigation.</p>
+  </div>
+  <div class="wide">
+    <figure class="framed reveal">
+      <img src="static/orchestration/investigation.png" alt="An investigation: a sandboxed session with Python, SAT, Lean, and paper search, cycling through explore, bound, prune, diagnose, count, and test. Its report guides the draft, or a proof or refutation ends the run." width="1667" height="920" loading="lazy">
+      <figcaption><b>An investigation.</b> A sandboxed session with Python, SAT, Lean, and the literature, whose report guides the draft, or whose proof or refutation ends the run.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <h3>Exploration</h3>
+    <p class="reveal">An open question of a project is explored by several agents at once. Each works in its own sandbox with Python, SAT, and papers, and the agents share an append-only ledger instead of a coordinator: an agent posts a sketch, a claim, a positive or negative result, or a note, cites the entries it uses, and supersedes its own earlier entries, while reading the others&rsquo; entries as they arrive.</p>
+    <p class="reveal">When the sessions end, each agent reads the newest entries and corrects its report, and a referee reads the digest and the reports, corrects and retires claims, and writes the report of the task, with the status of each case: excluded, closed, reduced, or open. The open lemmas and claims enter the project and guide its next round.</p>
+  </div>
+  <div class="wide">
+    <figure class="framed reveal">
+      <img src="static/orchestration/exploration.png" alt="An exploration: three agents, each with an LLM and tools, post to and read from a shared append-only ledger; a final catch-up, a reconcile round, and a referee produce a report with the status of each case." width="1667" height="745" loading="lazy">
+      <figcaption><b>An exploration.</b> Agents that share an append-only ledger, a reconciliation round, and a referee whose report the project absorbs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="o-projects">
+  <div class="wrap">
+    <p class="kicker">06 &middot; Projects</p>
+    <h2>Proved results accumulate in a shared library</h2>
+    <p class="lead reveal">A run may build on a library of verified results and add its own result to it, so later runs cite earlier theorems instead of proving them again.</p>
+    <p class="reveal">A project chains results of one subject on a shared library. Research sessions plan the chain and report open lemmas and claims, each result is proved by its own run in dependency order, and the results are written up as one paper. A claim, a statement relied on without a Lean proof, is settled only by adding it as a theorem to prove.</p>
+  </div>
+  <div class="wide">
+    <figure class="framed reveal">
+      <img src="static/orchestration/project_overview.png" alt="A project: stage A plans and researches with a referee and a blueprint; stage B proves the chain, one run per result, on a verified library; stage C writes the paper with a writer and a reviewer. Each refereed report adds open lemmas and claims." width="1875" height="1110" loading="lazy">
+      <figcaption><b>A project.</b> Plan and research, prove the chain one run per result, and write the paper. Every refereed report adds open lemmas and claims, which settle only as theorems.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="o-examples">
+  <div class="wrap">
+    <p class="kicker">07 &middot; Examples</p>
+    <h2>Real runs, replayed from their traces</h2>
+    <p class="lead reveal">Every step of a run is recorded in its trace: each model call with its prompt, reply, tokens, and cost, each Lean check, and each prover job and session. A run resumes from its trace after any interruption, without losing a proved lemma, and the trace pages replay it stage by stage. The two runs below are real.</p>
+  </div>
+  <div class="wide">
+    <div class="fighead wideh"><span class="fk">Erdős&rsquo;s conjecture on large totient fibers</span><span class="ft">Opus 5.5 orchestrating, AIProver proving: a 21-hour run, conditional on a stated hypothesis</span></div>
+    <div class="embed reveal">
+      <iframe src="examples/totient/index.html" title="Animated replay of an orchestration run on Erdős&rsquo;s conjecture on large totient fibers" loading="lazy" style="height: 640px"></iframe>
+      <div class="embedbar"><span>Each dot is a lemma, joined to the lemmas it uses above it, and fills as Lean accepts AIProver&rsquo;s proof. The clock is the run&rsquo;s own; the pacing is compressed.</span><a href="examples/totient/index.html" target="_blank" rel="noopener">Open full page &#8599;</a></div>
+    </div>
+    <p class="flownote reveal">The replay is drawn from the trace: 20 lemmas proved, 12 attempts rejected by Lean, and 8 lemmas handed back to the orchestrator, which proved or split them. The result is conditional on the smooth shifted primes hypothesis (H), which the source paper takes as an assumption.</p>
+
+    <div class="fighead wideh"><span class="fk">Distinct expressions in Hindman&rsquo;s theorem</span><span class="ft">Opus 5.5 orchestrating, reviewing, and writing; Sonnet 5.5 checking; AIProver proving</span></div>
+    <div class="embed reveal" id="hindman-embed">
+      <div class="gate"><p>The full interactive replay of this run (about 6&nbsp;MB) shows every stage, job, and session with its events.</p><button type="button" class="btn" data-src="examples/hindman/trace_replay.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Load the interactive replay</button></div>
+      <div class="embedbar"><span>The orchestration&rsquo;s own replay page, exported from the run. It loads its fonts and KaTeX from a CDN.</span><a href="examples/hindman/trace_replay.html" target="_blank" rel="noopener">Open full page &#8599;</a></div>
+    </div>
+    <div class="buttons left reveal">
+      <a class="btn" href="examples/hindman/trace.html" target="_blank" rel="noopener">Step-by-step trace</a>
+      <a class="btn" href="examples/hindman/report.pdf" target="_blank" rel="noopener">Report (PDF)</a>
+      <a class="btn" href="examples/hindman/informal.pdf" target="_blank" rel="noopener">Informal proof (PDF)</a>
+      <a class="btn" href="examples/hindman/standalone.lean" target="_blank" rel="noopener">Lean proof</a>
+    </div>
+    <p class="flownote reveal">The run is proved and verified. Its standalone Lean file imports Mathlib only and checks with Lean v4.23.0 and Mathlib v4.23.0; the recorded axioms of its principal theorem are <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. The report presents each statement and proof in mathematical notation beside the Lean code, and the informal proof states every lemma with its proof, without Lean.</p>
+  </div>
+</section>
+
+<section id="o-use">
+  <div class="wrap">
+    <p class="kicker">08 &middot; Use it</p>
+    <h2>Run it from the web page, the command line, or Claude Code</h2>
+    <p class="lead reveal">The web server and the command line run the same pipeline and write the same records.</p>
+    <div class="tiles three reveal">
+      <div class="tile"><span class="h">Machine</span>Linux 6.7 or later (including WSL2), whose Landlock sandbox confines Lean, or macOS; <code>git</code> and <code>curl</code>; about 15&nbsp;GB of disk.</div>
+      <div class="tile"><span class="h">Hosted roles</span>A Claude Code login or an API key, billed by the provider. <code>max_hosted_usd</code> bounds a run&rsquo;s spending, at 50&nbsp;USD in the provided configurations.</div>
+      <div class="tile"><span class="h">AIProver &middot; optional</span>To run the open-weight prover: FP8 weights of about 112&nbsp;GB, served with vLLM on well over 112&nbsp;GB of GPU memory. Without it, hosted models fill every role, the prover included.</div>
+    </div>
+    <h3>Setup</h3>
+    <div class="bibwrap reveal">
+      <button type="button" class="copybtn">Copy</button>
+<pre class="bibtex">git clone --recurse-submodules https://github.com/AIProver/AIProver
+cd AIProver
+
+./setup --endpoint http://&lt;host&gt;:&lt;port&gt; --search   # connect an AIProver model server
+./setup --endpoint none                            # no model server: hosted models in every role
+claude                                             # once, then /login: hosted roles use this subscription</pre>
+    </div>
+    <h3>Run</h3>
+    <div class="bibwrap reveal">
+      <button type="button" class="copybtn">Copy</button>
+<pre class="bibtex">PY=aiprover/nix/tools/bin/python3
+RUN="$PY -m aiprover_orchestration.orchestrator.run --config configs/orchestrator/default.json"
+
+$RUN --statement statement.tex --proof proof.tex --run-id my_result   # formalize a given theorem and proof
+$RUN --statement statement.tex --mode prove --run-id my_result        # prove a theorem without a given proof
+$PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # continue a stopped run</pre>
+    </div>
+    <p class="flownote reveal">The web page, at <code>http://127.0.0.1:8443/dev</code> after starting the server, submits a statement and proof, a Lean statement, or a dataset problem; chooses a model per role; and shows each run&rsquo;s progress, blueprint, replay, Lean files, and reports. Inside Claude Code, the <code>aiprover-orchestrator</code> skill runs the orchestration with the session&rsquo;s agent as orchestrator. The <a href="https://github.com/AIProver/AIProver#readme" target="_blank" rel="noopener">README</a> and the guides cover every option.</p>
+  </div>
+</section>
+
+<section id="o-cite">
+  <div class="wrap">
+    <p class="kicker">09 &middot; Cite</p>
+    <h2>BibTeX</h2>
+    <p class="cite reveal">The orchestration has no paper yet. Work that uses it cites the AIProver paper, which describes the AIProver model and harness. Problems and proposals are reported as <a href="https://github.com/AIProver/AIProver/issues" target="_blank" rel="noopener">issues</a> of the repository.</p>
+    <div class="bibwrap reveal">
+      <button type="button" class="copybtn">Copy</button>
+<pre class="bibtex">@article{jana2026aiprover,
+  title   = {{AIProver}: Agentic Auto-Formalization of Mathematical Research via
+             Certificate-Driven Evolving Harness},
+  author  = {Jana, Prithwish and Hoang, Viet Bach and Luna, Logan and Pati, Viresh and
+             Singirikonda, Akash and Xie, Cy and Carbone, Lisa and Chen, Wuyang and
+             Moreira, Walter and Stubbs, Joe and Vishwanath, Sriram and Ganesh, Vijay},
+  journal = {arXiv preprint arXiv:2610.05367},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2610.05367}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="panel" id="harness" data-title="AIProver: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness">
+
+<nav class="nav" aria-label="Sections">
   <div class="wide">
     <a class="mark" href="#top"><img src="static/favicon.svg" alt="" width="20" height="20">AIProver</a>
     <span class="links">
@@ -35,7 +393,7 @@
   <span class="progress" aria-hidden="true"></span>
 </nav>
 
-<aside class="rail" id="rail" aria-label="Page sections">
+<aside class="rail" aria-label="Page sections">
   <span class="rail-marker" aria-hidden="true"></span>
   <a href="#use"><span class="rn">01</span><span class="rl">Use it</span></a>
   <a href="#problem"><span class="rn">02</span><span class="rl">Problem</span></a>
@@ -82,10 +440,11 @@
 
     <div class="buttons">
       <a class="btn" href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/></svg>arXiv</a>
-      <span class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code <span class="tag">soon</span></span>
+      <a class="btn" href="https://github.com/AIProver/AIProver-Harness" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
       <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M9 13h6M9 17h6"/></svg>BibTeX</a>
     </div>
     <p class="notes">
+      The model-agnostic orchestration built around this prover is on the <a href="#orchestration">Orchestration</a> tab.<br>
       <sup>c</sup>Corresponding author: <a href="mailto:pjana7@gatech.edu">pjana7@gatech.edu</a>.<br>
       <sup>&dagger;</sup>Equal contribution, sorted by last name.<br>
       <sup>&sect;</sup>Equal senior authorship, sorted by last name.
@@ -253,15 +612,15 @@
   </div>
   <div class="wide">
     <div class="fighead wideh"><span class="fk">Walkthrough</span><span class="ft">Model and harness are optimized together: each round evolves the harness for the current model, then post-trains the model in it</span></div>
-    <div class="pipe reveal" id="pipe">
+    <div class="pipe reveal" id="hpipe">
       <div class="walk"><img src="static/aiprover_fullpipeline.png" alt="Overall post-training loop of AIProver: Phase 1 bootstraps the harness with HarnessEvolve and the model with SAM fine-tuning; Phase 2 interleaves RLSF post-training and HarnessEvolve for K rounds." width="838" height="694"><div class="spot" aria-hidden="true"></div></div>
       <ol class="steps" aria-label="Walkthrough">
-        <li data-step="0" data-n="00"><b>The initial agent</b><i>A</i><sub>0</sub> = &lang;<i>M</i><sub>0</sub>, <i>H</i><sub>0</sub>&rang;: Leanstral-1.5 as <i>M</i><sub>0</sub>, and a seed harness <i>H</i><sub>0</sub> adapted from Mistral&rsquo;s Vibe with lean-lsp-mcp.</li>
-        <li data-step="1" data-n="01"><b>Phase 1 &middot; HarnessEvolve</b>Bootstrap the harness: evolve <i>H</i><sub>0</sub> into <i>H</i><sub>1</sub> under <i>M</i><sub>0</sub>. HarnessEvolve optimizes the whole control flow of the harness in an evolutionary search.</li>
-        <li data-step="2" data-n="02"><b>Phase 1 &middot; SAM fine-tuning</b>Bootstrap the model: SAM-tune <i>M</i><sub>0</sub> into <i>M</i><sub>1</sub>. SAM aligns NL and FL pairs in the LLM.</li>
-        <li data-step="3" data-n="03"><b>Phase 2 &middot; HarnessEvolve</b>With <i>M</i><sub><i>i</i></sub> frozen, evolve <i>H</i><sub><i>i</i></sub> into <i>H</i><sub><i>i</i>+1</sub>, re-tailoring the harness to the current model. Harness and model use disjoint training subsets.</li>
-        <li data-step="4" data-n="04"><b>Phase 2 &middot; Agentic RLSF</b>With <i>H</i><sub><i>i</i>+1</sub> frozen, RLSF post-trains <i>M</i><sub><i>i</i></sub> into <i>M</i><sub><i>i</i>+1</sub> on graded verifier reward, learning from partial successes.</li>
-        <li data-step="5" data-n="05"><b>Repeat <i>K</i> rounds, gated</b>&lang;<i>M</i><sub><i>i</i>+1</sub>, <i>H</i><sub><i>i</i>+1</sub>&rang; is kept only if its held-out fitness improves, else rolled back.</li>
+        <li data-step="0" data-n="00" data-region="0.6,6.6,17.8,41.2"><b>The initial agent</b><i>A</i><sub>0</sub> = &lang;<i>M</i><sub>0</sub>, <i>H</i><sub>0</sub>&rang;: Leanstral-1.5 as <i>M</i><sub>0</sub>, and a seed harness <i>H</i><sub>0</sub> adapted from Mistral&rsquo;s Vibe with lean-lsp-mcp.</li>
+        <li data-step="1" data-n="01" data-region="17.4,6.6,37.7,41.2"><b>Phase 1 &middot; HarnessEvolve</b>Bootstrap the harness: evolve <i>H</i><sub>0</sub> into <i>H</i><sub>1</sub> under <i>M</i><sub>0</sub>. HarnessEvolve optimizes the whole control flow of the harness in an evolutionary search.</li>
+        <li data-step="2" data-n="02" data-region="55.0,6.6,44.7,42.2"><b>Phase 1 &middot; SAM fine-tuning</b>Bootstrap the model: SAM-tune <i>M</i><sub>0</sub> into <i>M</i><sub>1</sub>. SAM aligns NL and FL pairs in the LLM.</li>
+        <li data-step="3" data-n="03" data-region="14.3,54.0,40.7,40.1"><b>Phase 2 &middot; HarnessEvolve</b>With <i>M</i><sub><i>i</i></sub> frozen, evolve <i>H</i><sub><i>i</i></sub> into <i>H</i><sub><i>i</i>+1</sub>, re-tailoring the harness to the current model. Harness and model use disjoint training subsets.</li>
+        <li data-step="4" data-n="04" data-region="55.0,54.0,24.4,38.1"><b>Phase 2 &middot; Agentic RLSF</b>With <i>H</i><sub><i>i</i>+1</sub> frozen, RLSF post-trains <i>M</i><sub><i>i</i></sub> into <i>M</i><sub><i>i</i>+1</sub> on graded verifier reward, learning from partial successes.</li>
+        <li data-step="5" data-n="05" data-region="79.5,45.7,20.2,54.0"><b>Repeat <i>K</i> rounds, gated</b>&lang;<i>M</i><sub><i>i</i>+1</sub>, <i>H</i><sub><i>i</i>+1</sub>&rang; is kept only if its held-out fitness improves, else rolled back.</li>
         <li class="ctl"><button type="button">Pause</button><span>Click a step to jump to it.</span></li>
       </ol>
     </div>
@@ -581,11 +940,15 @@
   </div>
 </section>
 
+
+</div>
+</main>
+
 <footer>
-  <div class="wrap">AIProver &middot; 2026 &middot; <a href="https://jprithwish.github.io/">jprithwish.github.io</a></div>
+  <div class="wrap">AIProver &middot; 2026 &middot; <a href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener">Orchestration code</a> &middot; <a href="https://github.com/AIProver/AIProver-Harness" target="_blank" rel="noopener">Harness code</a> &middot; <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">Paper</a> &middot; <a href="https://github.com/AIProver" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 
 <div id="tip" role="tooltip" aria-hidden="true"></div>
-<script src="app.js?v=20261004b" defer></script>
+<script src="app.js?v=20261201a"></script>
 </body>
 </html>

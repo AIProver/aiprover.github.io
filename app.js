@@ -168,6 +168,22 @@
     });
   }
 
+  /* top dropdown menu */
+  var menu = document.getElementById('menu');
+  if (menu) {
+    var mbtn = menu.querySelector('.menu-btn'), mlist = menu.querySelector('.menu-list');
+    var setOpen = function (open) { mbtn.setAttribute('aria-expanded', open ? 'true' : 'false'); mlist.hidden = !open; };
+    mbtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(mlist.hidden); });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mlist.hidden) { setOpen(false); mbtn.focus(); } });
+    mlist.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return;
+      setOpen(false);
+      var h = a.getAttribute('href');
+      if (h.charAt(0) === '#' && h === location.hash) { e.preventDefault(); route(true); }
+    });
+  }
+
   /* copy BibTeX */
   document.querySelectorAll('.copybtn').forEach(function (b) {
     b.addEventListener('click', function () {

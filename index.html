@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201a">
+  <link rel="stylesheet" href="style.css?v=20261208b">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -32,6 +32,18 @@
       <a href="#orchestration" data-panel="orchestration">Orchestration<span class="pill">in progress</span></a>
       <a href="#harness" data-panel="harness">Model &amp; harness<span class="pill">arXiv</span></a>
     </nav>
+    <div class="menu" id="menu">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-list">Menu<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <ul class="menu-list" id="menu-list" hidden>
+        <li><a href="#home-vision"><b>Vision</b><span>An open-source ecosystem for AI in mathematics</span></a></li>
+        <li><a href="#home-team"><b>Core team</b><span>Who works on AIProver</span></a></li>
+        <li class="sep" role="separator"></li>
+        <li><a href="#orchestration"><b>Orchestrated formal proving</b><span>Turns a theorem into a Lean proof, using any model</span></a></li>
+        <li><a href="#harness"><b>The model &amp; harness</b><span>An open-weight Lean prover with an evolved agentic harness</span></a></li>
+        <li class="sep" role="separator"></li>
+        <li><a href="https://project-flywheel.github.io/" target="_blank" rel="noopener"><b>Project Flywheel <span aria-hidden="true">&#8599;</span></b><span>Open-source tools for harmonizing formal libraries of mathematics and theoretical computer science in Lean</span></a></li>
+      </ul>
+    </div>
   </div>
 </div>
 
@@ -42,19 +54,19 @@
   <div class="wide">
     <div class="venue">Lean 4 &middot; Mathlib &middot; 2026</div>
     <h1><span class="brand">AIProver</span></h1>
-    <p class="herolead">Verified proofs of mathematical theorems in Lean 4: a model-agnostic orchestration in which any model can plan, prove, and review, and AIProver, an open-weight prover you can run yourself.</p>
+    <p class="herolead">Tools for proving mathematical theorems in Lean 4. The project has two parts: an orchestration that can use any language model, and AIProver, an open-weight prover model you can run on your own hardware.</p>
   </div>
 </header>
 
 <section id="home-versions" class="landing">
   <div class="wide">
-    <p class="kicker">Two parts, one system</p>
+    <p class="kicker">The two parts</p>
     <div class="choices">
       <article class="choice">
         <figure class="framed"><a href="#orchestration" aria-label="Open the orchestration page"><img src="static/orchestration/orchestration_overview.png" alt="Overview of the orchestration: stages A, B, and C, an exploration, and a verified library" width="1667" height="907"></a></figure>
         <span class="status">In progress</span>
         <h2><a href="#orchestration">Orchestrated formal proving in Lean</a></h2>
-        <p>A model-agnostic orchestration. Given a theorem, with or without a proof, an orchestrating model formalizes it, decomposes the proof into lemmas, and assigns them to a prover model, such as AIProver, while Lean checks every step. The result is a Lean proof with a LaTeX report and an informal proof.</p>
+        <p>Given a theorem, with or without a proof, an orchestrating model states it in Lean, splits the proof into lemmas, and hands them to a prover model such as AIProver. Lean checks every step. The output is a Lean proof, a LaTeX report, and an informal proof.</p>
         <div class="buttons left">
           <a class="btn" href="#orchestration">Explore</a>
           <a class="btn" href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
@@ -64,7 +76,7 @@
         <figure class="framed"><a href="#harness" aria-label="Open the model and harness page"><img src="static/aiprover_fullpipeline.png" alt="The AIProver post-training loop: HarnessEvolve and SAM fine-tuning, then rounds of RLSF and HarnessEvolve" width="838" height="694"></a></figure>
         <span class="status paper">Paper &middot; arXiv:2610.05367</span>
         <h2><a href="#harness">AIProver: the model and the harness</a></h2>
-        <p>An open-weight Lean agent whose model is post-trained and whose harness is evolved by certificate-driven search. Standalone, it reaches 36.7% pass@4 semantic correctness on LoCoBench-Val, and it lifts Codex and Claude Code as a Lean specialist.</p>
+        <p>An open-weight Lean agent. Its model is post-trained, and its harness is evolved by certificate-driven search. On its own it reaches 36.7% pass@4 semantic correctness on LoCoBench-Val, and as a Lean specialist called by Codex or Claude Code it raises their scores.</p>
         <div class="buttons left">
           <a class="btn" href="#harness">Explore</a>
           <a class="btn" href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/></svg>arXiv</a>
@@ -78,16 +90,70 @@
 <section id="home-fit">
   <div class="wrap">
     <p class="kicker">How they fit</p>
-    <h2>The prover proves, the orchestration plans, and Lean decides</h2>
+    <h2>The orchestration plans the proof and the prover fills in the lemmas</h2>
     <div class="tiles three reveal">
-      <div class="tile"><span class="h">The prover</span>Any model can prove the lemmas. AIProver, our open-weight model with an evolved harness, runs on your own GPUs and keeps routine proving cheap.</div>
-      <div class="tile"><span class="h">The orchestration</span>A model formalizes the statement, plans the proof, and steps in on lemmas that resist. Any model can fill any role.</div>
-      <div class="tile"><span class="h">Lean</span>Every proposal from any model passes Lean before it changes the run, and a proof is accepted only for a statement that matches the source.</div>
+      <div class="tile"><span class="h">The prover</span>Proves the individual lemmas. Any model can do this. AIProver, our open-weight model, runs on your own GPUs, so routine proving does not go through a paid API.</div>
+      <div class="tile"><span class="h">The orchestration</span>States the theorem in Lean, plans the proof, and takes over lemmas the prover cannot prove. Each role can use a different model.</div>
+      <div class="tile"><span class="h">Lean</span>Checks each proposed step before the run uses it. A finished proof is accepted only after its Lean statement has been checked against the original theorem.</div>
     </div>
     <div class="buttons reveal">
       <a class="btn" href="https://github.com/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>GitHub</a>
       <a class="btn" href="https://huggingface.co/prithwish-jana/aiprover-119b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/></svg>Model weights</a>
     </div>
+  </div>
+</section>
+
+<section id="home-vision">
+  <div class="wrap">
+    <p class="kicker">Vision</p>
+    <h2>An open-source ecosystem for AI in mathematics</h2>
+    <p>We want researchers to be able to formalize and check mathematics with AI tools they can inspect and run themselves. The AIProver model weights, its harness, and the orchestration code are public. Every proof is checked by Lean, so a result can be relied on regardless of which model produced it. Proved results go into Lean libraries that later runs and other projects can build on.</p>
+  </div>
+</section>
+
+<section id="home-flywheel">
+  <div class="wrap">
+    <p class="kicker">Related project</p>
+    <a class="flycard reveal" href="https://project-flywheel.github.io/" target="_blank" rel="noopener">
+      <span class="fh">Project Flywheel <span aria-hidden="true">&#8599;</span></span>
+      <span class="fd">Open-source tools for harmonizing formal libraries of mathematics and theoretical computer science in Lean. Libraries such as Mathlib, CSLib, and Meta&rsquo;s ATLAS are growing quickly and independently, increasingly with automated formalization; Flywheel builds shared tools that let them be searched together, checked against agreed reference definitions, and connected by machine-checked bridges. Its planned tools include theorem provers and orchestration.</span>
+    </a>
+  </div>
+</section>
+
+<section id="home-team">
+  <div class="wide">
+    <p class="kicker">Core team</p>
+    <ul class="team reveal">
+      <li class="person">
+        <a class="photo" href="https://vganesh1.github.io/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="static/team/vijay-ganesh.jpg" alt="" width="380" height="380" loading="lazy" decoding="async"></a>
+        <a class="name" href="https://vganesh1.github.io/" target="_blank" rel="noopener">Vijay Ganesh</a>
+        <span class="role">Professor of Computer Science</span>
+        <span class="org">Georgia Institute of Technology</span>
+        <span class="extra">Director &amp; Founder, AI4Math Center</span>
+      </li>
+      <li class="person">
+        <a class="photo" href="https://logan-cole-luna.github.io/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="static/team/logan-luna.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></a>
+        <a class="name" href="https://logan-cole-luna.github.io/" target="_blank" rel="noopener">Logan Luna</a>
+        <span class="role">M.S. Student, Computer Science</span>
+        <span class="org">Georgia Institute of Technology</span>
+        <span class="extra">Research Collaborator, Meta FAIR</span>
+      </li>
+      <li class="person">
+        <a class="photo" href="https://jprithwish.github.io/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="static/team/prithwish-jana.jpg" alt="" width="540" height="540" loading="lazy" decoding="async"></a>
+        <a class="name" href="https://jprithwish.github.io/" target="_blank" rel="noopener">Prithwish Jana</a>
+        <span class="role">Ph.D. Candidate, Computer Science</span>
+        <span class="org">Georgia Institute of Technology</span>
+        <span class="extra">Lead author</span>
+      </li>
+      <li class="person">
+        <a class="photo" href="https://sites.math.rutgers.edu/~carbonel/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="static/team/lisa-carbone.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></a>
+        <a class="name" href="https://sites.math.rutgers.edu/~carbonel/" target="_blank" rel="noopener">Lisa Carbone</a>
+        <span class="role">Professor of Mathematics</span>
+        <span class="org">Rutgers University</span>
+        <span class="extra">Lie theory and AI for mathematics</span>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -122,7 +188,7 @@
   <div class="wide">
     <div class="venue">In progress &middot; 2026 &middot; <a href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener">github.com/AIProver/AIProver</a></div>
     <h1>Orchestrated formal proving in Lean</h1>
-    <p class="herolead">A model-agnostic orchestration that turns a theorem, with or without a proof, into a verified Lean 4 proof, a LaTeX report, and an informal proof. A model plans, a prover model proves the lemmas, and Lean checks every step. Any model can fill any role; AIProver is the open-weight prover we provide.</p>
+    <p class="herolead">The orchestration takes a theorem, with or without a proof, and produces a Lean 4 proof that Lean has checked, along with a LaTeX report and an informal proof. One model plans the proof, a prover model proves the individual lemmas, and Lean checks each step. Each role can use any model; AIProver is the open-weight prover we provide.</p>
 
     <div class="buttons">
       <a class="btn" href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
@@ -134,23 +200,23 @@
     <div class="tldr reveal">
       <span class="tag">TL;DR</span>
       <ul>
-        <li><b>The task.</b> Given a theorem, in natural language or in Lean, with or without a proof, return a Lean 4 proof (Lean and Mathlib v4.23.0) together with a LaTeX report and an informal proof.</li>
-        <li><b>The design.</b> An orchestrating model formalizes the statement, decomposes the proof into lemmas, and assigns them to a prover model, intervening only when a lemma resists repeated attempts. Any model can fill any role, the prover included.</li>
-        <li><b>Faithfulness is checked, not assumed.</b> The formal statement is translated back into mathematics without access to the source, compared with it by a judge, and tested by Lean for vacuous hypotheses and counterexamples. A proof is accepted only for a statement that matches the source.</li>
-        <li><b>Verification is local and complete.</b> Lean checks every step in a sandbox; the finished proof contains no <code>sorry</code> and uses only the standard axioms, after which an independent reviewer referees it against the source.</li>
-        <li><b>Cost goes where it is needed.</b> A hosted model plans and resolves difficult lemmas, while routine proving can run on an open-weight prover such as AIProver on your own hardware.</li>
-        <li><b>Results accumulate.</b> Libraries and projects carry proved results into later runs, and every run is recorded as a trace from which it resumes after an interruption and can be replayed step by step.</li>
+        <li><b>Task.</b> Given a theorem, in natural language or in Lean, with or without a proof, return a Lean 4 proof (Lean and Mathlib v4.23.0) together with a LaTeX report and an informal proof.</li>
+        <li><b>Design.</b> An orchestrating model states the theorem in Lean, splits the proof into lemmas, and assigns them to a prover model. It steps in only when a lemma fails repeatedly. Any model can be used in any role, including the prover.</li>
+        <li><b>Faithfulness.</b> The formal statement is translated back into mathematics without access to the source, compared with it by a judge, and tested by Lean for vacuous hypotheses and counterexamples. A proof is accepted only for a statement that matches the source.</li>
+        <li><b>Verification.</b> Lean checks every step in a sandbox. The finished proof contains no <code>sorry</code> and uses only the standard axioms. A separate reviewer then compares it with the source.</li>
+        <li><b>Cost.</b> A hosted model plans and resolves difficult lemmas, while routine proving can run on an open-weight prover such as AIProver on your own hardware.</li>
+        <li><b>Reuse.</b> Proved results are kept in libraries that later runs can cite. Each run is recorded as a trace, so it can resume after an interruption and be replayed step by step.</li>
       </ul>
     </div>
-    <div class="callout wip reveal"><span class="h">Work in progress</span>The orchestration is under active development. There is no paper or benchmark for it yet, so this page describes the design and shows real runs; results will be added when we have them. AIProver, the open-weight prover it ships with, has a paper, on the <a href="#harness">AIProver model &amp; harness</a> tab.</div>
+    <div class="callout wip reveal"><span class="h">Work in progress</span>The orchestration is still being developed and has no paper or benchmark results yet. This page describes the design and shows two real runs; we will add results when we have them. The AIProver prover model has a paper, covered on the <a href="#harness">Model &amp; harness</a> tab.</div>
   </div>
 </header>
 
 <section id="o-overview">
   <div class="wrap">
     <p class="kicker">01 &middot; Overview</p>
-    <h2>A model plans, a prover proves, and Lean decides</h2>
-    <p class="lead reveal">A run splits the work by what each part is good at. The orchestrator reasons about the mathematics and the structure of the proof. The prover does the routine Lean work lemma by lemma; AIProver, the open-weight default, runs on your own GPUs. Nothing either of them proposes changes the run until Lean has accepted it.</p>
+    <h2>How a run divides the work</h2>
+    <p class="lead reveal">The orchestrator handles the mathematics and the overall structure of the proof. The prover does the routine Lean work, one lemma at a time; by default this is AIProver, running on your own GPUs. Nothing either model proposes is used until Lean has accepted it.</p>
   </div>
   <div class="wide">
     <div class="fighead wideh"><span class="fk">Division of labor</span><span class="ft">The orchestrator plans and intervenes; the prover proves one lemma per job</span></div>
@@ -169,7 +235,7 @@
         <ul>
           <li>Each job runs several independent agentic sessions with Lean tools on one lemma.</li>
           <li>A session counts only if its extracted proof checks under the sketch&rsquo;s statement, with the earlier lemmas as stubs.</li>
-          <li>With AIProver, routine proving stays on an open-weight model on your own hardware, which keeps the cost per theorem low.</li>
+          <li>With AIProver, routine proving runs on your own hardware instead of a paid API.</li>
         </ul>
         <span class="tools"><b>Tools</b>Lean 4 with Mathlib. With AIProver: its evolved harness, and the model served with vLLM on a GPU server that the harness reaches over HTTP.</span>
       </div>
@@ -181,7 +247,7 @@
 <section id="o-pipeline">
   <div class="wrap">
     <p class="kicker">02 &middot; Pipeline</p>
-    <h2>Three stages, with research above them</h2>
+    <h2>Three stages, plus optional research</h2>
     <p class="lead reveal">Stage A checks and plans the statement, stage B proves the lemmas, and stage C assembles, checks, reviews, and reports. Above them, a project explores open questions and builds a library of proved results.</p>
   </div>
   <div class="wide">
@@ -212,7 +278,7 @@
 <section id="o-roles">
   <div class="wrap">
     <p class="kicker">03 &middot; Roles</p>
-    <h2>Six roles, and any model can fill any of them</h2>
+    <h2>Each of the six roles can use any model</h2>
     <p class="lead reveal">Each role of a run names its own backend and model, the prover&rsquo;s included.</p>
     <div class="tablewrap reveal">
       <table>
@@ -241,7 +307,7 @@
   <div class="wrap">
     <p class="kicker">04 &middot; Verification</p>
     <h2>A proof is accepted only for a statement that matches the source</h2>
-    <p class="lead reveal">Compiling is not enough: Lean checks a proof against the Lean statement, not against the theorem you meant. Four checks close that gap, and a sandbox keeps every check safe to run.</p>
+    <p class="lead reveal">Lean checks a proof against its Lean statement, and that statement can differ from the theorem you meant. Four checks test whether it matches the source, and every check runs in a sandbox.</p>
     <div class="tiles four reveal">
       <div class="tile"><span class="h">Faithful statement</span>A checker reads the Lean statement back into mathematics without access to the source, and a judge compares the two.<span class="cert">A mismatch returns the formalization to the orchestrator.</span></div>
       <div class="tile"><span class="h">Not vacuous</span>Lean probes the hypotheses for contradictions and the statement for counterexamples.<span class="cert">Contradictory hypotheses send the statement back.</span></div>
@@ -256,7 +322,7 @@
   <div class="wrap">
     <p class="kicker">05 &middot; Research</p>
     <h2>For open problems, a run can investigate before it proves</h2>
-    <p class="lead reveal">Two optional modes serve questions where no proof is known: an investigation inside a run, and an exploration across a project.</p>
+    <p class="lead reveal">Two optional modes are for questions where no proof is known: an investigation inside a run, and an exploration across a project.</p>
     <h3>Investigation</h3>
     <p class="reveal">In prove mode, a run may investigate its problem before it drafts a proof. The investigation is one agentic session in a Landlock sandbox, bounded by a spend limit, that reads only its own folder and the run&rsquo;s reference material and reaches the network only through the paper service. It works with Python for enumeration and linear programs, <code>lean-check</code> for Lean drafts under the run&rsquo;s axiom policy, and, when available, <code>sat-solve</code> for sweeps, counts, splits, and LRAT certificates and <code>paper-search</code> over arXiv.</p>
     <p class="reveal">The session explores small and extremal cases, bounds each substructure, prunes the search under those bounds, diagnoses a search that stays open, counts in two ways, and tests its conclusions on random and extremal instances. Its report records the directions it proved, tested, or excluded, and the draft and the sketch read it. A complete proof or refutation goes directly to the final checks and the review; a report that leaves the problem open guides the next investigation.</p>
@@ -949,6 +1015,6 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
 </footer>
 
 <div id="tip" role="tooltip" aria-hidden="true"></div>
-<script src="app.js?v=20261201a"></script>
+<script src="app.js?v=20261208a"></script>
 </body>
 </html>

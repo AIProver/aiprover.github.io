@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261208b">
+  <link rel="stylesheet" href="style.css?v=20261210b">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -28,22 +28,15 @@
 <div class="tabbar" id="tabbar">
   <div class="wide">
     <a class="mark" href="#home"><img src="static/favicon.svg" alt="" width="20" height="20"><span class="mt">AIProver</span></a>
-    <nav class="tabs" aria-label="Versions of the work">
+    <nav class="tabs" aria-label="Site">
+      <a href="#home-vision">Vision</a>
+      <a href="#home-team">Core team</a>
       <a href="#orchestration" data-panel="orchestration">Orchestration<span class="pill">in progress</span></a>
       <a href="#harness" data-panel="harness">Model &amp; harness<span class="pill">arXiv</span></a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="ext" href="https://project-flywheel.github.io/" target="_blank" rel="noopener" title="Open-source tools for harmonizing formal libraries of mathematics and theoretical computer science in Lean">Flywheel<span aria-hidden="true">&#8599;</span></a>
+      <a class="ext" href="https://sites.gatech.edu/ai4math-center/" target="_blank" rel="noopener" title="Georgia Tech&rsquo;s Center for Computer Algebra and AI for Mathematics">AI4Math Center<span aria-hidden="true">&#8599;</span></a>
     </nav>
-    <div class="menu" id="menu">
-      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-list">Menu<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-      <ul class="menu-list" id="menu-list" hidden>
-        <li><a href="#home-vision"><b>Vision</b><span>An open-source ecosystem for AI in mathematics</span></a></li>
-        <li><a href="#home-team"><b>Core team</b><span>Who works on AIProver</span></a></li>
-        <li class="sep" role="separator"></li>
-        <li><a href="#orchestration"><b>Orchestrated formal proving</b><span>Turns a theorem into a Lean proof, using any model</span></a></li>
-        <li><a href="#harness"><b>The model &amp; harness</b><span>An open-weight Lean prover with an evolved agentic harness</span></a></li>
-        <li class="sep" role="separator"></li>
-        <li><a href="https://project-flywheel.github.io/" target="_blank" rel="noopener"><b>Project Flywheel <span aria-hidden="true">&#8599;</span></b><span>Open-source tools for harmonizing formal libraries of mathematics and theoretical computer science in Lean</span></a></li>
-      </ul>
-    </div>
   </div>
 </div>
 
@@ -113,11 +106,17 @@
 
 <section id="home-flywheel">
   <div class="wrap">
-    <p class="kicker">Related project</p>
-    <a class="flycard reveal" href="https://project-flywheel.github.io/" target="_blank" rel="noopener">
+    <p class="kicker">Part of</p>
+    <div class="flycards reveal">
+    <a class="flycard" href="https://project-flywheel.github.io/" target="_blank" rel="noopener">
       <span class="fh">Project Flywheel <span aria-hidden="true">&#8599;</span></span>
       <span class="fd">Open-source tools for harmonizing formal libraries of mathematics and theoretical computer science in Lean. Libraries such as Mathlib, CSLib, and Meta&rsquo;s ATLAS are growing quickly and independently, increasingly with automated formalization; Flywheel builds shared tools that let them be searched together, checked against agreed reference definitions, and connected by machine-checked bridges. Its planned tools include theorem provers and orchestration.</span>
     </a>
+    <a class="flycard" href="https://sites.gatech.edu/ai4math-center/" target="_blank" rel="noopener">
+      <span class="fh">AI4Math Center at Georgia Tech <span aria-hidden="true">&#8599;</span></span>
+      <span class="fd">The Center for Computer Algebra and AI for Mathematics (CCAAIM), part of Georgia Tech&rsquo;s Institute for Data Engineering and Science (IDEaS). It supports research that applies AI, proof assistants, SAT/SMT solvers, and computer algebra to mathematical problems, including verified math libraries and counterexamples. It also runs seminars, workshops, and hands-on tutorials on tools such as Lean, Isabelle, and Macaulay2. Vijay Ganesh directs the center.</span>
+    </a>
+    </div>
   </div>
 </section>
 
@@ -1015,6 +1014,6 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
 </footer>
 
 <div id="tip" role="tooltip" aria-hidden="true"></div>
-<script src="app.js?v=20261208a"></script>
+<script src="app.js?v=20261210a"></script>
 </body>
 </html>

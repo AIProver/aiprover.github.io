@@ -6,10 +6,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIProver: Verified Lean Proofs, from the Model to the Orchestration</title>
-  <meta name="description" content="AIProver: an open-weight Lean prover with an evolved agentic harness (arXiv:2610.05367), and a model-agnostic orchestration, in progress, that turns theorems into verified Lean 4 proofs.">
+  <meta name="description" content="AIProver: an open-weight Lean prover with an evolved agentic harness (accepted to ICLR 2027, arXiv:2610.05367), and a model-agnostic orchestration, in progress, that turns theorems into verified Lean 4 proofs.">
   <meta name="author" content="AIProver">
   <meta property="og:type" content="website">
   <meta name="citation_arxiv_id" content="2610.05367">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR)">
+  <meta name="citation_date" content="2027">
   <meta property="og:title" content="AIProver: Verified Lean Proofs, from the Model to the Orchestration">
   <meta property="og:description" content="An open-weight Lean prover with an evolved agentic harness, and a model-agnostic orchestration, in progress, that plans, proves, and verifies theorems in Lean 4.">
   <meta property="og:image" content="https://aiprover.github.io/static/orchestration/orchestration_overview.png">
@@ -32,7 +34,7 @@
       <a href="#home-vision">Vision</a>
       <a href="#home-team">Core team</a>
       <a href="#orchestration" data-panel="orchestration">Orchestration<span class="pill">in progress</span></a>
-      <a href="#harness" data-panel="harness">Model &amp; harness<span class="pill">arXiv</span></a>
+      <a href="#harness" data-panel="harness">Model &amp; harness<span class="pill">ICLR 2027</span></a>
       <span class="sep" aria-hidden="true"></span>
       <a class="ext" href="https://project-flywheel.github.io/" target="_blank" rel="noopener" title="Open-source tools for harmonizing formal libraries of mathematics and theoretical computer science in Lean">Flywheel<span aria-hidden="true">&#8599;</span></a>
       <a class="ext" href="https://sites.gatech.edu/ai4math-center/" target="_blank" rel="noopener" title="Georgia Tech&rsquo;s Center for Computer Algebra and AI for Mathematics">AI4Math Center<span aria-hidden="true">&#8599;</span></a>
@@ -67,7 +69,7 @@
       </article>
       <article class="choice">
         <figure class="framed"><a href="#harness" aria-label="Open the model and harness page"><img src="static/aiprover_fullpipeline.png" alt="The AIProver post-training loop: HarnessEvolve and SAM fine-tuning, then rounds of RLSF and HarnessEvolve" width="838" height="694"></a></figure>
-        <span class="status paper">Paper &middot; arXiv:2610.05367</span>
+        <span class="status paper">Accepted to ICLR 2027 &middot; arXiv:2610.05367</span>
         <h2><a href="#harness">AIProver: the model and the harness</a></h2>
         <p>An open-weight Lean agent. Its model is post-trained, and its harness is evolved by certificate-driven search. On its own it reaches 36.7% pass@4 semantic correctness on LoCoBench-Val, and as a Lean specialist called by Codex or Claude Code it raises their scores.</p>
         <div class="buttons left">
@@ -430,14 +432,14 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
     <p class="cite reveal">The orchestration has no paper yet. Work that uses it cites the AIProver paper, which describes the AIProver model and harness. Problems and proposals are reported as <a href="https://github.com/AIProver/AIProver/issues" target="_blank" rel="noopener">issues</a> of the repository.</p>
     <div class="bibwrap reveal">
       <button type="button" class="copybtn">Copy</button>
-<pre class="bibtex">@article{jana2026aiprover,
+<pre class="bibtex">@inproceedings{jana2026aiprover,
   title   = {{AIProver}: Agentic Auto-Formalization of Mathematical Research via
              Certificate-Driven Evolving Harness},
   author  = {Jana, Prithwish and Hoang, Viet Bach and Luna, Logan and Pati, Viresh and
              Singirikonda, Akash and Xie, Cy and Carbone, Lisa and Chen, Wuyang and
              Moreira, Walter and Stubbs, Joe and Vishwanath, Sriram and Ganesh, Vijay},
-  journal = {arXiv preprint arXiv:2610.05367},
-  year    = {2026},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year    = {2027},
   url     = {https://arxiv.org/abs/2610.05367}
 }</pre>
     </div>
@@ -473,7 +475,7 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
 
 <header id="top">
   <div class="wide">
-    <div class="venue">Preprint &middot; 2026 &middot; <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">arXiv:2610.05367</a></div>
+    <div class="venue">Accepted to ICLR 2027 &middot; <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">arXiv:2610.05367</a></div>
     <h1><span class="brand">AIProver</span>: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness</h1>
 
     <p class="authors">
@@ -991,14 +993,14 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
     <p class="cite reveal">If you find AIProver or LoCoBench useful in your research, please cite <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">the paper</a>.</p>
     <div class="bibwrap reveal">
       <button type="button" class="copybtn">Copy</button>
-<pre class="bibtex">@article{jana2026aiprover,
+<pre class="bibtex">@inproceedings{jana2026aiprover,
   title   = {{AIProver}: Agentic Auto-Formalization of Mathematical Research via
              Certificate-Driven Evolving Harness},
   author  = {Jana, Prithwish and Hoang, Viet Bach and Luna, Logan and Pati, Viresh and
              Singirikonda, Akash and Xie, Cy and Carbone, Lisa and Chen, Wuyang and
              Moreira, Walter and Stubbs, Joe and Vishwanath, Sriram and Ganesh, Vijay},
-  journal = {arXiv preprint arXiv:2610.05367},
-  year    = {2026},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year    = {2027},
   url     = {https://arxiv.org/abs/2610.05367}
 }</pre>
     </div>

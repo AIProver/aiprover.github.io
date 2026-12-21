@@ -918,3 +918,9 @@ html.lb-open { overflow: hidden; }
 .tways b { font-size: 14.5px; color: var(--ink); }
 .tways span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
 @media (max-width: 760px) { .tways { grid-template-columns: 1fr; } }
+/* TL;DR three ways: compact, letter beside the text */
+.tldr .tuse { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 8px; }
+.tways > div { display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; row-gap: 1px; align-items: start; padding: 9px 12px; }
+.tways em { grid-row: span 2; margin: 1px 0 0; }
+.tways b { font-size: 14px; line-height: 1.35; }
+.tways span { font-size: 12.5px; line-height: 1.4; }

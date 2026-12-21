@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261223h">
+  <link rel="stylesheet" href="style.css?v=20261223j">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -45,10 +45,24 @@
 <main>
 <div class="panel active" id="home" data-title="AIProver">
 
-<header id="home-top">
+<header id="home-top" class="lhero">
   <div class="wide">
-    <h1><span class="brand">AIProver</span></h1>
+    <span class="sym s1" aria-hidden="true">&forall;</span><span class="sym s2" aria-hidden="true">&exist;</span><span class="sym s3" aria-hidden="true">&#8866;</span><span class="sym s4" aria-hidden="true">&lambda;</span>
+    <h1 class="wordmark"><span class="ai">AI</span>Prover</h1>
+    <span class="hline" aria-hidden="true"></span>
     <p class="herolead">Tools for proving mathematical theorems in Lean 4</p>
+    <div class="lchips"><span>Auto-formalization</span><span>Proof synthesis</span><span>Lean 4</span><span class="on">Open-weight</span></div>
+    <div class="buttons lcta"><a class="btn primary" href="#harness">Model &amp; harness</a><a class="btn ghost" href="#orchestration">Orchestration</a></div>
+    <div class="collab"><span class="cl">A collaboration across</span>
+    <div class="logos clogos" role="group" aria-label="Affiliations">
+      <img src="static/logos/gatech.svg" alt="Georgia Tech" class="gt" width="360" height="127">
+      <img src="static/logos/upenn.svg" alt="University of Pennsylvania" class="tall" width="250" height="117">
+      <img src="static/logos/foothill.svg" alt="Foothill College" width="135" height="37">
+      <img src="static/logos/rutgers.svg" alt="Rutgers University" class="tall" width="500" height="175">
+      <img src="static/logos/sfu.svg" alt="Simon Fraser University" width="144" height="34">
+      <img src="static/logos/utaustin.svg" alt="The University of Texas at Austin" width="350" height="100">
+    </div>
+    </div>
   </div>
 </header>
 
@@ -90,9 +104,9 @@
     <p class="kicker">How they fit</p>
     <h2>The orchestration plans the proof and the prover fills in the lemmas</h2>
     <div class="tiles three reveal">
-      <div class="tile"><span class="h">The prover</span>Proves the individual lemmas. Any model can do this. AIProver, our open-weight model, runs on your own GPUs, so routine proving does not go through a paid API.</div>
-      <div class="tile"><span class="h">The orchestration</span>States the theorem in Lean, plans the proof, and takes over lemmas the prover cannot prove. Each role can use a different model.</div>
-      <div class="tile"><span class="h">Lean</span>Checks each proposed step before the run uses it. A finished proof is accepted only after its Lean statement has been checked against the original theorem.</div>
+      <div class="tile"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 9.5l3 2.5-3 2.5"/><path d="M12.5 15h4"/></svg></span><span class="h">The prover</span>Proves the individual lemmas. Any model can do this. AIProver, our open-weight model, runs on your own GPUs, so routine proving does not go through a paid API.</div>
+      <div class="tile"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="2.5" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2"/><rect x="16.5" y="16" width="5" height="5" rx="1.2"/><path d="M12 8v4M5 16v-2.5h14V16M12 12.5V16"/></svg></span><span class="h">The orchestration</span>States the theorem in Lean, plans the proof, and takes over lemmas the prover cannot prove. Each role can use a different model.</div>
+      <div class="tile"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="h">Lean</span>Checks each proposed step before the run uses it. A finished proof is accepted only after its Lean statement has been checked against the original theorem.</div>
     </div>
     <div class="buttons reveal">
       <a class="btn" href="https://github.com/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>GitHub</a>

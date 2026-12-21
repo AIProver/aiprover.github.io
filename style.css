@@ -939,3 +939,10 @@ html.lb-open { overflow: hidden; }
 .tways .twi { display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
 .tways .twi.duo { background: var(--surface-2); }
 .tways .twi.duo svg { fill: currentColor; } .tways .twi.duo .o { color: #15161a; } .tways .twi.duo .c { color: #d97757; }
+/* nav pills: ICLR in brand purple, work-in-progress in amber */
+.tabs .pill { font-size: 10.5px; padding: 2px 8px; letter-spacing: .06em; }
+.tabs .pill.iclr { background: var(--accent); color: #fff; }
+.tabs .pill.wip { background: rgba(224, 138, 30, .16); color: #8a4b0f; }
+.tabs a[aria-current="page"] .pill.iclr { background: #8b74e0; color: #fff; }
+.tabs a[aria-current="page"] .pill.wip { background: rgba(224, 138, 30, .32); color: #ffd9a8; }
+@media (max-width: 1239px) { .tabs .lgt { display: none; } }

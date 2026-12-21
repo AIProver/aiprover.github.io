@@ -830,3 +830,8 @@ html.lb-open { overflow: hidden; }
   #harness .glancecard, #harness .comp.hero, #harness .comps.two { margin-left: 0; margin-right: 0; }
 }
 #harness .glancecard { max-width: var(--wide-w); }
+/* use it: four modes in two rows */
+#use .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mode.arc { border-top-color: var(--accent); }
+.mode .stat em { white-space: nowrap; }
+@media (max-width: 760px) { #use .modes { grid-template-columns: 1fr; } }

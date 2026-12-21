@@ -949,3 +949,5 @@ html.lb-open { overflow: hidden; }
 .tways .twt b i { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--accent); margin-right: 3px; }
 .person .role { white-space: nowrap; font-size: 13px; }
 .tabs a.ext .lgt { color: inherit; font-weight: inherit; margin-right: 1px; }
+.tways { grid-template-columns: minmax(0, .94fr) minmax(0, 1fr) minmax(0, 1.14fr); }
+@media (max-width: 760px) { .tways { grid-template-columns: 1fr; } }

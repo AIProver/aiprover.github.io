@@ -841,3 +841,28 @@ html.lb-open { overflow: hidden; }
 .mode .mi.cdx { background: rgba(21, 22, 26, .06); color: #15161a; }
 .mode .mi.cc { background: rgba(217, 119, 87, .12); color: #d97757; }
 .mode .mi.cdx svg, .mode .mi.cc svg { fill: currentColor; }
+/* use it: exactly three cards */
+#use .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#use .mode { border-top-color: var(--accent); }
+.mode .mi.duo { width: auto; padding: 0 10px; gap: 8px; display: inline-flex; align-self: flex-start; background: var(--surface-2); }
+.mode .mi.duo svg { width: 20px; height: 20px; fill: currentColor; }
+.mode .mi.duo .o { color: #15161a; } .mode .mi.duo .c { color: #d97757; }
+.hosts { display: grid; gap: 8px; border-top: 1px solid var(--rule-soft); padding-top: 10px; margin-top: auto; }
+.host { display: grid; grid-template-columns: 18px auto; column-gap: 8px; align-items: center; font-family: var(--sans); }
+.host .hl { width: 16px; height: 16px; fill: currentColor; grid-row: span 2; }
+.host .hl.o { color: #15161a; } .host .hl.c { color: #d97757; }
+.host .hn2 { font-size: 13px; font-weight: 700; color: var(--ink); }
+.host .hs { font-size: 13px; color: var(--ink-2); }
+.host .hs em { font-style: normal; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); margin-right: 2px; }
+@media (max-width: 960px) { #use .modes { grid-template-columns: 1fr; } }
+.host .hs .ha, .host .hs .hc { display: block; white-space: nowrap; }
+.host .hs .hc { font-size: 12.5px; color: var(--muted); }
+/* use it v2: no stats, a get-started link per way */
+#use .mode p { flex: 1; }
+.hostchips { display: flex; gap: 8px; margin: 0 0 12px; font-family: var(--sans); }
+.hostchips span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); background: var(--surface-2); padding: 3px 10px; border-radius: 999px; }
+.hostchips svg { width: 13px; height: 13px; fill: currentColor; } .hostchips .o { color: #15161a; } .hostchips .c { color: #d97757; }
+.mode .go { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent-ink); border: 0; border-top: 1px solid var(--rule-soft); padding-top: 10px; display: block; }
+.mode .go:hover { color: var(--accent); }
+.mode .gos { display: grid; gap: 6px; border-top: 1px solid var(--rule-soft); padding-top: 10px; }
+.mode .gos .go { border: 0; padding: 0; }

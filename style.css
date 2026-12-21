@@ -620,7 +620,7 @@ table.papers tr.t2l td { color: var(--ink-2); border-top: 1px dashed var(--rule)
 .task { display: inline-block; font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; }
 .task.ps { color: #0b5a51; background: rgba(15, 110, 99, .1); }
 .task.fp { color: #8a4b0f; background: rgba(224, 138, 30, .13); }
-.glance3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); font-family: var(--sans); }
+.glance3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); font-family: var(--sans); }
 .gpanel { background: var(--paper); border: 1px solid var(--rule-soft); border-radius: var(--r-card); padding: 14px 16px; display: flex; flex-direction: column; }
 .gpanel .task { align-self: flex-start; margin-bottom: 8px; }
 .gpanel .gs { display: block; margin: 1px 0 6px; }
@@ -639,3 +639,33 @@ table.papers tr.t2l td { color: var(--ink-2); border-top: 1px dashed var(--rule)
 .gr .gv b { color: var(--ink); }
 .gfoot { font-size: 12px; color: var(--ink-2); margin: auto 0 0; padding-top: 10px; line-height: 1.5; }
 @media (max-width: 960px) { .glance3 { grid-template-columns: 1fr; } .gr { grid-template-columns: 140px minmax(0, 1fr) 52px; } }
+.io { display: block; font-family: var(--sans); font-size: 12px; line-height: 1.55; color: var(--ink-2); margin: 4px 0 2px; }
+.io em { font-style: normal; display: inline-block; min-width: 50px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.io .ar { color: var(--accent); font-weight: 700; margin: 0 8px; }
+.ghead .io { flex-basis: 100%; margin: 0; }
+.ghead .io em { min-width: 0; margin-right: 5px; }
+.gpanel .io .i, .gpanel .io .o { display: block; }
+.gpanel .io .ar { display: none; }
+.gpanel .gs { margin-top: 6px; }
+.kplot { display: block; width: 100%; height: auto; margin-top: 4px; }
+.kplot text { font-family: var(--sans); }
+.gcost { display: flex; align-items: center; gap: 7px; margin: 4px 0 0 0; padding: 4px 8px; border-radius: 8px; background: var(--surface); font-size: 11.5px; color: var(--muted); }
+.gcost svg { width: 14px; height: 14px; color: var(--muted); flex: none; }
+.gcost b { color: var(--ink); }
+.gcost em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+/* each benchmark in its own box */
+.gpanel .gset { background: var(--surface); border: 1px solid var(--rule-soft); border-radius: 10px; padding: 9px 11px 10px; margin: 10px 0 0; box-shadow: 0 1px 2px rgba(20, 20, 10, .03); }
+.gpanel .gset .gn { margin-bottom: 4px; }
+.gpanel .gset .gr { padding-left: 0; }
+.gpanel .gset .gcost { background: var(--paper); margin-top: 6px; }
+.gpanel.span { grid-column: 1 / -1; }
+.gpanel.span .gsets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gpanel.span .gsets .gset { margin-top: 10px; }
+@media (max-width: 960px) { .gpanel.span .gsets { grid-template-columns: 1fr; } }
+.gfoot .dag { display: block; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.gr.q { grid-template-columns: minmax(0, 1fr) 56px 64px; }
+.gr.q .gq { text-align: right; font-variant-numeric: tabular-nums; }
+.gr.q .gq b { color: var(--accent-ink); }
+.gr.gh { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.4; margin-bottom: 2px; }
+.gr.gh .gv { text-align: right; }
+.gr.q.ours { border-top: 1px solid var(--rule-soft); }

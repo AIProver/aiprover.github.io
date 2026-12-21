@@ -891,3 +891,9 @@ html.lb-open { overflow: hidden; }
 @media (max-width: 760px) { .testi { grid-template-columns: 1fr; padding: 24px 20px; } .tside { border-right: 0; padding-right: 0; border-bottom: 1px solid rgba(90, 61, 184, .15); padding-bottom: 14px; } .testi figcaption { grid-column: 1; } }
 .tside .tav { width: 56px; height: 56px; font-size: 21px; color: #fff; line-height: 1; }
 .testi::before { right: auto; top: auto; left: 30px; bottom: -34px; }
+/* testimonial: one voice -- same size, style and colour throughout */
+.tq .tctx, .tq .tmain, .tothers p { font-size: 17px; line-height: 1.7; color: var(--body); font-style: normal; }
+.tq p { margin: 0 0 14px; }
+.tothers p { margin: 0 0 10px; }
+.tq mark { font-weight: inherit; background: linear-gradient(transparent 60%, rgba(90, 61, 184, .22) 60%); }
+.tothers { padding-top: 14px; }

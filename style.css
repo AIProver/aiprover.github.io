@@ -924,3 +924,18 @@ html.lb-open { overflow: hidden; }
 .tways em { grid-row: span 2; margin: 1px 0 0; }
 .tways b { font-size: 14px; line-height: 1.35; }
 .tways span { font-size: 12.5px; line-height: 1.4; }
+/* TL;DR three ways v2: white cards, the Use-it icons, serif titles, linked */
+.tways { gap: 12px; }
+.tways > a.tw { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 12px 14px; background: var(--surface); border: 1px solid rgba(90, 61, 184, .18); border-radius: 14px; color: inherit; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.tways > a.tw:hover { transform: translateY(-2px); border-color: rgba(90, 61, 184, .4); box-shadow: 0 8px 22px -12px rgba(60, 40, 140, .35); }
+.tways .twi { width: 38px; height: 38px; margin: 0; border-radius: 10px; }
+.tways .twi svg { width: 20px; height: 20px; }
+.tways .twi.duo { width: 38px; padding: 0; gap: 2px; display: grid; grid-template-columns: 1fr 1fr; place-items: center; }
+.tways .twi.duo svg { width: 13px; height: 13px; }
+.tways .twt { display: flex; flex-direction: column; gap: 2px; }
+.tways .twt b { font-family: var(--serif); font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.tways .twt b i { font-style: normal; font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--accent); margin-right: 2px; }
+.tways .twt > span { font-family: var(--sans); font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.tways .twi { display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.tways .twi.duo { background: var(--surface-2); }
+.tways .twi.duo svg { fill: currentColor; } .tways .twi.duo .o { color: #15161a; } .tways .twi.duo .c { color: #d97757; }

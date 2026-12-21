@@ -951,3 +951,6 @@ html.lb-open { overflow: hidden; }
 .tabs a.ext .lgt { color: inherit; font-weight: inherit; margin-right: 1px; }
 .tways { grid-template-columns: minmax(0, .94fr) minmax(0, 1fr) minmax(0, 1.14fr); }
 @media (max-width: 760px) { .tways { grid-template-columns: 1fr; } }
+/* home: prose blocks run the full width, matching the cards */
+#home section .wrap > p, #home section .wrap > h2 { max-width: none; }
+#home-versions .wrap > * { max-width: none; }

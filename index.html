@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261221x">
+  <link rel="stylesheet" href="style.css?v=20261221y">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -453,7 +453,7 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
 <nav class="nav" aria-label="Sections">
   <div class="wide">
     <a class="mark" href="#top"><img src="static/favicon.svg" alt="" width="20" height="20">AIProver</a>
-    <span class="links"><a href="#tldr">TL;DR</a><a href="#method">Method</a><a href="#locobench">LoCoBench</a><a href="#results">Results</a><a href="#papers">Research papers</a><a href="#use">Use it</a><a href="#bibtex">Cite</a></span>
+    <span class="links"><a href="#tldr">TL;DR</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#locobench">LoCoBench</a><a href="#results">Results</a><a href="#papers">Research papers</a><a href="#use">Use it</a><a href="#bibtex">Cite</a></span>
   </div>
   <span class="progress" aria-hidden="true"></span>
 </nav>
@@ -461,6 +461,7 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
 <aside class="rail" aria-label="Page sections">
   <span class="rail-marker" aria-hidden="true"></span>
   <a href="#tldr"><span class="rl">TL;DR</span></a>
+  <a href="#motivation"><span class="rl">Motivation</span></a>
   <a href="#method"><span class="rl">Method</span></a>
   <a href="#locobench"><span class="rl">LoCoBench</span></a>
   <a href="#results"><span class="rl">Results</span></a>
@@ -543,6 +544,59 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
   </div>
 </header>
 
+
+<section id="motivation">
+  <div class="wrap">
+    <p class="kicker">Motivation</p>
+    <h2>Formalizing research-level mathematics</h2>
+    <p class="lead reveal">Research mathematics is long chains of interdependent definitions, lemmas, and proofs, many missing from Mathlib. A single LLM call is ill-equipped for that, so recent work has turned to agents.</p>
+  </div>
+  <div class="wide">
+    <div class="motgrid reveal">
+      <div class="limits">
+        <span class="mh">Today&rsquo;s agents share five limitations</span>
+        <ol>
+          <li><b>Cost</b><span>Claude&rsquo;s formalization of Fermat&rsquo;s Last Theorem took 11 days and 6 billion tokens.</span></li>
+          <li><b>Humans in the loop</b><span>Mathematicians supplied the Lean statements.</span></li>
+          <li><b>Jagged intelligence</b><span>Good at proof repair, poor at definitions.</span></li>
+          <li><b>Semantic drift</b><span>Lean cannot check that the natural-language meaning is kept.</span></li>
+          <li><b>Lack of accessibility</b><span>Headline results rest on non-public models.</span></li>
+        </ol>
+      </div>
+      <div class="goal">
+        <span class="mh">Our goal</span>
+        <p class="gl1">An <b>affordable, autonomous</b> AI agent for <b>semantically correct</b> and <b>faithful</b> proof auto-formalization of research-level mathematics. Given research text that interleaves theorems and proofs, it should:</p>
+        <div class="reqs">
+          <div class="req"><img src="static/motivation/open-weight.png" alt="" width="200" height="226" loading="lazy"><b>Use an open-weight model</b><span>through a model-agnostic training and harness recipe</span><em>addresses 1 and 5</em></div>
+          <div class="req"><img src="static/motivation/unattended.png" alt="" width="200" height="166" loading="lazy"><b>Run unattended</b><span>no human in the loop, no experts curating the harness</span><em>addresses 2</em></div>
+          <div class="req"><img src="static/motivation/faithful.png" alt="" width="200" height="189" loading="lazy"><b>Produce the complete Lean counterpart</b><span>keeping each theorem&rsquo;s meaning and each proof&rsquo;s reasoning</span><em>addresses 4</em></div>
+        </div>
+        <span class="mh sm">It should serve</span>
+        <div class="roles">
+          <div class="role"><img src="static/motivation/standalone.png" alt="" width="199" height="200" loading="lazy"><div><b>Standalone</b><span>an open-source agent that makes research-level formalization accessible to all</span></div></div>
+          <div class="role"><img src="static/motivation/subagent.png" alt="" width="199" height="200" loading="lazy"><div><b>As a sub-agent of frontier agents</b><span>a Lean specialist that raises their accuracy and lowers their cost</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3><span class="hn">The task</span>Proof auto-formalization</h3>
+  </div>
+  <div class="wide">
+    <div class="split reveal">
+      <figure class="framed"><img src="static/fig_problem.svg" alt="Proof auto-formalization: a natural-language theorem and proof map to a Lean theorem and proof, checked for type-correctness, completeness, semantic correctness, and proof faithfulness." width="211" height="62"><figcaption>Lean certifies (a) and (b); (c) and (d) need a judge.</figcaption></figure>
+      <div>
+        <p><b>Input:</b> a natural-language theorem with its definitions, and usually its proof. <b>Output:</b> an equivalent Lean theorem and proof that are</p>
+        <ul class="props">
+          <li><b>(a) Type-correct.</b> Lean&rsquo;s kernel accepts them.</li>
+          <li><b>(b) Complete.</b> No <code>sorry</code>, <code>admit</code>, or empty proof.</li>
+          <li><b>(c) Semantically correct.</b> The theorem states exactly the original, adding no assumptions and dropping no conditions.</li>
+          <li><b>(d) Faithful.</b> The proof follows the original&rsquo;s strategy and lemmas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="method">
   <div class="wrap">

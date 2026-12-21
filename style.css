@@ -910,3 +910,11 @@ html.lb-open { overflow: hidden; }
 #home-team .kicker::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); }
 .tside .tnote2 { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(90, 61, 184, .15); font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 .tside .tnote2.tv { margin-top: 6px; padding-top: 0; border-top: 0; font-style: italic; }
+/* TL;DR: what it is, then the three ways, then the supporting points */
+.tldr .tlead { font-size: 18px; line-height: 1.65; color: var(--ink); margin: 0 0 14px; }
+.tways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; font-family: var(--sans); }
+.tways > div { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.tways em { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+.tways b { font-size: 14.5px; color: var(--ink); }
+.tways span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 760px) { .tways { grid-template-columns: 1fr; } }

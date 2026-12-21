@@ -30,6 +30,12 @@
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2 && S.spied.length) cur = S.spied[S.spied.length - 1];
     var curId = cur ? cur.el.id : null;
     S.spied.forEach(function (x) { x.a.classList.toggle('active', !!curId && x.el.id === curId); });
+    /* keep the current link in view when the top bar's links scroll sideways */
+    if (S.nav && curId !== S.lastId) {
+      S.lastId = curId;
+      var bar = S.nav.querySelector('.links'), on = bar && bar.querySelector('a.active');
+      if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: on.offsetLeft - bar.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+    }
     if (S.rail) {
       S.rail.classList.toggle('has-current', !!curId);
       S.railLinks.forEach(function (a) {

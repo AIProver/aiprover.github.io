@@ -995,3 +995,9 @@ html.lb-open { overflow: hidden; }
 .choice .status.paper { background: var(--accent); color: #fff; }
 .choice .status.wip { background: rgba(224, 138, 30, .16); color: #8a4b0f; }
 #home .lhero { padding-bottom: 40px; }
+/* hero symbols: four, larger, all within the shorter hero */
+#home .sym { font-size: 76px; color: rgba(90, 61, 184, .24); }
+#home .sym.s1 { left: 13%; top: 54px; }
+#home .sym.s2 { right: 13%; top: 40px; }
+#home .sym.s3 { left: 19%; top: 188px; }
+#home .sym.s4 { right: 20%; top: 196px; }

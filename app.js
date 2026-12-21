@@ -179,6 +179,22 @@
     a.addEventListener('click', function (e) { if (a.getAttribute('href') === location.hash) { e.preventDefault(); route(true); } });
   });
 
+  /* figure pop-up: clicking a zoomable figure opens it over the page; click or Esc closes */
+  var lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = '<img alt=""><button type="button" class="lbclose" aria-label="Close">&times;</button>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img');
+  function lbClose() { lb.classList.remove('on'); document.documentElement.classList.remove('lb-open'); }
+  document.querySelectorAll('.cfig a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var img = a.querySelector('img'); lbImg.src = a.getAttribute('href'); lbImg.alt = img ? img.alt : '';
+      lb.classList.add('on'); document.documentElement.classList.add('lb-open');
+    });
+  });
+  lb.addEventListener('click', lbClose);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lbClose(); });
+
   /* copy BibTeX */
   document.querySelectorAll('.copybtn').forEach(function (b) {
     b.addEventListener('click', function () {

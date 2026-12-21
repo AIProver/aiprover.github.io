@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222g">
+  <link rel="stylesheet" href="style.css?v=20261222i">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -453,7 +453,7 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
 <nav class="nav" aria-label="Sections">
   <div class="wide">
     <a class="mark" href="#top"><img src="static/favicon.svg" alt="" width="20" height="20">AIProver</a>
-    <span class="links"><a href="#tldr">TL;DR</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#locobench">LoCoBench</a><a href="#results">Results</a><a href="#papers">Research papers</a><a href="#use">Use it</a><a href="#bibtex">Cite</a></span>
+    <span class="links"><a href="#tldr">TL;DR</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#locobench">LoCoBench</a><a href="#results">Results</a><a href="#papers">Formalizing research papers</a><a href="#use">Use it</a><a href="#bibtex">Cite</a></span>
   </div>
   <span class="progress" aria-hidden="true"></span>
 </nav>
@@ -465,7 +465,7 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
   <a href="#method"><span class="rl">Method</span></a>
   <a href="#locobench"><span class="rl">LoCoBench</span></a>
   <a href="#results"><span class="rl">Results</span></a>
-  <a href="#papers"><span class="rl">Research papers</span></a>
+  <a href="#papers"><span class="rl">Formalizing research papers</span></a>
   <a href="#use"><span class="rl">Use it</span></a>
   <a href="#bibtex"><span class="rl">Cite</span></a>
 </aside>
@@ -759,10 +759,69 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
     </div>
   </div>
   <div class="wrap">
+    <h3>Accuracy and cost</h3>
+    <p>Cost per attempt counts the host&rsquo;s tokens at list prices plus $0.15 of GPU time for the open-weight model. Every other system is less accurate than an AIProver configuration at no greater cost.</p>
+  </div>
+  <div class="wide">
+    <div class="chartwrap reveal" id="costwrap">
+      <div class="fighead"><span class="fk fk-big">AIProver forms the accuracy&ndash;cost Pareto frontier</span></div>
+      <div class="chartcol">
+      <svg class="chart" viewBox="0 0 760 400" role="group" data-stage="3" aria-label="Accuracy versus cost per attempt for ten configurations; AIProver forms the accuracy-cost Pareto frontier.">
+<g class="s3"><polygon class="region" points="109.0,350.0 109.0,245.7 285.8,245.7 285.8,145.3 527.2,145.3 527.2,77.4 738.0,77.4 738.0,350.0" fill="#f0eee8"/>
+<polyline class="front" style="--L:797" points="109.0,245.7 285.8,245.7 285.8,145.3 527.2,145.3 527.2,77.4 738.0,77.4" fill="none" stroke="#c9c6bb" stroke-width="1.2"/>
+<text class="rlab" x="728.7" y="326.6" text-anchor="end" font-size="14.5" font-style="italic" fill="#5a5f69">costlier and less accurate than AIProver</text></g>
+<line x1="58" y1="310.9" x2="738" y2="310.9" stroke="#ecebe5" stroke-width="1"/>
+<text x="48" y="314.9" text-anchor="end" font-size="15" fill="#454a55">20</text>
+<line x1="58" y1="232.8" x2="738" y2="232.8" stroke="#ecebe5" stroke-width="1"/>
+<text x="48" y="236.8" text-anchor="end" font-size="15" fill="#454a55">40</text>
+<line x1="58" y1="154.7" x2="738" y2="154.7" stroke="#ecebe5" stroke-width="1"/>
+<text x="48" y="158.7" text-anchor="end" font-size="15" fill="#454a55">60</text>
+<line x1="58" y1="76.6" x2="738" y2="76.6" stroke="#ecebe5" stroke-width="1"/>
+<text x="48" y="80.6" text-anchor="end" font-size="15" fill="#454a55">80</text>
+<text x="58.0" y="368" text-anchor="middle" font-size="15" fill="#454a55">0</text>
+<text x="228.0" y="368" text-anchor="middle" font-size="15" fill="#454a55">0.5</text>
+<text x="398.0" y="368" text-anchor="middle" font-size="15" fill="#454a55">1</text>
+<text x="568.0" y="368" text-anchor="middle" font-size="15" fill="#454a55">1.5</text>
+<text x="738.0" y="368" text-anchor="middle" font-size="15" fill="#454a55">2</text>
+<line x1="58" y1="18" x2="58" y2="350" stroke="#c9c6bb" stroke-width="1"/><line x1="58" y1="350" x2="738" y2="350" stroke="#c9c6bb" stroke-width="1"/>
+<text x="398.0" y="394" text-anchor="middle" font-size="15.5" fill="#454a55">Cost per attempt (USD)</text>
+<text transform="translate(14 184.0) rotate(-90)" text-anchor="middle" font-size="15.5" fill="#454a55">TC+SC, full proofs (%)</text>
+<line class="lift" x1="109.0" y1="289.0" x2="109.0" y2="262.7" stroke="#737373" stroke-width="1.6" stroke-linecap="round" style="--L:26;--d:.1s"/><line class="lift" x1="244.5" y1="241.1" x2="279.1" y2="160.9" stroke="#2a78d6" stroke-width="1.6" stroke-linecap="round" style="--L:87;--d:.3s"/><line class="lift" x1="346.1" y1="215.7" x2="513.7" y2="87.7" stroke="#e08a1e" stroke-width="1.6" stroke-linecap="round" style="--L:211;--d:.5s"/><g class="mark" data-stage="3" data-host="none" data-agent="AIProver" style="--d:0.0s"><g transform="translate(-47.9 -0.0)"><circle class="ping" cx="156.9" cy="245.7" r="12" fill="none" stroke="#737373" stroke-width="2"/><circle cx="156.9" cy="245.7" r="12" fill="#737373" stroke="#fff" stroke-width="2.5"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="151.1" y1="245.7" x2="162.7" y2="245.7"/><line x1="156.9" y1="239.9" x2="156.9" y2="251.5"/><line x1="152.8" y1="241.6" x2="161.0" y2="249.8"/><line x1="152.8" y1="249.8" x2="161.0" y2="241.6"/></g></g></g><circle class="hit" data-stage="3" data-host="none" data-agent="AIProver" cx="109.0" cy="245.7" r="18" data-name="AIProver, standalone" data-val="36.7% at $0.15 per attempt" data-color="#737373" data-sub="standalone, GPUs only"/>
+<g class="mark" data-stage="2" data-host="none" data-agent="OpenGauss" style="--d:0.0s"><g transform="translate(-47.9 -0.1)"><rect x="145.9" y="294.1" width="22" height="22" fill="#fff" stroke="#737373" stroke-width="2.6"/><g stroke="#737373" stroke-width="2.2" stroke-linecap="round"><line x1="151.3" y1="305.1" x2="162.5" y2="305.1"/><line x1="156.9" y1="299.5" x2="156.9" y2="310.7"/><line x1="152.9" y1="301.1" x2="160.9" y2="309.1"/><line x1="152.9" y1="309.1" x2="160.9" y2="301.1"/></g></g></g><circle class="hit" data-stage="2" data-host="none" data-agent="OpenGauss" cx="109.0" cy="305.0" r="18" data-name="OpenGauss, standalone" data-val="21.5% at $0.15 per attempt" data-color="#737373" data-sub="standalone, GPUs only"/>
+<g class="mark" data-stage="1" data-host="cdx" data-agent="host" style="--d:0.0s"><g transform="translate(16.4 -0.1)"><g stroke="#fff" stroke-width="8" stroke-linecap="round"><line x1="211.8" y1="255.9" x2="231.8" y2="255.9"/><line x1="221.8" y1="245.9" x2="221.8" y2="265.9"/></g><g stroke="#2a78d6" stroke-width="4" stroke-linecap="round"><line x1="211.8" y1="255.9" x2="231.8" y2="255.9"/><line x1="221.8" y1="245.9" x2="221.8" y2="265.9"/></g></g></g><circle class="hit" data-stage="1" data-host="cdx" data-agent="host" cx="238.2" cy="255.8" r="18" data-name="Codex alone (GPT-5.6-Sol)" data-val="34.1% at $0.53 per attempt" data-color="#2a78d6" data-sub="host: Codex (GPT-5.6-Sol)"/>
+<g class="mark" data-stage="3" data-host="cdx" data-agent="AIProver" style="--d:0.16s"><g transform="translate(-34.9 0.0)"><circle class="ping" cx="320.7" cy="145.3" r="12" fill="none" stroke="#2a78d6" stroke-width="2"/><circle cx="320.7" cy="145.3" r="12" fill="#2a78d6" stroke="#fff" stroke-width="2.5"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="314.9" y1="145.3" x2="326.5" y2="145.3"/><line x1="320.7" y1="139.5" x2="320.7" y2="151.1"/></g></g></g><circle class="hit" data-stage="3" data-host="cdx" data-agent="AIProver" cx="285.8" cy="145.3" r="18" data-name="AIProver + Codex" data-val="62.4% at $0.67 per attempt" data-color="#2a78d6" data-sub="host: Codex (GPT-5.6-Sol)"/>
+<g class="mark" data-stage="2" data-host="cdx" data-agent="OpenGauss" style="--d:0.12s"><g transform="translate(-28.7 -0.0)"><rect x="371.5" y="214.4" width="22" height="22" fill="#fff" stroke="#2a78d6" stroke-width="2.6"/><g stroke="#2a78d6" stroke-width="2.2" stroke-linecap="round"><line x1="376.9" y1="225.4" x2="388.1" y2="225.4"/><line x1="382.5" y1="219.8" x2="382.5" y2="231.0"/></g></g></g><circle class="hit" data-stage="2" data-host="cdx" data-agent="OpenGauss" cx="353.8" cy="225.4" r="18" data-name="OpenGauss + Codex" data-val="41.9% at $0.87 per attempt" data-color="#2a78d6" data-sub="host: Codex (GPT-5.6-Sol)"/>
+<g class="mark" data-stage="2" data-host="cdx" data-agent="Numina-Lean-Agent" style="--d:0.24s"><g transform="translate(-27.8 0.0)"><polygon points="391.8,201.7 404.3,224.7 379.3,224.7" fill="#fff" stroke="#2a78d6" stroke-width="2.6"/><g stroke="#2a78d6" stroke-width="2" stroke-linecap="round"><line x1="387.2" y1="217.8" x2="396.4" y2="217.8"/><line x1="391.8" y1="213.2" x2="391.8" y2="222.4"/></g></g></g><circle class="hit" data-stage="2" data-host="cdx" data-agent="Numina-Lean-Agent" cx="364.0" cy="215.2" r="18" data-name="Numina-Lean-Agent + Codex" data-val="44.5% at $0.90 per attempt" data-color="#2a78d6" data-sub="host: Codex (GPT-5.6-Sol)"/>
+<g class="mark" data-stage="1" data-host="cc" data-agent="host" style="--d:0.16s"><g transform="translate(25.0 -0.0)"><g stroke="#fff" stroke-width="8" stroke-linecap="round"><line x1="300.9" y1="217.9" x2="315.9" y2="232.9"/><line x1="300.9" y1="232.9" x2="315.9" y2="217.9"/></g><g stroke="#e08a1e" stroke-width="4" stroke-linecap="round"><line x1="300.9" y1="217.9" x2="315.9" y2="232.9"/><line x1="300.9" y1="232.9" x2="315.9" y2="217.9"/></g></g></g><circle class="hit" data-stage="1" data-host="cc" data-agent="host" cx="333.4" cy="225.4" r="18" data-name="Claude Code alone (Opus 5)" data-val="41.9% at $0.81 per attempt" data-color="#e08a1e" data-sub="host: Claude Code (Opus 5)"/>
+<g class="mark" data-stage="3" data-host="cc" data-agent="AIProver" style="--d:0.32s"><g transform="translate(-9.9 -0.0)"><circle class="ping" cx="537.1" cy="77.4" r="12" fill="none" stroke="#e08a1e" stroke-width="2"/><circle cx="537.1" cy="77.4" r="12" fill="#e08a1e" stroke="#fff" stroke-width="2.5"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="532.8" y1="73.1" x2="541.5" y2="81.8"/><line x1="532.8" y1="81.8" x2="541.5" y2="73.1"/></g></g></g><circle class="hit" data-stage="3" data-host="cc" data-agent="AIProver" cx="527.2" cy="77.4" r="18" data-name="AIProver + Claude Code" data-val="79.8% at $1.38 per attempt" data-color="#e08a1e" data-sub="host: Claude Code (Opus 5)"/>
+<g class="mark" data-stage="2" data-host="cc" data-agent="OpenGauss" style="--d:0.36s"><g transform="translate(-2.2 -0.0)"><rect x="603.4" y="166.0" width="22" height="22" fill="#fff" stroke="#e08a1e" stroke-width="2.6"/><g stroke="#e08a1e" stroke-width="2.2" stroke-linecap="round"><line x1="610.2" y1="172.8" x2="618.6" y2="181.2"/><line x1="610.2" y1="181.2" x2="618.6" y2="172.8"/></g></g></g><circle class="hit" data-stage="2" data-host="cc" data-agent="OpenGauss" cx="612.2" cy="177.0" r="18" data-name="OpenGauss + Claude Code" data-val="54.3% at $1.63 per attempt" data-color="#e08a1e" data-sub="host: Claude Code (Opus 5)"/>
+<g class="mark" data-stage="2" data-host="cc" data-agent="Numina-Lean-Agent" style="--d:0.48s"><g transform="translate(1.5 0.0)"><polygon points="685.5,92.4 698.0,115.4 673.0,115.4" fill="#fff" stroke="#e08a1e" stroke-width="2.6"/><g stroke="#e08a1e" stroke-width="2" stroke-linecap="round"><line x1="682.0" y1="105.0" x2="689.0" y2="112.0"/><line x1="682.0" y1="112.0" x2="689.0" y2="105.0"/></g></g></g><circle class="hit" data-stage="2" data-host="cc" data-agent="Numina-Lean-Agent" cx="687.0" cy="105.9" r="18" data-name="Numina-Lean-Agent + Claude Code" data-val="72.5% at $1.85 per attempt" data-color="#e08a1e" data-sub="host: Claude Code (Opus 5)"/>
+<g class="s3v"><g class="vlab" style="--d:.35s"><text x="127.0" y="242.2" font-size="17" font-weight="700" fill="#15161a">36.7%</text><text x="127.0" y="260.7" font-size="14.5" font-weight="500" fill="#454a55">$0.15</text></g>
+<g class="vlab" style="--d:.55s"><text x="267.8" y="141.8" text-anchor="end" font-size="17" font-weight="700" fill="#15161a">62.4%</text><text x="267.8" y="160.3" text-anchor="end" font-size="14.5" font-weight="500" fill="#454a55">$0.67</text></g>
+<g class="vlab" style="--d:.75s"><text x="509.2" y="73.9" text-anchor="end" font-size="17" font-weight="700" fill="#15161a">79.8%</text><text x="509.2" y="92.4" text-anchor="end" font-size="14.5" font-weight="500" fill="#454a55">$1.38</text></g>
+</g></svg>
+      <div class="keys">
+      <div class="key" role="group" aria-label="Key: host">
+        <span class="kl">Host (symbol):</span><span data-host="none"><svg viewBox="0 0 20 20" aria-hidden="true"><g stroke="#737373" stroke-width="2.2" stroke-linecap="round"><line x1="4.0" y1="10.0" x2="16.0" y2="10.0"/><line x1="10.0" y1="4.0" x2="10.0" y2="16.0"/><line x1="5.7" y1="5.7" x2="14.3" y2="14.3"/><line x1="5.7" y1="14.3" x2="14.3" y2="5.7"/></g></svg>standalone</span><span data-host="cdx"><svg viewBox="0 0 20 20" aria-hidden="true"><g stroke="#2a78d6" stroke-width="2.4" stroke-linecap="round"><line x1="4.0" y1="10.0" x2="16.0" y2="10.0"/><line x1="10.0" y1="4.0" x2="10.0" y2="16.0"/></g></svg>Codex (GPT-5.6-Sol)</span><span data-host="cc"><svg viewBox="0 0 20 20" aria-hidden="true"><g stroke="#e08a1e" stroke-width="2.4" stroke-linecap="round"><line x1="5.5" y1="5.5" x2="14.5" y2="14.5"/><line x1="5.5" y1="14.5" x2="14.5" y2="5.5"/></g></svg>Claude Code (Opus 5)</span>
+      </div>
+      <div class="key" role="group" aria-label="Key: Lean agent">
+        <span class="kl">Lean agent (shape):</span><span data-agent="AIProver"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#15161a"/></svg>AIProver</span><span data-agent="Numina-Lean-Agent"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2 18,16 2,16" fill="#fff" stroke="#15161a" stroke-width="1.8"/></svg>Numina-Lean-Agent</span><span data-agent="OpenGauss"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="#fff" stroke="#15161a" stroke-width="1.8"/></svg>OpenGauss</span>
+      </div>
+      </div>
+      </div>
+      <ol class="steps" aria-label="How to read the chart">
+        <li data-step="0" data-n="01"><b>Frontier coding agents alone</b>Codex (GPT-5.6-Sol) reaches 34.1% at $0.53 per attempt; Claude Code (Opus 5) 41.9% at $0.81.</li>
+        <li data-step="1" data-n="02"><b>Prior Lean agents</b>Standalone, OpenGauss reaches 21.5% at $0.15, GPUs only. As skills, Numina-Lean-Agent and OpenGauss lift both hosts at a higher cost per attempt: 44.5% at $0.90 and 41.9% at $0.87 with Codex; 72.5% at $1.85 and 54.3% at $1.63 with Claude Code.</li>
+        <li data-step="2" data-n="03"><b>AIProver</b>36.7% at the same $0.15 standalone; 62.4% at $0.67 with Codex; 79.8% at $1.38 with Claude Code. Every other configuration lies in the shaded region, so AIProver forms the accuracy&ndash;cost Pareto frontier.</li>
+        <li class="ctl"><button type="button">Replay</button><span>Click a step to jump to it.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap">
     <h3>Ablation studies</h3>
     <div class="split abl reveal">
       <div class="tablewrap"><table class="abltab">
-        <thead><tr><th></th><th>Model and harness</th><th class="num">TC</th><th class="num">TC+SC</th><th class="num">Full</th></tr></thead>
+        <thead><tr><th></th><th>Model and harness</th><th class="num">Type-correct (TC)</th><th class="num">TC + semantically correct (SC)</th><th class="num">TC + SC, full proofs</th></tr></thead>
         <tbody>
           <tr class="group"><td colspan="5">From Leanstral-1.5 (<i>M</i><sub>0</sub>)</td></tr>
           <tr><td class="k">a</td><td>No tools</td><td class="num">18.4</td><td class="num">3.5</td><td class="num">3.0</td></tr>
@@ -777,13 +836,14 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
           <tr class="ours"><td class="k">i</td><td class="sub">+ RLSF &#8644; HarnessEvolve <b>(AIProver)</b></td><td class="num best">94.8</td><td class="num best">39.0</td><td class="num best">36.7</td></tr>
         </tbody>
       </table></div>
+      <p class="tnote" style="margin-top:calc(-1 * var(--s2))">Pass@4 (%) on LoCoBench-Val. <b>Type-correct:</b> Lean accepts the file. <b>Semantically correct:</b> the Lean theorem states exactly the original. <b>Full proofs:</b> no <code>sorry</code>.</p>
       <ol class="claims">
         <li><b>The harness buys compilation</b> but few proofs (b&rarr;d).</li>
         <li><b>Post-training the model in it</b> lifts full proofs from 22.6% to 29.3% (d&rarr;e).</li>
         <li><b>SAM pays off</b> once the harness is evolved for it: 36.7% (i).</li>
       </ol>
     </div>
-    <h3>Other benchmarks</h3>
+    <h3>Results on established research-level benchmarks</h3>
     <p>With Claude Code as host, AIProver is also the most accurate on ShadowBench and MathAtlas, at 20&ndash;31% lower cost than Numina-Lean-Agent.</p>
   </div>
   <div class="wide">
@@ -825,7 +885,7 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
         <p>The Claude Code output, while correct, is dense and hard to read. The generator representations make individual relators hard to trace.</p>
         <p>Following the Archon + Claude Code output requires learning auxiliary notation, which is cumbersome.</p>
         <p>The Archon + Claude Code + Numina-Lean-Agent has many small helper declarations which make a continuous read slower.</p>
-        <footer><b>Lisa Carbone</b>, mathematician and author of the Monster Lie algebra paper, on all four formalizations of her paper (verbatim)</footer>
+        <footer><b>Prof. Lisa Carbone</b>, Department of Mathematics, Rutgers University, and author of the Monster Lie algebra paper, on all four formalizations of her paper (verbatim)</footer>
       </blockquote>
   </div>
 </section>

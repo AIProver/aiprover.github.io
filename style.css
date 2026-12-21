@@ -822,3 +822,11 @@ html.lb-open { overflow: hidden; }
 .quote p { margin: 0 0 10px; font-size: 16.5px; }
 .quote p b { font-weight: 700; color: var(--accent-ink); }
 .quote footer { margin-top: 12px; }
+.abltab thead th.num { white-space: normal; width: 130px; line-height: 1.3; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--ink-2); vertical-align: bottom; }
+/* ---- one grid for the harness page: a shared left edge; prose at reading width, visuals at full width ---- */
+#harness section .wrap { max-width: var(--wide-w); }
+#harness section .wrap > p, #harness section .wrap > h2, #harness section .wrap > h3, #harness section .wrap > ol.claims, #harness section .wrap > ul, #harness section .wrap > .note, #harness section .wrap > .kicker { max-width: 760px; }
+@media (min-width: 1480px) {
+  #harness .glancecard, #harness .comp.hero, #harness .comps.two { margin-left: 0; margin-right: 0; }
+}
+#harness .glancecard { max-width: var(--wide-w); }

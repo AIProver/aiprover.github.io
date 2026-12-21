@@ -848,15 +848,15 @@ html.lb-open { overflow: hidden; }
 .mode .mi.duo svg { width: 20px; height: 20px; fill: currentColor; }
 .mode .mi.duo .o { color: #15161a; } .mode .mi.duo .c { color: #d97757; }
 .hosts { display: grid; gap: 8px; border-top: 1px solid var(--rule-soft); padding-top: 10px; margin-top: auto; }
-.host { display: grid; grid-template-columns: 18px auto; column-gap: 8px; align-items: center; font-family: var(--sans); }
-.host .hl { width: 16px; height: 16px; fill: currentColor; grid-row: span 2; }
-.host .hl.o { color: #15161a; } .host .hl.c { color: #d97757; }
-.host .hn2 { font-size: 13px; font-weight: 700; color: var(--ink); }
-.host .hs { font-size: 13px; color: var(--ink-2); }
-.host .hs em { font-style: normal; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); margin-right: 2px; }
+.hosts .hosts .host { display: grid; grid-template-columns: 18px auto; column-gap: 8px; align-items: center; font-family: var(--sans); }
+.hosts .host .hl { width: 16px; height: 16px; fill: currentColor; grid-row: span 2; }
+.hosts .host .hl.o { color: #15161a; } .hosts .host .hl.c { color: #d97757; }
+.hosts .host .hn2 { font-size: 13px; font-weight: 700; color: var(--ink); }
+.hosts .host .hs { font-size: 13px; color: var(--ink-2); }
+.hosts .host .hs em { font-style: normal; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); margin-right: 2px; }
 @media (max-width: 960px) { #use .modes { grid-template-columns: 1fr; } }
-.host .hs .ha, .host .hs .hc { display: block; white-space: nowrap; }
-.host .hs .hc { font-size: 12.5px; color: var(--muted); }
+.hosts .host .hs .ha, .hosts .hosts .host .hs .hc { display: block; white-space: nowrap; }
+.hosts .host .hs .hc { font-size: 12.5px; color: var(--muted); }
 /* use it v2: no stats, a get-started link per way */
 #use .mode p { flex: 1; }
 .hostchips { display: flex; gap: 8px; margin: 0 0 12px; font-family: var(--sans); }

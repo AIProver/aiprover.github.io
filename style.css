@@ -897,3 +897,16 @@ html.lb-open { overflow: hidden; }
 .tothers p { margin: 0 0 10px; }
 .tq mark { font-weight: inherit; background: linear-gradient(transparent 60%, rgba(90, 61, 184, .22) 60%); }
 .tothers { padding-top: 14px; }
+/* home: two-parts heading in the reading column like other sections */
+#home-versions .wrap { max-width: var(--wide-w); }
+#home-versions .wrap > * { max-width: 760px; }
+#home-versions .choices { margin-top: var(--s3); }
+#home-top .herolead { margin-bottom: 0; }
+/* home: the same grid as the harness page -- shared left edge, prose at reading width */
+#home section .wrap { max-width: var(--wide-w); }
+#home section .wrap > p, #home section .wrap > h2, #home section .wrap > h3, #home section .wrap > .kicker { max-width: 760px; }
+/* home: Core team label styled like the other section labels */
+#home-team .kicker { display: flex; align-items: center; gap: 12px; justify-content: flex-start; text-align: left; font-size: 13.5px; letter-spacing: .16em; margin-bottom: var(--s3); }
+#home-team .kicker::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); }
+.tside .tnote2 { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(90, 61, 184, .15); font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.tside .tnote2.tv { margin-top: 6px; padding-top: 0; border-top: 0; font-style: italic; }

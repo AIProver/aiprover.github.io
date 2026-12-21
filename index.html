@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222r">
+  <link rel="stylesheet" href="style.css?v=20261222v">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -33,8 +33,8 @@
     <nav class="tabs" aria-label="Site">
       <a href="#home-vision">Vision</a>
       <a href="#home-team">Core team</a>
-      <a href="#orchestration" data-panel="orchestration">Orchestration<span class="pill">in progress</span></a>
       <a href="#harness" data-panel="harness">Model &amp; harness<span class="pill">ICLR 2027</span></a>
+      <a href="#orchestration" data-panel="orchestration">Orchestration<span class="pill">in progress</span></a>
       <span class="sep" aria-hidden="true"></span>
       <a class="ext" href="https://project-flywheel.github.io/" target="_blank" rel="noopener" title="Open-source tools for harmonizing formal libraries of mathematics and theoretical computer science in Lean">Flywheel<span aria-hidden="true">&#8599;</span></a>
       <a class="ext" href="https://sites.gatech.edu/ai4math-center/" target="_blank" rel="noopener" title="Georgia Tech&rsquo;s Center for Computer Algebra and AI for Mathematics">AI4Math Center<span aria-hidden="true">&#8599;</span></a>
@@ -47,26 +47,19 @@
 
 <header id="home-top">
   <div class="wide">
-    <div class="venue">Lean 4 &middot; Mathlib &middot; 2026</div>
     <h1><span class="brand">AIProver</span></h1>
-    <p class="herolead">Tools for proving mathematical theorems in Lean 4. The project has two parts: an orchestration that can use any language model, and AIProver, an open-weight prover model you can run on your own hardware.</p>
+    <p class="herolead">Tools for proving mathematical theorems in Lean 4</p>
   </div>
 </header>
 
 <section id="home-versions" class="landing">
-  <div class="wide">
+  <div class="wrap">
     <p class="kicker">The two parts</p>
+    <h2>An open-weight prover, and an orchestration around it</h2>
+    <p class="lead">The project has two parts: AIProver, an open-weight prover model you can run on your own hardware, and an orchestration that can use any language model.</p>
+  </div>
+  <div class="wide">
     <div class="choices">
-      <article class="choice">
-        <figure class="framed"><a href="#orchestration" aria-label="Open the orchestration page"><img src="static/orchestration/orchestration_overview.png" alt="Overview of the orchestration: stages A, B, and C, an exploration, and a verified library" width="1667" height="907"></a></figure>
-        <span class="status">In progress</span>
-        <h2><a href="#orchestration">Orchestrated formal proving in Lean</a></h2>
-        <p>Given a theorem, with or without a proof, an orchestrating model states it in Lean, splits the proof into lemmas, and hands them to a prover model such as AIProver. Lean checks every step. The output is a Lean proof, a LaTeX report, and an informal proof.</p>
-        <div class="buttons left">
-          <a class="btn" href="#orchestration">Explore</a>
-          <a class="btn" href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
-        </div>
-      </article>
       <article class="choice">
         <figure class="framed"><a href="#harness" aria-label="Open the model and harness page"><img src="static/aiprover_fullpipeline.png" alt="The AIProver post-training loop: HarnessEvolve and SAM fine-tuning, then rounds of RLSF and HarnessEvolve" width="838" height="694"></a></figure>
         <span class="status paper">Accepted to ICLR 2027 &middot; arXiv:2610.05367</span>
@@ -76,6 +69,16 @@
           <a class="btn" href="#harness">Explore</a>
           <a class="btn" href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/></svg>arXiv</a>
           <a class="btn" href="https://github.com/AIProver/AIProver-Harness" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
+        </div>
+      </article>
+      <article class="choice">
+        <figure class="framed"><a href="#orchestration" aria-label="Open the orchestration page"><img src="static/orchestration/orchestration_overview.png" alt="Overview of the orchestration: stages A, B, and C, an exploration, and a verified library" width="1667" height="907"></a></figure>
+        <span class="status">In progress</span>
+        <h2><a href="#orchestration">Orchestrated formal proving in Lean</a></h2>
+        <p>Given a theorem, with or without a proof, an orchestrating model states it in Lean, splits the proof into lemmas, and hands them to a prover model such as AIProver. Lean checks every step. The output is a Lean proof, a LaTeX report, and an informal proof.</p>
+        <div class="buttons left">
+          <a class="btn" href="#orchestration">Explore</a>
+          <a class="btn" href="https://github.com/AIProver/AIProver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</a>
         </div>
       </article>
     </div>
@@ -881,6 +884,8 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
         <b>Prof. Lisa Carbone</b>
         <span>Department of Mathematics, Rutgers University</span>
         <span class="trole">Author of the Monster Lie algebra paper</span>
+        <span class="tnote2">A mathematician&rsquo;s review of four formalizations of her paper: Claude Code, Archon + Claude Code, Archon + Claude Code + Numina-Lean-Agent, and Archon + Claude Code + AIProver.</span>
+        <span class="tnote2 tv">Reproduced verbatim with permission.</span>
       </div>
       <blockquote class="tq">
         <p class="tctx">I have reviewed the outputs from Claude Code, Archon + Claude Code, Archon + Claude Code + Numina-Lean-Agent, and Archon + Claude Code + AIProver.</p>
@@ -891,7 +896,6 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
           <p>The Archon + Claude Code + Numina-Lean-Agent has many small helper declarations which make a continuous read slower.</p>
         </div>
       </blockquote>
-      <figcaption>Her assessment of all four formalizations of her paper, reproduced verbatim with permission.</figcaption>
     </figure>
   </div>
 </section>

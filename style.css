@@ -872,3 +872,22 @@ html.lb-open { overflow: hidden; }
 .notes.oneline { margin: 6px auto 0; max-width: var(--wide-w); line-height: 1.6; }
 .notes.oneline span { white-space: nowrap; }
 .notes.oneline .sep { margin: 0 6px; color: var(--faint); }
+/* testimonial: the paper author's review */
+.testi { position: relative; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 40px; margin: var(--s4) 0 0; padding: 32px 36px 26px; border-radius: var(--r-panel); background: linear-gradient(135deg, rgba(90, 61, 184, .07), rgba(90, 61, 184, .02) 60%), var(--surface); border: 1px solid rgba(90, 61, 184, .16); box-shadow: var(--shadow); }
+.testi::before { content: "\201C"; position: absolute; right: 28px; top: -6px; font-family: var(--serif); font-size: 140px; line-height: 1; color: var(--accent); opacity: .12; pointer-events: none; }
+.tside { display: flex; flex-direction: column; gap: 3px; font-family: var(--sans); border-right: 1px solid rgba(90, 61, 184, .15); padding-right: 28px; }
+.tav { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 12px; background: var(--accent); color: #fff; font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: .02em; }
+.tside b { font-family: var(--serif); font-size: 18px; color: var(--ink); }
+.tside span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.tside .trole { margin-top: 8px; font-size: 12.5px; color: var(--accent-ink); font-weight: 600; }
+.tq { margin: 0; max-width: 700px; font-family: var(--serif); }
+.tq p { margin: 0 0 14px; }
+.tq .tctx { font-size: 15px; line-height: 1.6; color: var(--muted); font-style: italic; }
+.tq .tmain { font-size: 18.5px; line-height: 1.75; color: var(--ink); }
+.tq mark { background: linear-gradient(transparent 58%, rgba(90, 61, 184, .2) 58%); color: inherit; padding: 0 1px; font-weight: 600; }
+.tothers { border-top: 1px solid var(--rule-soft); padding-top: 12px; margin-top: 4px; }
+.tothers p { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin: 0 0 8px; }
+.testi figcaption { grid-column: 2; margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 760px) { .testi { grid-template-columns: 1fr; padding: 24px 20px; } .tside { border-right: 0; padding-right: 0; border-bottom: 1px solid rgba(90, 61, 184, .15); padding-bottom: 14px; } .testi figcaption { grid-column: 1; } }
+.tside .tav { width: 56px; height: 56px; font-size: 21px; color: #fff; line-height: 1; }
+.testi::before { right: auto; top: auto; left: 30px; bottom: -34px; }

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222p">
+  <link rel="stylesheet" href="style.css?v=20261222q">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -875,14 +875,24 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
     <p class="note reveal"><b>Against tex2lean.</b> On the Jacobian paper we also ran tex2lean from the same inputs. Both versions build with standard axioms only. AIProver states all ten main results faithfully under the required names (tex2lean: six), reuses more of the paper&rsquo;s own results (71% vs. 53%), and cost $8.26 against $302.31. tex2lean is easier to audit: it keeps its statements in a separate, sealed layer.</p>
   </div>
   <div class="wrap reveal">
-    <blockquote class="quote">
-        <p>I have reviewed the outputs from Claude Code, Archon + Claude Code, Archon + Claude Code + Numina-Lean-Agent, and Archon + Claude Code + AIProver.</p>
-        <p>I can confirm that the output of Archon + Claude Code + AIProver is my choice for a mathematician reading the argument. <b>It is the best first read among the four.</b> Its intermediate lemmas make it easy to see which hypothesis is doing the work and which argument is being reused. <b>It makes the dependencies in the hardest proof easiest to see.</b> It also is the best at explaining how the argument is organized in Lean. Its explanations keep the main mathematical steps visible with fewer intervening declarations. Among all four outputs, this one makes it easier to reconstruct the mathematical argument from the formal development.</p>
-        <p>The Claude Code output, while correct, is dense and hard to read. The generator representations make individual relators hard to trace.</p>
-        <p>Following the Archon + Claude Code output requires learning auxiliary notation, which is cumbersome.</p>
-        <p>The Archon + Claude Code + Numina-Lean-Agent has many small helper declarations which make a continuous read slower.</p>
-        <footer><b>Prof. Lisa Carbone</b>, Department of Mathematics, Rutgers University, and author of the Monster Lie algebra paper, on all four formalizations of her paper (verbatim)</footer>
+    <figure class="testi">
+      <div class="tside">
+        <span class="tav" aria-hidden="true">LC</span>
+        <b>Prof. Lisa Carbone</b>
+        <span>Department of Mathematics, Rutgers University</span>
+        <span class="trole">Author of the Monster Lie algebra paper</span>
+      </div>
+      <blockquote class="tq">
+        <p class="tctx">I have reviewed the outputs from Claude Code, Archon + Claude Code, Archon + Claude Code + Numina-Lean-Agent, and Archon + Claude Code + AIProver.</p>
+        <p class="tmain">I can confirm that the output of Archon + Claude Code + AIProver is my choice for a mathematician reading the argument. <mark>It is the best first read among the four.</mark> Its intermediate lemmas make it easy to see which hypothesis is doing the work and which argument is being reused. <mark>It makes the dependencies in the hardest proof easiest to see.</mark> It also is the best at explaining how the argument is organized in Lean. Its explanations keep the main mathematical steps visible with fewer intervening declarations. Among all four outputs, this one makes it easier to reconstruct the mathematical argument from the formal development.</p>
+        <div class="tothers">
+          <p>The Claude Code output, while correct, is dense and hard to read. The generator representations make individual relators hard to trace.</p>
+          <p>Following the Archon + Claude Code output requires learning auxiliary notation, which is cumbersome.</p>
+          <p>The Archon + Claude Code + Numina-Lean-Agent has many small helper declarations which make a continuous read slower.</p>
+        </div>
       </blockquote>
+      <figcaption>Her assessment of all four formalizations of her paper, reproduced verbatim with permission.</figcaption>
+    </figure>
   </div>
 </section>
 

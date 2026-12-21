@@ -893,12 +893,13 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
 <section id="use">
   <div class="wrap">
     <p class="kicker">Use it</p>
-    <h2>Standalone, as a skill in Claude Code or Codex, or inside Archon</h2>
+    <h2>Three ways to use AIProver</h2>
+    <p class="lead">Run it as a standalone agent, plug it into a frontier coding agent as a skill and sub-agent, or let an agent orchestration framework call it to formalize a whole paper.</p>
     <div class="modes reveal">
-      <div class="mode"><span class="h">Standalone</span><b>Command-line agent</b><p>The model on a GPU server; the harness and Lean on your machine.</p><span class="stat"><em>36.7%</em> pass@4 semantic correctness at $0.15 per attempt</span></div>
-      <div class="mode cdx"><span class="h">Codex skill</span><b>Lean specialist inside Codex</b><p>Codex plans and judges; AIProver writes the Lean.</p><span class="stat"><em>62.4%</em> vs. 34.1% for Codex alone, at $0.67 per attempt</span></div>
-      <div class="mode cc"><span class="h">Claude Code skill</span><b>Lean specialist inside Claude Code</b><p>Claude Code plans and judges; AIProver writes the Lean.</p><span class="stat"><em>79.8%</em> vs. 41.9% for Claude Code alone, at $1.38 per attempt</span></div>
-      <div class="mode arc"><span class="h">Inside Archon</span><b>Whole papers, with Archon</b><p>Archon plans and reviews with Claude Code; its parallel provers are Claude Code with the AIProver skill.</p><span class="stat">The only setup whose proofs took each paper&rsquo;s key step, at <em>2.9&ndash;5.7&times;</em> lower cost</span></div>
+      <div class="mode"><span class="h">Standalone agent</span><b>Command-line agent</b><p>The model on a GPU server; the harness and Lean on your machine.</p><span class="stat"><em>36.7%</em> pass@4 semantic correctness at $0.15 per attempt</span></div>
+      <div class="mode cdx"><span class="h">Skill and sub-agent &middot; Codex</span><b>Lean specialist inside Codex</b><p>Codex plans and judges; AIProver writes the Lean.</p><span class="stat"><em>62.4%</em> vs. 34.1% for Codex alone, at $0.67 per attempt</span></div>
+      <div class="mode cc"><span class="h">Skill and sub-agent &middot; Claude Code</span><b>Lean specialist inside Claude Code</b><p>Claude Code plans and judges; AIProver writes the Lean.</p><span class="stat"><em>79.8%</em> vs. 41.9% for Claude Code alone, at $1.38 per attempt</span></div>
+      <div class="mode arc"><span class="h">In an orchestration framework</span><b>Whole papers, inside <a href="https://github.com/frenzymath/Archon" target="_blank" rel="noopener">Archon</a></b><p>Archon, an agent orchestration framework, splits a paper into tasks and reviews the results with Claude Code. Its parallel provers are Claude Code sessions with the AIProver skill.</p><span class="stat">The only setup whose proofs took each paper&rsquo;s key step, at <em>2.9&ndash;5.7&times;</em> lower cost</span></div>
     </div>
     <div class="buttons left reveal">
       <a class="btn" href="https://github.com/AIProver/AIProver-Harness" target="_blank" rel="noopener">Harness and setup</a>

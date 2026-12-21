@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261221y">
+  <link rel="stylesheet" href="style.css?v=20261222a">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}.panel{display:block!important}.tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -556,20 +556,20 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
       <div class="limits">
         <span class="mh">Today&rsquo;s agents share five limitations</span>
         <ol>
-          <li><b>Cost</b><span>Claude&rsquo;s formalization of Fermat&rsquo;s Last Theorem took 11 days and 6 billion tokens.</span></li>
-          <li><b>Humans in the loop</b><span>Mathematicians supplied the Lean statements.</span></li>
-          <li><b>Jagged intelligence</b><span>Good at proof repair, poor at definitions.</span></li>
-          <li><b>Semantic drift</b><span>Lean cannot check that the natural-language meaning is kept.</span></li>
-          <li><b>Lack of accessibility</b><span>Headline results rest on non-public models.</span></li>
+          <li><b>Cost</b><span>Claude&rsquo;s formalization of Fermat&rsquo;s Last Theorem took eleven days and six billion output tokens. At frontier-model prices, that is beyond typical academic budgets.</span></li>
+          <li><b>Humans in the loop</b><span>Mathematicians wrote the target Lean statements for that project and stayed involved. Meta&rsquo;s AutoformBot, after formalizing 26 textbooks, calls human involvement essential.</span></li>
+          <li><b>Jagged intelligence</b><span>Frontier models excel at many tasks yet falter on unfamiliar ones. An expert review of Claude&rsquo;s formalization found strong local proof repair but weak definitions and interfaces, and no model proves more than 20% of ArXivLean&rsquo;s recent research theorems.</span></li>
+          <li><b>Semantic drift</b><span>Lean checks the formal proof against the formal statement, not against the paper. A file can compile while proving the wrong theorem, or quietly patch a flawed step of the original proof.</span></li>
+          <li><b>Lack of accessibility</b><span>Headline results such as Fermat&rsquo;s Last Theorem and Navier&ndash;Stokes reportedly used internal models, so others cannot reproduce or cross-check them.</span></li>
         </ol>
       </div>
       <div class="goal">
         <span class="mh">Our goal</span>
         <p class="gl1">An <b>affordable, autonomous</b> AI agent for <b>semantically correct</b> and <b>faithful</b> proof auto-formalization of research-level mathematics. Given research text that interleaves theorems and proofs, it should:</p>
         <div class="reqs">
-          <div class="req"><img src="static/motivation/open-weight.png" alt="" width="200" height="226" loading="lazy"><b>Use an open-weight model</b><span>through a model-agnostic training and harness recipe</span><em>addresses 1 and 5</em></div>
-          <div class="req"><img src="static/motivation/unattended.png" alt="" width="200" height="166" loading="lazy"><b>Run unattended</b><span>no human in the loop, no experts curating the harness</span><em>addresses 2</em></div>
-          <div class="req"><img src="static/motivation/faithful.png" alt="" width="200" height="189" loading="lazy"><b>Produce the complete Lean counterpart</b><span>keeping each theorem&rsquo;s meaning and each proof&rsquo;s reasoning</span><em>addresses 4</em></div>
+          <div class="req"><img src="static/motivation/open-weight.png" alt="" width="200" height="226" loading="lazy"><b>Use an open-weight model</b><span>through a model-agnostic training and harness recipe</span></div>
+          <div class="req"><img src="static/motivation/unattended.png" alt="" width="200" height="166" loading="lazy"><b>Run unattended</b><span>no human in the loop, no experts curating the harness</span></div>
+          <div class="req"><img src="static/motivation/faithful.png" alt="" width="200" height="189" loading="lazy"><b>Produce the complete Lean counterpart</b><span>keeping each theorem&rsquo;s meaning and each proof&rsquo;s reasoning</span></div>
         </div>
         <span class="mh sm">It should serve</span>
         <div class="roles">
@@ -580,13 +580,13 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
     </div>
   </div>
   <div class="wrap">
-    <h3><span class="hn">The task</span>Proof auto-formalization</h3>
+    <h3><span class="hn">The task</span>Auto-formalization and proof synthesis</h3>
+    <p><b>Input:</b> a natural-language theorem with its definitions, and its proof when the source gives one. <b>Output:</b> an equivalent Lean theorem and proof. With a proof given, the agent auto-formalizes it; without one, it must also synthesize the proof. Either way, the output must meet four properties.</p>
   </div>
   <div class="wide">
     <div class="split reveal">
       <figure class="framed"><img src="static/fig_problem.svg" alt="Proof auto-formalization: a natural-language theorem and proof map to a Lean theorem and proof, checked for type-correctness, completeness, semantic correctness, and proof faithfulness." width="211" height="62"><figcaption>Lean certifies (a) and (b); (c) and (d) need a judge.</figcaption></figure>
       <div>
-        <p><b>Input:</b> a natural-language theorem with its definitions, and usually its proof. <b>Output:</b> an equivalent Lean theorem and proof that are</p>
         <ul class="props">
           <li><b>(a) Type-correct.</b> Lean&rsquo;s kernel accepts them.</li>
           <li><b>(b) Complete.</b> No <code>sorry</code>, <code>admit</code>, or empty proof.</li>
@@ -642,7 +642,24 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
         <p class="kicker">1 &middot; Updates the harness</p>
         <h4>HarnessEvolve</h4>
         <p>A frontier coding agent rewrites the harness&rsquo;s control flow, guided by the certificates. Each new harness is scored by running the model on training tasks, and rejected designs stay in a search tree as negative evidence.</p>
-        <p class="note">It learned to compile whenever the model stops, ask for at most three repairs, check the statement against the paper, and keep the newest compiling file.</p>
+      </div>
+    </div>
+    <div class="found reveal">
+      <span class="fh">Why it matters</span>
+      <p class="flead">Coding-agent harnesses are built for software, not for Lean or for open-weight models. And a harness that suits the base model stops fitting once the model is post-trained, because the model then makes different mistakes. HarnessEvolve rewrites the harness&rsquo;s control flow, prompts, tools, and memory to fix whatever the model gets wrong most often at each stage.</p>
+      <div class="fcols">
+        <div class="fcol">
+          <span class="stage">HarnessEvolve on the base model</span>
+          <div class="fstats"><div class="fs hot"><span>Type-check</span><b>57.6% <i>&rarr;</i> 84.4%</b></div><div class="fs"><span>State the right theorem</span><b>19.8% <i>&rarr;</i> 28.7%</b></div></div><p class="fprob"><small>Before: the base model in the seed harness. After: in the evolved harness.</small> Main failure: most answers never compile.</p>
+          <span class="fso">It discovered these changes to the harness</span>
+          <ul class="fix"><li><span class="cmp cf">Control flow</span><span>When the model stops, compile its answer, return Lean&rsquo;s errors, and ask for a repair, up to three times.</span></li><li><span class="cmp cf">Control flow</span><span>Warn as the turn and time budget runs out, and allow 90 turns instead of 60.</span></li><li><span class="cmp tl">Tools</span><span>Withhold library search once a free budget is spent and no theorem has been written.</span></li><li><span class="cmp mm">Memory</span><span>Snapshot every version of the answer and keep the newest one that compiles.</span></li></ul>
+        </div>
+        <div class="fcol">
+          <span class="stage">HarnessEvolve on the post-trained model</span>
+          <div class="fstats"><div class="fs"><span>Type-check</span><b>60.4% <i>&rarr;</i> 94.8%</b></div><div class="fs hot"><span>State the right theorem</span><b>7.9% <i>&rarr;</i> 39.0%</b></div></div><p class="fprob"><small>Before: the SAM model in the harness from the first stage. After: rounds of RLSF and HarnessEvolve.</small> Main failure: answers compile, but many prove the wrong theorem.</p>
+          <span class="fso">It discovered these changes to the harness</span>
+          <ul class="fix"><li><span class="cmp cf">Control flow</span><span>On a compiling file, quote the paper&rsquo;s theorem beside the Lean statement for a clause-by-clause review.</span></li><li><span class="cmp cf">Control flow</span><span>Reject a statement that a fixed tactic proves on its own: it has likely lost a hypothesis.</span></li><li><span class="cmp pr">Prompt</span><span>Rank a faithful statement with one <code>sorry</code> above a fully proved weaker one.</span></li><li><span class="cmp pr">Prompt</span><span>Use the library&rsquo;s definition of a named concept, not the paper&rsquo;s gloss.</span></li></ul>
+        </div>
       </div>
     </div>
     <div class="split flip reveal">
@@ -650,7 +667,7 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
         <p class="kicker">2 &middot; Updates the model</p>
         <h4>SAM fine-tuning</h4>
         <p>The Semantic Alignment Model sees each theorem twice, once in natural language and once in Lean. A contrastive loss pulls the two views together inside the model, so it learns they describe the same object.</p>
-        <p class="note">Matched natural-language and Lean pairs go from cosine 0.11 to 0.75.</p>
+        <p class="note"><b>Why it matters.</b> Plain fine-tuning never teaches a model that a theorem&rsquo;s text and its Lean form are the same thing. Inside the base model, the two versions of a theorem are no more alike than two unrelated theorems (similarity 0.11 for both). After SAM, they are far more alike than unrelated ones (0.75 vs. 0.32), and they stay that way after RLSF (0.64 vs. 0.31).</p>
       </div>
       <figure class="framed"><img src="static/SAM_pipeline.svg" alt="SAM fine-tuning: two forward passes give an NL view and an FL view, aligned by a contrastive loss alongside the language-modeling loss." loading="lazy" width="760" height="639"><figcaption><b>SAM:</b> contrastive NL&ndash;FL alignment.</figcaption></figure>
     </div>
@@ -660,7 +677,7 @@ $PY -m aiprover_orchestration.orchestrator.run --run-id my_result --resume   # c
         <p class="kicker">3 &middot; Updates the model</p>
         <h4>Agentic RLSF</h4>
         <p>Reinforcement learning via symbolic feedback, on whole multi-turn runs inside the frozen harness. Lean and a symbolic equivalence checker grade the final file on the reward ladder: ill-typed, type-correct, complete, equivalent.</p>
-        <p class="note">A pass/fail reward gives no signal when every attempt fails; the ladder still ranks them.</p>
+        <p class="note"><b>Why the ladder matters.</b> RLSF learns by comparing the eight attempts it makes on each problem. With a pass/fail reward, a problem where all eight fail, common at research level, teaches the model nothing. The ladder still ranks those attempts: an ill-typed file scores below one that compiles with gaps, which scores below a complete proof, so the model learns from partial success.</p>
       </div>
     </div>
     <p class="tnote center">Post-training and harness search are done once and cost about $6.3k: roughly 1.8k GPU-hours plus $0.8k of API calls for the harness editor.</p>

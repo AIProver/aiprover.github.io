@@ -1001,3 +1001,10 @@ html.lb-open { overflow: hidden; }
 #home .sym.s2 { right: 13%; top: 40px; }
 #home .sym.s3 { left: 19%; top: 188px; }
 #home .sym.s4 { right: 20%; top: 196px; }
+/* harness hero: a round photo above each author's name */
+.authors.withpics { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 4px; max-width: 900px; margin: 0 auto; }
+.authors.withpics > span { display: inline-flex; flex-direction: column; align-items: center; width: 142px; margin: 0; white-space: normal; text-align: center; line-height: 1.35; font-size: 15px; }
+.authors.withpics .av { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--rule); background: var(--surface-2); }
+.authors.withpics .av.init { display: grid; place-items: center; font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--accent); background: var(--accent-soft); }
+.authors.withpics a { white-space: nowrap; }
+@media (max-width: 640px) { .authors.withpics > span { width: 110px; font-size: 14px; } .authors.withpics .av { width: 60px; height: 60px; } }

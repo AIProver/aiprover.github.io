@@ -819,3 +819,6 @@ html.lb-open { overflow: hidden; }
 .comps.two .comp .cfig { height: 330px; }
 @media (min-width: 1480px) { .comp.hero, .comps.two { margin-left: -70px; margin-right: -70px; } }
 @media (max-width: 960px) { .comp.hero .cfig { height: 340px; } .comps.two .comp .cfig { height: 280px; } }
+.quote p { margin: 0 0 10px; font-size: 16.5px; }
+.quote p b { font-weight: 700; color: var(--accent-ink); }
+.quote footer { margin-top: 12px; }

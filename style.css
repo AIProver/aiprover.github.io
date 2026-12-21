@@ -835,3 +835,9 @@ html.lb-open { overflow: hidden; }
 .mode.arc { border-top-color: var(--accent); }
 .mode .stat em { white-space: nowrap; }
 @media (max-width: 760px) { #use .modes { grid-template-columns: 1fr; } }
+/* use it: an icon per way */
+.mode .mi { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 12px; background: var(--accent-soft); color: var(--accent); }
+.mode .mi svg { width: 24px; height: 24px; }
+.mode .mi.cdx { background: rgba(21, 22, 26, .06); color: #15161a; }
+.mode .mi.cc { background: rgba(217, 119, 87, .12); color: #d97757; }
+.mode .mi.cdx svg, .mode .mi.cc svg { fill: currentColor; }

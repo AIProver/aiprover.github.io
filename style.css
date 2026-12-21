@@ -652,7 +652,7 @@ table.papers tr.t2l td { color: var(--ink-2); border-top: 1px dashed var(--rule)
 .gs5 { text-align: right; }
 .gs5 em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
 .ar5.gh, .pr4.gh { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-height: 0; padding-bottom: 3px; border-bottom: 1px solid var(--rule-soft); margin-bottom: 2px; }
-.ar5.gh .hacc { grid-column: 2 / 4; }
+.ar5.gh .hacc { grid-column: 1 / 4; text-align: right; white-space: nowrap; }
 .ar5.gh .gs5, .pr4.gh .gs5 { white-space: nowrap; }
 .pr4 .gq { text-align: center; }
 .pr4.gh .gq { white-space: nowrap; }
@@ -684,7 +684,7 @@ table.papers tr.t2l td { color: var(--ink-2); border-top: 1px dashed var(--rule)
 .ar5 .gb, .ar5 .gb i { height: 10px; }
 .ar5.gh { font-size: 10px; }
 .gs5 em { font-size: 11.5px; padding: 2px 8px; }
-.kplot { max-width: 400px; }
+.kplot { max-width: 470px; }
 /* papers as one matrix */
 .gset.pm { padding: 6px 4px 8px; }
 .pmwrap { overflow-x: auto; }
@@ -713,3 +713,9 @@ table.papers tr.t2l td { color: var(--ink-2); border-top: 1px dashed var(--rule)
 .ar5 .gb { height: 12px; background: #f1efe9; border-radius: 3px; }
 .ar5 .gb i { height: 12px; border-radius: 3px; border: 0; }
 .ar5.ours .ga b { color: var(--accent-ink); }
+.kcap { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); margin: 8px 0 0; }
+#method .pipe { margin-top: var(--s2); }
+/* method: three labelled parts, components one level below */
+h3 .hn { display: block; font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 4px; }
+h4 { font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--ink); margin: 0 0 var(--s1); }
+#method .split .kicker { color: var(--muted); }

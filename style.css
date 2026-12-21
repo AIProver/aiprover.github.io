@@ -867,3 +867,8 @@ html.lb-open { overflow: hidden; }
 .mode .gos { display: grid; gap: 6px; border-top: 1px solid var(--rule-soft); padding-top: 10px; }
 .mode .gos .go { border: 0; padding: 0; }
 .comp.hero .htext > p.kicker { font-size: 11.5px; line-height: 1.4; }
+/* harness hero: less top space; footnotes on one line under the affiliations */
+#harness header { padding-top: var(--s4); }
+.notes.oneline { margin: 6px auto 0; max-width: var(--wide-w); line-height: 1.6; }
+.notes.oneline span { white-space: nowrap; }
+.notes.oneline .sep { margin: 0 6px; color: var(--faint); }

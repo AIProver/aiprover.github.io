@@ -948,3 +948,4 @@ html.lb-open { overflow: hidden; }
 @media (max-width: 1239px) { .tabs .lgt { display: none; } }
 .tways .twt b i { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--accent); margin-right: 3px; }
 .person .role { white-space: nowrap; font-size: 13px; }
+.tabs a.ext .lgt { color: inherit; font-weight: inherit; margin-right: 1px; }
